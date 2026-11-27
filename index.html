@@ -76,7 +76,15 @@
     text-rendering: optimizeLegibility;
   }
   button, input { font: inherit; color: inherit; }
-  button { cursor: pointer; }
+  button,
+  a[href],
+  [role="button"],
+  .card,
+  .scrim.on,
+  .leaflet-interactive,
+  .leaflet-control a {
+    cursor: pointer;
+  }
   img { display: block; max-width: 100%; }
   .stage {
     min-height: 100%;
