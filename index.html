@@ -302,20 +302,6 @@
     color: var(--muted);
     font-weight: 700;
   }
-  .rail {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin: 0 -16px 18px;
-    padding: 0 16px 4px;
-    scrollbar-width: none;
-  }
-  .rail::-webkit-scrollbar { display: none; }
-  .rail .card {
-    flex: 0 0 78%;
-    scroll-snap-align: start;
-  }
   .list { display: grid; gap: 14px; }
   .card {
     background: var(--card);
@@ -689,11 +675,6 @@
         <p id="install-text"></p>
         <button type="button" id="install-close" aria-label="Fechar dica">✕</button>
       </div>
-      <section id="spotlight-block">
-        <h2>Na conversa</h2>
-        <p class="section-lead">As casas que vocês comentaram.</p>
-        <div class="rail" id="rail"></div>
-      </section>
       <section>
         <h2 id="list-label">Todas as casas</h2>
         <p class="section-lead" id="list-lead">Toque num card para ver endereço, caminho e anúncio.</p>
@@ -724,7 +705,7 @@
       <p class="section-lead" style="letter-spacing:0.08em;text-transform:uppercase;font-weight:700">Como ver uma casa</p>
       <h2>Três passos, do escritório até o anúncio</h2>
       <ol class="howto">
-        <li><span>1</span><div><strong>Escolha na lista</strong><p>O campo acima filtra enquanto você digita: rua, CEP, preço ou bairro. “Na conversa” são as casas que vocês comentaram.</p></div></li>
+        <li><span>1</span><div><strong>Escolha na lista</strong><p>O campo acima filtra enquanto você digita: rua, CEP, preço ou bairro.</p></div></li>
         <li><span>2</span><div><strong>Veja o caminho</strong><p>A linha verde é o carro até a sala 15, na Av. Senador Salgado Filho, 9533. A barra mostra se a casa é perto ou longe.</p></div></li>
         <li><span>3</span><div><strong>Abra o anúncio</strong><p>O botão verde no fim da ficha abre o site da imobiliária, com fotos e contato.</p></div></li>
       </ol>
@@ -1394,8 +1375,6 @@ function storeSaved() {
 }
 
 const listEl = document.getElementById("list");
-const railEl = document.getElementById("rail");
-const spotlightBlock = document.getElementById("spotlight-block");
 const listLabel = document.getElementById("list-label");
 const countEl = document.getElementById("count");
 const sheet = document.getElementById("sheet");
@@ -1555,14 +1534,6 @@ function render() {
   document.getElementById("atlas-wrap").hidden = !onMap;
 
   const visible = HOMES.filter(matches);
-  const showRail = state.tab === "all" && !state.q.trim();
-  spotlightBlock.hidden = !showRail;
-  railEl.replaceChildren();
-  if (showRail) {
-    HOMES.filter(function (home) { return home.spotlight; }).forEach(function (home) {
-      railEl.appendChild(card(home));
-    });
-  }
 
   listLabel.textContent = state.q.trim()
     ? "Resultado da pesquisa"
