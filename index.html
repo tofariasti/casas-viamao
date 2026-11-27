@@ -375,6 +375,35 @@
     background: var(--photo);
   }
   .pin-note { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+  .where { margin: 2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
+  .loc {
+    margin: 14px 0 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card);
+  }
+  .loc p {
+    margin: 0;
+    padding: 10px 12px 2px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .loc div {
+    display: grid;
+    grid-template-columns: 108px 1fr;
+    gap: 8px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    line-height: 1.35;
+  }
+  .loc .k { color: var(--muted); font-weight: 650; }
+  .loc .v { margin: 0; }
+  .loc a { color: var(--accent); font-weight: 700; text-decoration: none; }
   .atlas-wrap { flex: 1; min-height: 0; position: relative; background: var(--photo); }
   .atlas-wrap[hidden] { display: none !important; }
   .atlas { position: absolute; inset: 0; }
@@ -758,16 +787,16 @@ const HOMES = [
     title: "Casa no Krahe",
     price: 414900,
     beds: 4,
-    baths: null,
+    baths: 2,
     area: "188 m²",
     place: "Krahe",
-    address: "Estrada Marciano José Goulart",
+    address: "Estrada Marciano José Goulart, 336",
     agency: "Foxter",
     photo: "fotos/krahe.jpg",
     href: "https://www.foxterciaimobiliaria.com.br/imovel/848018?corretor=vera-koren",
     condo: false,
     finance: false,
-    summary: "Casa residencial de 188 m² com 4 dormitórios e 4 vagas, na Estrada Marciano José Goulart, bairro Krahe."
+    summary: "Casa residencial de 188 m² com 4 dormitórios, 2 banheiros e 4 vagas, na Estrada Marciano José Goulart, 336, bairro Krahe."
   },
   {
     id: "rancho-fox",
@@ -777,29 +806,29 @@ const HOMES = [
     baths: null,
     area: "170 m²",
     place: "Águas Claras",
-    address: "Estrada Rancho Alegre",
+    address: "Estrada Rancho Alegre, 632",
     agency: "Foxter",
     photo: "fotos/rancho-fox.jpg",
     href: "https://www.foxterciaimobiliaria.com.br/imovel/819461?corretor=vera-koren",
     condo: true,
     finance: false,
-    summary: "Casa em condomínio, 170 m², 3 dormitórios e 3 vagas, na Estrada Rancho Alegre, distrito de Águas Claras."
+    summary: "Casa no empreendimento Rancho Alegre, 170 m², 3 dormitórios e 3 vagas. Condomínio de R$ 300 por mês. Estrada Rancho Alegre, 632, distrito de Águas Claras."
   },
   {
     id: "branquinha",
     title: "Casa na Branquinha",
     price: 532000,
     beds: 3,
-    baths: null,
+    baths: 2,
     area: "190 m²",
     place: "Branquinha",
-    address: "Travessa Antônio Marcos",
+    address: "Travessa Antônio Marcos, 79",
     agency: "Foxter",
     photo: "fotos/branquinha.jpg",
     href: "https://www.foxterciaimobiliaria.com.br/imovel/1020012?corretor=vera-koren",
     condo: false,
     finance: false,
-    summary: "Casa residencial de 190 m² com 3 dormitórios e 2 vagas, na Travessa Antônio Marcos, bairro Branquinha."
+    summary: "Casa residencial de 190 m² com 3 dormitórios, 2 suítes e 2 vagas, na Travessa Antônio Marcos, 79, bairro Branquinha."
   },
   {
     id: "querencia",
@@ -828,7 +857,7 @@ const HOMES = [
     baths: 2,
     area: "235 m²",
     place: "São Lucas",
-    address: "Rua Cangerana, 6614",
+    address: "Rua Cangerana, 6614, Cantegril II",
     agency: "Auxiliadora Predial",
     photo: "fotos/sao-lucas.jpg",
     href: "https://www.auxiliadorapredial.com.br/imovel/venda/741464/casa+Viam%C3%A3o+Rio+Grande+do+Sul/11748",
@@ -880,7 +909,7 @@ const ROUTE_OF = {
 const ROUTE_EXTRA = {
   "sitio": "O anúncio coloca a casa cerca de 800 m depois da rodovia, num condomínio sem nome. Esses 800 m não entram na linha."
 };
-const ROUTES = {"querencia": {"km": 1.7, "min": 5, "line": [[-30.0798, -51.03764], [-30.0802, -51.03796], [-30.07973, -51.03877], [-30.07983, -51.03885], [-30.07921, -51.03982], [-30.07943, -51.04047], [-30.0796, -51.04071], [-30.07991, -51.0409], [-30.08013, -51.04092], [-30.07992, -51.04165], [-30.07994, -51.04171], [-30.08117, -51.04286], [-30.08108, -51.04331], [-30.08045, -51.04299], [-30.08013, -51.0427], [-30.0794, -51.04378], [-30.07877, -51.04444], [-30.07803, -51.0453], [-30.07789, -51.04555], [-30.07899, -51.04638], [-30.07915, -51.04659], [-30.07923, -51.04682], [-30.08018, -51.04785], [-30.08059, -51.04712]], "note": "A linha vai até a Rua Vista Alegre, em Querência. O número 88 não está no mapa."}, "sao-lucas": {"km": 6.2, "min": 12, "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08287, -51.0345], [-30.08278, -51.03413], [-30.08083, -51.03586], [-30.07987, -51.03701], [-30.07682, -51.04197], [-30.07638, -51.04317], [-30.07602, -51.04557], [-30.0761, -51.04672], [-30.07651, -51.04785], [-30.07687, -51.04863], [-30.07754, -51.0495], [-30.08324, -51.05397], [-30.08505, -51.05572], [-30.08817, -51.05958], [-30.08783, -51.06029], [-30.08724, -51.06065], [-30.0869, -51.06072], [-30.08616, -51.06041], [-30.08537, -51.06069], [-30.08498, -51.06198], [-30.08507, -51.06267], [-30.08479, -51.06311], [-30.08425, -51.06313], [-30.08384, -51.06253], [-30.08349, -51.06245], [-30.08283, -51.06286], [-30.08264, -51.06348], [-30.08206, -51.06362], [-30.08173, -51.06395], [-30.08141, -51.06389], [-30.08132, -51.06369], [-30.08062, -51.06376], [-30.07836, -51.06431], [-30.07845, -51.0669], [-30.07833, -51.06711], [-30.07726, -51.06768], [-30.07524, -51.06659], [-30.075, -51.06871]], "note": "A linha vai até o Cantegril II, o condomínio da Rua Cangerana, 6614."}, "taruma": {"km": 2.4, "min": 5, "line": [[-30.0798, -51.03764], [-30.0802, -51.03796], [-30.07973, -51.03877], [-30.07983, -51.03885], [-30.07921, -51.03982], [-30.07855, -51.0393], [-30.07939, -51.03792], [-30.0793, -51.03784], [-30.07799, -51.0376], [-30.07653, -51.03708], [-30.07512, -51.03645], [-30.07447, -51.03581], [-30.07425, -51.03569], [-30.07342, -51.03476], [-30.07275, -51.0344], [-30.07215, -51.0339], [-30.07179, -51.03331], [-30.07169, -51.03189], [-30.07152, -51.03116], [-30.07106, -51.03054], [-30.07028, -51.02994], [-30.07053, -51.02962], [-30.07024, -51.02869], [-30.07044, -51.02834], [-30.07043, -51.02813], [-30.06967, -51.02528], [-30.06931, -51.02538]], "note": "A linha vai até a Rua Venâncio Aires, no Tarumã. O número 267 não está no mapa."}, "branquinha": {"km": 14.6, "min": 19, "line": [[-30.0798, -51.03764], [-30.08692, -51.03046], [-30.08866, -51.02256], [-30.09351, -51.02049], [-30.10408, -51.01746], [-30.10644, -51.01815], [-30.11116, -51.01767], [-30.11286, -51.01839], [-30.11501, -51.02055], [-30.1187, -51.02199], [-30.12178, -51.0279], [-30.1239, -51.02829], [-30.12717, -51.0269], [-30.13073, -51.02882], [-30.13682, -51.02823], [-30.14608, -51.03528], [-30.15569, -51.04011], [-30.15526, -51.04182], [-30.1528, -51.04483], [-30.15195, -51.047], [-30.14919, -51.04973], [-30.14958, -51.05097], [-30.15155, -51.05237], [-30.15226, -51.05371], [-30.15214, -51.05827], [-30.15272, -51.06086], [-30.14976, -51.06249], [-30.1488, -51.07056], [-30.15003, -51.07621], [-30.14924, -51.07628], [-30.14917, -51.07566]], "note": "A linha vai até a Rua Antônio Marcos, na Branquinha. O anúncio não traz número."}, "krahe": {"km": 1.6, "min": 3, "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08172, -51.03555], [-30.08646, -51.03845], [-30.08725, -51.03874], [-30.0881, -51.03872], [-30.09146, -51.03787], [-30.09223, -51.03771], [-30.0924, -51.0378]], "note": "A linha vai até a Estrada Marciano José Goulart, no Krahe. O anúncio não traz número."}, "rancho": {"km": 23.4, "min": 31, "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13538, -50.91475], [-30.14123, -50.89361], [-30.14162, -50.88816], [-30.13575, -50.85833], [-30.13129, -50.85269], [-30.13393, -50.85126], [-30.13565, -50.84579], [-30.13522, -50.84236], [-30.13721, -50.83909], [-30.13564, -50.83328], [-30.13757, -50.82961], [-30.14048, -50.8279]], "note": "A linha vai até o condomínio Rancho Alegre e Feliz, o fechado com lagoa em Rancho Alegre."}, "rancho-fox": {"km": 21.4, "min": 27, "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13538, -50.91475], [-30.1417, -50.88973], [-30.13575, -50.85833], [-30.13129, -50.85269], [-30.13393, -50.85126], [-30.13565, -50.84579], [-30.13519, -50.84354]], "note": "A linha vai até a Estrada Rancho Alegre. O anúncio não traz o número da casa."}, "goufe": {"km": 21.6, "min": 28, "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13425, -50.91726], [-30.14123, -50.89361], [-30.14133, -50.88628], [-30.13505, -50.85655], [-30.13129, -50.85269], [-30.12076, -50.85613]], "note": "A linha vai até o Goufe II. Os anúncios não separam o lote, então estas casas compartilham o mesmo caminho."}, "rs040": {"km": 20.3, "min": 25, "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12656, -50.92816], [-30.13425, -50.91726], [-30.13605, -50.9124], [-30.14123, -50.89361], [-30.14162, -50.88816], [-30.13575, -50.85833], [-30.13115, -50.85259]], "note": "A linha vai até a RS-040, na Parada 91, em Águas Claras."}};
+const ROUTES = {"querencia": {"km": 1.8, "min": 4, "note": "A linha termina no ponto do anúncio, na Rua Vista Alegre, 88.", "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08026, -51.03692], [-30.08054, -51.03713], [-30.08131, -51.038], [-30.08341, -51.03927], [-30.0826, -51.04105], [-30.08349, -51.04218], [-30.08321, -51.04271], [-30.08422, -51.04355], [-30.08123, -51.04879], [-30.08054, -51.0491], [-30.08035, -51.04843]]}, "sao-lucas": {"km": 5.5, "min": 10, "note": "A linha termina no ponto do anúncio, na Rua Cangerana, 6614, dentro do Cantegril II.", "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08287, -51.0345], [-30.08278, -51.03413], [-30.08083, -51.03586], [-30.07987, -51.03701], [-30.07682, -51.04197], [-30.07638, -51.04317], [-30.07602, -51.04557], [-30.0761, -51.04672], [-30.07651, -51.04785], [-30.07687, -51.04863], [-30.07754, -51.0495], [-30.08324, -51.05397], [-30.08505, -51.05572], [-30.08817, -51.05958], [-30.08783, -51.06029], [-30.08724, -51.06065], [-30.0869, -51.06072], [-30.08616, -51.06041], [-30.08537, -51.06069], [-30.08498, -51.06198], [-30.08507, -51.06267], [-30.08479, -51.06311], [-30.08455, -51.0632], [-30.08425, -51.06313], [-30.08384, -51.06253], [-30.08349, -51.06245], [-30.08283, -51.06286], [-30.08264, -51.06348], [-30.08206, -51.06362], [-30.08173, -51.06395], [-30.08141, -51.06389], [-30.0813, -51.06305], [-30.07988, -51.06326], [-30.07965, -51.06256], [-30.07791, -51.06254]]}, "taruma": {"km": 2.5, "min": 5, "note": "A linha termina no ponto do anúncio, na Rua Venâncio Aires, 267.", "line": [[-30.0798, -51.03764], [-30.0802, -51.03796], [-30.07921, -51.03982], [-30.07855, -51.0393], [-30.07939, -51.03792], [-30.0793, -51.03784], [-30.07799, -51.0376], [-30.07512, -51.03645], [-30.07342, -51.03476], [-30.07215, -51.0339], [-30.07179, -51.03331], [-30.07165, -51.03157], [-30.07138, -51.03089], [-30.07074, -51.03026], [-30.06938, -51.02934], [-30.06849, -51.02737], [-30.06765, -51.02661], [-30.06813, -51.02574]]}, "branquinha": {"km": 14.7, "min": 19, "note": "A linha termina no ponto do anúncio, na Travessa Antônio Marcos, 79.", "line": [[-30.0798, -51.03764], [-30.08692, -51.03046], [-30.08866, -51.02256], [-30.09351, -51.02049], [-30.10408, -51.01746], [-30.10644, -51.01815], [-30.11116, -51.01767], [-30.11286, -51.01839], [-30.11501, -51.02055], [-30.1187, -51.02199], [-30.12178, -51.0279], [-30.1239, -51.02829], [-30.12717, -51.0269], [-30.13073, -51.02882], [-30.13682, -51.02823], [-30.14608, -51.03528], [-30.15569, -51.04011], [-30.15526, -51.04182], [-30.1528, -51.04483], [-30.15195, -51.047], [-30.14919, -51.04973], [-30.14958, -51.05097], [-30.15155, -51.05237], [-30.15226, -51.05371], [-30.15214, -51.05827], [-30.15272, -51.06086], [-30.14976, -51.06249], [-30.1488, -51.07056], [-30.15003, -51.07621], [-30.14924, -51.07628], [-30.14914, -51.07548]]}, "krahe": {"km": 1.9, "min": 4, "note": "A linha termina no ponto do anúncio, na Estrada Marciano José Goulart, 336.", "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08172, -51.03555], [-30.08669, -51.03857], [-30.08791, -51.03875], [-30.09225, -51.03771], [-30.09286, -51.03803], [-30.09371, -51.03926], [-30.09426, -51.03953]]}, "rancho-fox": {"km": 21.3, "min": 27, "note": "A linha termina no ponto do anúncio, na Estrada Rancho Alegre, 632, no empreendimento Rancho Alegre.", "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13538, -50.91475], [-30.1417, -50.88973], [-30.13575, -50.85833], [-30.13129, -50.85269], [-30.13393, -50.85126], [-30.13556, -50.84516]]}, "rancho": {"km": 23.4, "min": 31, "note": "A linha vai até o condomínio Rancho Alegre e Feliz. O anúncio do chalé não traz o número do lote.", "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13538, -50.91475], [-30.14123, -50.89361], [-30.14162, -50.88816], [-30.13575, -50.85833], [-30.13129, -50.85269], [-30.13393, -50.85126], [-30.13565, -50.84579], [-30.13522, -50.84236], [-30.13721, -50.83909], [-30.13564, -50.83328], [-30.13757, -50.82961], [-30.14048, -50.8279]]}, "goufe": {"km": 21.6, "min": 28, "note": "A linha vai até o Goufe II. Os anúncios não informam rua nem lote, então estas casas compartilham o mesmo caminho.", "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13425, -50.91726], [-30.14123, -50.89361], [-30.14133, -50.88628], [-30.13505, -50.85655], [-30.13129, -50.85269], [-30.12076, -50.85613]]}, "rs040": {"km": 20.3, "min": 25, "note": "A linha vai até a RS-040, na Parada 91, em Águas Claras. O anúncio não traz o endereço completo.", "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12656, -50.92816], [-30.13425, -50.91726], [-30.13605, -50.9124], [-30.14123, -50.89361], [-30.14162, -50.88816], [-30.13575, -50.85833], [-30.13115, -50.85259]]}};
 const MAX_KM = 23.4;
 function kmText(km) {
   return km.toFixed(1).replace(".", ",") + " km";
@@ -954,6 +983,220 @@ function tripBlock(home) {
   copy.append(strong, em, track);
   wrap.appendChild(copy);
   return wrap;
+}
+function coordText(lat, lon) {
+  const ns = lat < 0 ? "S" : "N";
+  const ew = lon < 0 ? "O" : "L";
+  return Math.abs(lat).toFixed(5).replace(".", ",") + "° " + ns + ", " + Math.abs(lon).toFixed(5).replace(".", ",") + "° " + ew;
+}
+const LOC = {
+  sitio: {
+    line: "RS-040, a cerca de 800 m · Águas Claras",
+    where: "Viamão, RS · condomínio sem nome no anúncio",
+    query: "RS-040, Águas Claras, Viamão, RS",
+    rows: [
+      ["Endereço", "RS-040, cerca de 800 m da rodovia"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["Condomínio", "Dentro de condomínio; o anúncio não diz o nome"],
+      ["Referência", "Parada 91 da RS-040. A casa fica uns 800 m além da rodovia."]
+    ]
+  },
+  "goufe-1805": {
+    line: "Condomínio Goufe II · Águas Claras",
+    where: "Viamão, RS · lote não informado",
+    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
+    rows: [
+      ["Condomínio", "Goufe II, portaria 24 horas"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["Endereço", "Rua e lote não constam no anúncio"],
+      ["No terreno", "Casa principal e casa anexa, mais de 1.000 m²"]
+    ]
+  },
+  rs040: {
+    line: "Condomínio fechado na RS-040 · Águas Claras",
+    where: "Viamão, RS · nome do condomínio não informado",
+    query: "RS-040, Águas Claras, Viamão, RS",
+    rows: [
+      ["Endereço", "Às margens da RS-040"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["Condomínio", "Fechado, com portão eletrônico. O anúncio não traz o nome nem o lote."],
+      ["Terreno", "Cerca de 590 m²"]
+    ]
+  },
+  rancho: {
+    line: "Rancho Alegre e Feliz · Águas Claras",
+    where: "Viamão, RS · lote não informado",
+    query: "Condomínio Rancho Alegre e Feliz, Águas Claras, Viamão, RS",
+    rows: [
+      ["Condomínio", "Rancho Alegre e Feliz, fechado, com lagoa"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["Endereço", "Lote não informado no anúncio"],
+      ["Referência", "Estrada Rancho Alegre, distrito de Águas Claras"]
+    ]
+  },
+  "goufe-1794": {
+    line: "Condomínio Goufe II · Águas Claras",
+    where: "Viamão, RS · lote não informado",
+    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
+    rows: [
+      ["Condomínio", "Goufe II, portaria 24 horas"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["Endereço", "Rua e lote não constam no anúncio"],
+      ["Terreno", "1.015 m², plano"]
+    ]
+  },
+  "goufe-1765": {
+    line: "Condomínio Goufe II · Águas Claras",
+    where: "Viamão, RS · lote não informado",
+    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
+    rows: [
+      ["Condomínio", "Goufe II, portaria 24 horas"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["Endereço", "Rua e lote não constam no anúncio"],
+      ["Terreno", "1.015 m², com piscina e pomar"]
+    ]
+  },
+  "goufe-1725": {
+    line: "Condomínio Goufe II · Águas Claras",
+    where: "Viamão, RS · CEP da rua não informado",
+    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
+    rows: [
+      ["Condomínio", "Goufe II, portaria 24 horas"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["Endereço", "Rua e lote não constam no anúncio"],
+      ["Terreno", "556 m², plano e fechado"],
+      ["Do condomínio", "Piscina, lago e quadra"]
+    ]
+  },
+  "goufe-1719": {
+    line: "Condomínio Goufe II · Águas Claras",
+    where: "Viamão, RS · perto da Casa Perdigão",
+    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
+    rows: [
+      ["Condomínio", "Goufe II, onde o Dr. Roberto morava"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["Endereço", "Rua e lote não constam no anúncio"],
+      ["Referência", "Perto da Casa Perdigão"],
+      ["Terreno", "Mais de 500 m², plano e cercado"]
+    ]
+  },
+  krahe: {
+    line: "Estrada Marciano José Goulart, 336 · Krahe",
+    where: "Viamão, RS · CEP 94435-400",
+    query: "Estrada Marciano José Goulart, 336, Krahe, Viamão, RS, 94435-400",
+    rows: [
+      ["Endereço", "Estrada Marciano José Goulart, 336"],
+      ["Bairro", "Krahe"],
+      ["Cidade", "Viamão, RS"],
+      ["CEP", "94435-400"],
+      ["Coordenadas", coordText(-30.0942538, -51.0395374)]
+    ]
+  },
+  "rancho-fox": {
+    line: "Estrada Rancho Alegre, 632 · Águas Claras",
+    where: "Viamão, RS · CEP 94576-100",
+    query: "Estrada Rancho Alegre, 632, Águas Claras, Viamão, RS, 94576-100",
+    rows: [
+      ["Endereço", "Estrada Rancho Alegre, 632"],
+      ["Empreendimento", "Rancho Alegre"],
+      ["Bairro", "Águas Claras"],
+      ["Cidade", "Viamão, RS"],
+      ["CEP", "94576-100"],
+      ["Condomínio", "R$ 300 por mês"],
+      ["Coordenadas", coordText(-30.1356057, -50.845142)]
+    ]
+  },
+  branquinha: {
+    line: "Travessa Antônio Marcos, 79 · Branquinha",
+    where: "Viamão, RS · CEP 94463-532",
+    query: "Travessa Antônio Marcos, 79, Branquinha, Viamão, RS, 94463-532",
+    rows: [
+      ["Endereço", "Travessa Antônio Marcos, 79"],
+      ["Bairro", "Branquinha"],
+      ["Cidade", "Viamão, RS"],
+      ["CEP", "94463-532"],
+      ["Coordenadas", coordText(-30.1493, -51.0754533)]
+    ]
+  },
+  querencia: {
+    line: "Rua Vista Alegre, 88 · Querência",
+    where: "Viamão, RS · CEP 94440-110",
+    query: "Rua Vista Alegre, 88, Querência, Viamão, RS, 94440-110",
+    rows: [
+      ["Endereço", "Rua Vista Alegre, 88"],
+      ["Bairro", "Querência"],
+      ["Cidade", "Viamão, RS"],
+      ["CEP", "94440-110"],
+      ["Coordenadas", coordText(-30.0802325, -51.0484711)]
+    ]
+  },
+  "sao-lucas": {
+    line: "Rua Cangerana, 6614 · São Lucas",
+    where: "Cantegril II · Viamão, RS · CEP 94451-180",
+    query: "Rua Cangerana, 6614, Cantegril II, São Lucas, Viamão, RS, 94451-180",
+    rows: [
+      ["Endereço", "Rua Cangerana, 6614"],
+      ["Condomínio", "Cantegril II"],
+      ["Bairro", "São Lucas"],
+      ["Cidade", "Viamão, RS"],
+      ["CEP", "94451-180"],
+      ["Condomínio mensal", "R$ 570"],
+      ["Coordenadas", coordText(-30.0779102, -51.0625337)]
+    ]
+  },
+  taruma: {
+    line: "Rua Venâncio Aires, 267 · Tarumã",
+    where: "Viamão, RS · CEP 94415-200",
+    query: "Rua Venâncio Aires, 267, Tarumã, Viamão, RS, 94415-200",
+    rows: [
+      ["Endereço", "Rua Venâncio Aires, 267"],
+      ["Bairro", "Tarumã"],
+      ["Cidade", "Viamão, RS"],
+      ["CEP", "94415-200"],
+      ["Coordenadas", coordText(-30.068134, -51.0257371)]
+    ]
+  }
+};
+function mapsSearch(query) {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+}
+function locationBlock(home) {
+  const loc = LOC[home.id];
+  const box = document.createElement("section");
+  box.className = "loc";
+  const title = document.createElement("p");
+  title.textContent = "Localização";
+  box.appendChild(title);
+  loc.rows.forEach(function (pair) {
+    const row = document.createElement("div");
+    const k = document.createElement("span");
+    k.className = "k";
+    k.textContent = pair[0];
+    const v = document.createElement("span");
+    v.className = "v";
+    const canLink = pair[0] === "Endereço" && !/não consta|não informado|cerca de/.test(pair[1]);
+    if (canLink) {
+      const a = document.createElement("a");
+      a.href = mapsSearch(loc.query);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = pair[1];
+      v.appendChild(a);
+    } else {
+      v.textContent = pair[1];
+    }
+    row.append(k, v);
+    box.appendChild(row);
+  });
+  return box;
 }
 function pinText(home) {
   const route = routeOf(home);
@@ -1135,7 +1378,11 @@ function card(home) {
   if (home.was) article.querySelector(".was").textContent = brl.format(home.was);
   article.querySelector(".title").textContent = home.title;
   article.querySelector(".meta").textContent = meta;
-  article.querySelector(".addr").textContent = home.address + " · " + home.place.replace(/ /g, "\u00A0");
+  article.querySelector(".addr").textContent = LOC[home.id].line;
+  const where = document.createElement("p");
+  where.className = "where";
+  where.textContent = LOC[home.id].where;
+  article.querySelector(".addr").after(where);
   article.querySelector(".agency").textContent = home.agency + " · " + listingCode(home);
   article.querySelector(".body").appendChild(tripBlock(home));
   heart.addEventListener("click", function (event) {
@@ -1254,7 +1501,7 @@ function fillSheet(home) {
   ].filter(Boolean).join(" · ");
   const addr = document.createElement("p");
   addr.className = "addr";
-  addr.textContent = home.address + " · " + home.agency + " · " + listingCode(home);
+  addr.textContent = home.agency + " · " + listingCode(home);
   const summary = document.createElement("p");
   summary.className = "summary";
   summary.textContent = home.summary;
@@ -1265,7 +1512,7 @@ function fillSheet(home) {
   const pin = document.createElement("p");
   pin.className = "pin-note";
   pin.textContent = pinText(home);
-  scroll.append(photo, price, title, meta, addr, trip, mapEl, pin);
+  scroll.append(photo, price, title, meta, addr, trip, locationBlock(home), mapEl, pin);
   if (home.was) {
     const was = document.createElement("p");
     was.className = "was";
