@@ -109,7 +109,6 @@
   .mobile-steps p { margin: 0; }
   .mobile-steps strong { color: var(--ink); }
   .section-lead { margin: -4px 0 10px; }
-  .filter-help { margin: 10px 0 0; }
   .sheet-step { margin: 8px 0 4px; }
   .trip-legend { margin: 8px 0 0; }
   @media (min-width: 1000px) {
@@ -155,8 +154,7 @@
     .howto strong { display: block; font-size: 17px; }
     .howto p { margin: 2px 0 0; color: var(--muted); }
     .legend-line { margin: 0; color: var(--muted); font-size: 14px; }
-    .mobile-steps, .filter-help { display: none; }
-    .chips { flex-wrap: wrap; overflow: visible; }
+    .mobile-steps { display: none; }
     .sheet {
       position: relative;
       grid-column: 2;
@@ -262,30 +260,6 @@
     padding: 0 1px;
   }
   html[data-theme="dark"] mark { background: #6a5420; color: #fff6d8; }
-  .chips {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 10px 16px 12px;
-    margin: 0 -16px;
-    scrollbar-width: none;
-  }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip {
-    border: 0;
-    background: var(--chip);
-    color: var(--ink);
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 13.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    flex: none;
-  }
-  .chip[aria-pressed="true"] {
-    background: var(--ink);
-    color: var(--bg);
-  }
   .scroller {
     flex: 1;
     overflow-y: auto;
@@ -696,8 +670,6 @@
         <button type="button" id="clear-q" hidden aria-label="Limpar pesquisa">×</button>
       </label>
       <p class="found" id="found" hidden aria-live="polite"></p>
-      <p class="section-lead filter-help">Filtrar a lista. No celular, deslize os botões para o lado.</p>
-      <div class="chips" id="chips" role="toolbar" aria-label="Filtros"></div>
     </header>
     <div class="workspace">
     <div class="pane">
@@ -1399,17 +1371,8 @@ function drawAtlas() {
   atlas.fitBounds(bounds, { padding: [36, 28, 92, 28] });
   setTimeout(function () { if (atlas) atlas.invalidateSize(); }, 60);
 }
-const FILTERS = [
-  ["todos", "Todos"],
-  ["conversa", "Na conversa"],
-  ["condo", "Em condomínio"],
-  ["finance", "Aceita financiamento"],
-  ["ate450", "Até R$ 450 mil"]
-];
-
 const state = {
   tab: "all",
-  filter: "todos",
   q: "",
   saved: loadSaved()
 };
@@ -1422,7 +1385,6 @@ function storeSaved() {
   localStorage.setItem("casas-salvos", JSON.stringify([...state.saved]));
 }
 
-const chipsEl = document.getElementById("chips");
 const listEl = document.getElementById("list");
 const railEl = document.getElementById("rail");
 const spotlightBlock = document.getElementById("spotlight-block");
@@ -1432,20 +1394,6 @@ const sheet = document.getElementById("sheet");
 const scrim = document.getElementById("scrim");
 const toast = document.getElementById("toast");
 let toastTimer = 0;
-
-FILTERS.forEach(function (pair) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "chip";
-  b.dataset.filter = pair[0];
-  b.textContent = pair[1];
-  b.setAttribute("aria-pressed", pair[0] === "todos" ? "true" : "false");
-  b.addEventListener("click", function () {
-    state.filter = pair[0];
-    render();
-  });
-  chipsEl.appendChild(b);
-});
 
 function fold(value) {
   return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -1475,10 +1423,6 @@ function queryWords() {
 }
 function matches(home) {
   if (state.tab === "saved" && !state.saved.has(home.id)) return false;
-  if (state.filter === "conversa" && !home.spotlight) return false;
-  if (state.filter === "condo" && !home.condo) return false;
-  if (state.filter === "finance" && !home.finance) return false;
-  if (state.filter === "ate450" && home.price > 450000) return false;
   const words = queryWords();
   if (!words.length) return true;
   const blob = searchBlob(home);
@@ -1595,9 +1539,6 @@ function card(home) {
 }
 
 function render() {
-  document.querySelectorAll(".chip").forEach(function (chip) {
-    chip.setAttribute("aria-pressed", chip.dataset.filter === state.filter ? "true" : "false");
-  });
   document.getElementById("tab-all").setAttribute("aria-selected", state.tab === "all" ? "true" : "false");
   document.getElementById("tab-map").setAttribute("aria-selected", state.tab === "map" ? "true" : "false");
   document.getElementById("tab-saved").setAttribute("aria-selected", state.tab === "saved" ? "true" : "false");
@@ -1606,7 +1547,7 @@ function render() {
   document.getElementById("atlas-wrap").hidden = !onMap;
 
   const visible = HOMES.filter(matches);
-  const showRail = state.tab === "all" && state.filter === "todos" && !state.q.trim();
+  const showRail = state.tab === "all" && !state.q.trim();
   spotlightBlock.hidden = !showRail;
   railEl.replaceChildren();
   if (showRail) {
@@ -1617,14 +1558,12 @@ function render() {
 
   listLabel.textContent = state.q.trim()
     ? "Resultado da pesquisa"
-    : (state.tab === "saved" ? "Casas salvas" : (state.filter === "todos" ? "Todas as casas" : "Casas deste filtro"));
+    : (state.tab === "saved" ? "Casas salvas" : "Todas as casas");
   const lead = document.getElementById("list-lead");
   if (lead) {
     lead.textContent = state.tab === "saved"
       ? "Toque numa casa para abrir a ficha. O coração tira ela desta lista."
-      : (state.filter === "todos"
-        ? "Toque num card para ver endereço, caminho e anúncio."
-        : "Toque num card para continuar.");
+      : "Toque num card para ver endereço, caminho e anúncio.";
   }
   const hint = document.getElementById("hint");
   if (hint) {
@@ -1639,9 +1578,7 @@ function render() {
     const typed = state.q.trim();
     p.textContent = typed
       ? "Nenhuma casa com “" + typed + "”. Apague uma letra para ampliar."
-      : (state.tab === "saved"
-        ? "Nenhuma casa salva ainda. Volte em Lista e toque no coração."
-        : "Nenhuma casa com esse filtro. Toque em Todos para ver a lista inteira.");
+      : "Nenhuma casa salva ainda. Volte em Lista e toque no coração.";
     listEl.appendChild(p);
   } else {
     visible.forEach(function (home) { listEl.appendChild(card(home)); });
