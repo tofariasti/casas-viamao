@@ -14,6 +14,7 @@
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script>
 (function () {
   var q = new URLSearchParams(location.search).get("tema");
@@ -342,13 +343,70 @@
     font-size: 12px;
     line-height: 1.4;
   }
+  .trip {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .trip svg { width: 96px; height: 58px; display: block; }
+  .trip strong { display: block; font-size: 16px; letter-spacing: -0.03em; }
+  .trip em { display: block; color: var(--muted); font-style: normal; font-size: 12.5px; margin-top: 1px; }
+  .track {
+    margin-top: 7px;
+    height: 6px;
+    background: var(--chip);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .track i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    min-width: 8px;
+  }
+  .detail-map {
+    height: 240px;
+    margin: 12px -16px 0;
+    background: var(--photo);
+  }
+  .pin-note { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+  .atlas-wrap { flex: 1; min-height: 0; position: relative; background: var(--photo); }
+  .atlas-wrap[hidden] { display: none !important; }
+  .atlas { position: absolute; inset: 0; }
+  .map-hint {
+    position: absolute;
+    z-index: 500;
+    left: 10px;
+    right: 10px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+  }
+  .leaflet-container { font-family: inherit; background: var(--photo); }
+  .leaflet-container img { max-width: none !important; }
+  .leaflet-bottom { margin-bottom: 8px; }
+  .atlas-wrap .leaflet-bottom { margin-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  html[data-theme="dark"] .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92);
+  }
   nav.tabs {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
     background: var(--tab);
     border-top: 1px solid var(--line);
@@ -526,12 +584,20 @@
         <h2 id="list-label">Todos os anúncios</h2>
         <div class="list" id="list"></div>
       </section>
-      <p class="foot">Fotos e preços lidos nos anúncios em 26 nov 2026. Toque num imóvel para abrir o anúncio.</p>
+      <p class="foot">Fotos e preços lidos nos anúncios em 26 nov 2026. O caminho é de carro, sem trânsito, saindo da Av. Senador Salgado Filho, 9533, sala 15. Onde o anúncio não traz o número, a linha vai até a rua ou o condomínio.</p>
     </main>
+    <div class="atlas-wrap" id="atlas-wrap" hidden>
+      <div class="atlas" id="atlas"></div>
+      <p class="map-hint">Cada linha sai do escritório, na Salgado Filho, 9533. Toque num ponto para abrir o imóvel.</p>
+    </div>
     <nav class="tabs" aria-label="Seções">
       <button class="tab" id="tab-all" type="button" aria-selected="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
         Imóveis
+      </button>
+      <button class="tab" id="tab-map" type="button" aria-selected="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+        Mapa
       </button>
       <button class="tab" id="tab-saved" type="button" aria-selected="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.2L6 20V5a1 1 0 0 1 1-1z"/></svg>
@@ -543,6 +609,7 @@
     <div class="toast" id="toast" role="status"></div>
   </div>
 </div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 const HOMES = [
   {
@@ -792,6 +859,185 @@ function listingCode(home) {
   const match = home.href.match(/listingID=(\d+)/) || home.href.match(/\/imovel\/(?:venda\/)?(\d+)/) || home.href.match(/cod-(\d+)/);
   return match ? match[1] : "";
 }
+
+const OFFICE = { lat: -30.0797675, lon: -51.0377053 };
+const ROUTE_OF = {
+  "sitio": "rs040",
+  "goufe-1805": "goufe",
+  "rs040": "rs040",
+  "rancho": "rancho",
+  "goufe-1794": "goufe",
+  "goufe-1765": "goufe",
+  "goufe-1725": "goufe",
+  "goufe-1719": "goufe",
+  "krahe": "krahe",
+  "rancho-fox": "rancho-fox",
+  "branquinha": "branquinha",
+  "querencia": "querencia",
+  "sao-lucas": "sao-lucas",
+  "taruma": "taruma"
+};
+const ROUTE_EXTRA = {
+  "sitio": "O anúncio coloca a casa cerca de 800 m depois da rodovia, num condomínio sem nome. Esses 800 m não entram na linha."
+};
+const ROUTES = {"querencia": {"km": 1.7, "min": 5, "line": [[-30.0798, -51.03764], [-30.0802, -51.03796], [-30.07973, -51.03877], [-30.07983, -51.03885], [-30.07921, -51.03982], [-30.07943, -51.04047], [-30.0796, -51.04071], [-30.07991, -51.0409], [-30.08013, -51.04092], [-30.07992, -51.04165], [-30.07994, -51.04171], [-30.08117, -51.04286], [-30.08108, -51.04331], [-30.08045, -51.04299], [-30.08013, -51.0427], [-30.0794, -51.04378], [-30.07877, -51.04444], [-30.07803, -51.0453], [-30.07789, -51.04555], [-30.07899, -51.04638], [-30.07915, -51.04659], [-30.07923, -51.04682], [-30.08018, -51.04785], [-30.08059, -51.04712]], "note": "A linha vai até a Rua Vista Alegre, em Querência. O número 88 não está no mapa."}, "sao-lucas": {"km": 6.2, "min": 12, "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08287, -51.0345], [-30.08278, -51.03413], [-30.08083, -51.03586], [-30.07987, -51.03701], [-30.07682, -51.04197], [-30.07638, -51.04317], [-30.07602, -51.04557], [-30.0761, -51.04672], [-30.07651, -51.04785], [-30.07687, -51.04863], [-30.07754, -51.0495], [-30.08324, -51.05397], [-30.08505, -51.05572], [-30.08817, -51.05958], [-30.08783, -51.06029], [-30.08724, -51.06065], [-30.0869, -51.06072], [-30.08616, -51.06041], [-30.08537, -51.06069], [-30.08498, -51.06198], [-30.08507, -51.06267], [-30.08479, -51.06311], [-30.08425, -51.06313], [-30.08384, -51.06253], [-30.08349, -51.06245], [-30.08283, -51.06286], [-30.08264, -51.06348], [-30.08206, -51.06362], [-30.08173, -51.06395], [-30.08141, -51.06389], [-30.08132, -51.06369], [-30.08062, -51.06376], [-30.07836, -51.06431], [-30.07845, -51.0669], [-30.07833, -51.06711], [-30.07726, -51.06768], [-30.07524, -51.06659], [-30.075, -51.06871]], "note": "A linha vai até o Cantegril II, o condomínio da Rua Cangerana, 6614."}, "taruma": {"km": 2.4, "min": 5, "line": [[-30.0798, -51.03764], [-30.0802, -51.03796], [-30.07973, -51.03877], [-30.07983, -51.03885], [-30.07921, -51.03982], [-30.07855, -51.0393], [-30.07939, -51.03792], [-30.0793, -51.03784], [-30.07799, -51.0376], [-30.07653, -51.03708], [-30.07512, -51.03645], [-30.07447, -51.03581], [-30.07425, -51.03569], [-30.07342, -51.03476], [-30.07275, -51.0344], [-30.07215, -51.0339], [-30.07179, -51.03331], [-30.07169, -51.03189], [-30.07152, -51.03116], [-30.07106, -51.03054], [-30.07028, -51.02994], [-30.07053, -51.02962], [-30.07024, -51.02869], [-30.07044, -51.02834], [-30.07043, -51.02813], [-30.06967, -51.02528], [-30.06931, -51.02538]], "note": "A linha vai até a Rua Venâncio Aires, no Tarumã. O número 267 não está no mapa."}, "branquinha": {"km": 14.6, "min": 19, "line": [[-30.0798, -51.03764], [-30.08692, -51.03046], [-30.08866, -51.02256], [-30.09351, -51.02049], [-30.10408, -51.01746], [-30.10644, -51.01815], [-30.11116, -51.01767], [-30.11286, -51.01839], [-30.11501, -51.02055], [-30.1187, -51.02199], [-30.12178, -51.0279], [-30.1239, -51.02829], [-30.12717, -51.0269], [-30.13073, -51.02882], [-30.13682, -51.02823], [-30.14608, -51.03528], [-30.15569, -51.04011], [-30.15526, -51.04182], [-30.1528, -51.04483], [-30.15195, -51.047], [-30.14919, -51.04973], [-30.14958, -51.05097], [-30.15155, -51.05237], [-30.15226, -51.05371], [-30.15214, -51.05827], [-30.15272, -51.06086], [-30.14976, -51.06249], [-30.1488, -51.07056], [-30.15003, -51.07621], [-30.14924, -51.07628], [-30.14917, -51.07566]], "note": "A linha vai até a Rua Antônio Marcos, na Branquinha. O anúncio não traz número."}, "krahe": {"km": 1.6, "min": 3, "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08172, -51.03555], [-30.08646, -51.03845], [-30.08725, -51.03874], [-30.0881, -51.03872], [-30.09146, -51.03787], [-30.09223, -51.03771], [-30.0924, -51.0378]], "note": "A linha vai até a Estrada Marciano José Goulart, no Krahe. O anúncio não traz número."}, "rancho": {"km": 23.4, "min": 31, "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13538, -50.91475], [-30.14123, -50.89361], [-30.14162, -50.88816], [-30.13575, -50.85833], [-30.13129, -50.85269], [-30.13393, -50.85126], [-30.13565, -50.84579], [-30.13522, -50.84236], [-30.13721, -50.83909], [-30.13564, -50.83328], [-30.13757, -50.82961], [-30.14048, -50.8279]], "note": "A linha vai até o condomínio Rancho Alegre e Feliz, o fechado com lagoa em Rancho Alegre."}, "rancho-fox": {"km": 21.4, "min": 27, "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13538, -50.91475], [-30.1417, -50.88973], [-30.13575, -50.85833], [-30.13129, -50.85269], [-30.13393, -50.85126], [-30.13565, -50.84579], [-30.13519, -50.84354]], "note": "A linha vai até a Estrada Rancho Alegre. O anúncio não traz o número da casa."}, "goufe": {"km": 21.6, "min": 28, "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13425, -50.91726], [-30.14123, -50.89361], [-30.14133, -50.88628], [-30.13505, -50.85655], [-30.13129, -50.85269], [-30.12076, -50.85613]], "note": "A linha vai até o Goufe II. Os anúncios não separam o lote, então estas casas compartilham o mesmo caminho."}, "rs040": {"km": 20.3, "min": 25, "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12656, -50.92816], [-30.13425, -50.91726], [-30.13605, -50.9124], [-30.14123, -50.89361], [-30.14162, -50.88816], [-30.13575, -50.85833], [-30.13115, -50.85259]], "note": "A linha vai até a RS-040, na Parada 91, em Águas Claras."}};
+const MAX_KM = 23.4;
+function kmText(km) {
+  return km.toFixed(1).replace(".", ",") + " km";
+}
+function routeOf(home) {
+  return ROUTES[ROUTE_OF[home.id]];
+}
+function routeSvg(line) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 160 64");
+  svg.setAttribute("aria-hidden", "true");
+  const cos = Math.cos(-30.1 * Math.PI / 180);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const pts = line.map(function (p) {
+    const x = p[1] * cos;
+    const y = -p[0];
+    minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+    minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    return [x, y];
+  });
+  const pad = 8, w = 144, h = 48;
+  const dx = (maxX - minX) || 0.00001;
+  const dy = (maxY - minY) || 0.00001;
+  const scale = Math.min(w / dx, h / dy);
+  const ox = pad + (w - dx * scale) / 2;
+  const oy = pad + (h - dy * scale) / 2;
+  const mapped = pts.map(function (p) {
+    return [ox + (p[0] - minX) * scale, oy + (p[1] - minY) * scale];
+  });
+  const d = mapped.map(function (p, i) {
+    return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
+  }).join(" ");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", d);
+  path.setAttribute("fill", "none");
+  path.setAttribute("stroke", "currentColor");
+  path.setAttribute("stroke-width", "3.2");
+  path.setAttribute("stroke-linecap", "round");
+  path.setAttribute("stroke-linejoin", "round");
+  function dot(p, filled) {
+    const c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", p[0].toFixed(1));
+    c.setAttribute("cy", p[1].toFixed(1));
+    c.setAttribute("r", filled ? "4.2" : "3.4");
+    c.setAttribute("fill", filled ? "currentColor" : "var(--card)");
+    c.setAttribute("stroke", "currentColor");
+    c.setAttribute("stroke-width", "2");
+    return c;
+  }
+  svg.style.color = "var(--accent)";
+  svg.append(path, dot(mapped[0], false), dot(mapped[mapped.length - 1], true));
+  return svg;
+}
+function tripBlock(home) {
+  const route = routeOf(home);
+  const wrap = document.createElement("div");
+  wrap.className = "trip";
+  wrap.appendChild(routeSvg(route.line));
+  const copy = document.createElement("div");
+  const strong = document.createElement("strong");
+  strong.textContent = route.min + " min";
+  const em = document.createElement("em");
+  em.textContent = kmText(route.km) + " de carro";
+  const track = document.createElement("div");
+  track.className = "track";
+  const bar = document.createElement("i");
+  bar.style.width = Math.max(6, (route.km / MAX_KM) * 100) + "%";
+  track.appendChild(bar);
+  track.title = kmText(route.km) + " em relação ao mais longe, " + kmText(MAX_KM);
+  copy.append(strong, em, track);
+  wrap.appendChild(copy);
+  return wrap;
+}
+function pinText(home) {
+  const route = routeOf(home);
+  return route.note + (ROUTE_EXTRA[home.id] ? " " + ROUTE_EXTRA[home.id] : "");
+}
+function directionsUrl(home) {
+  const end = routeOf(home).line.slice(-1)[0];
+  return "https://www.google.com/maps/dir/?api=1&origin=" + OFFICE.lat + "," + OFFICE.lon + "&destination=" + end[0] + "," + end[1] + "&travelmode=driving";
+}
+function tileUrl() {
+  return "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+}
+function addTiles(map) {
+  if (map._tileLayer) map.removeLayer(map._tileLayer);
+  map._tileLayer = L.tileLayer(tileUrl(), {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(map);
+}
+let detailMap = null;
+let atlas = null;
+let atlasLayer = null;
+function destroyDetailMap() {
+  if (detailMap) {
+    detailMap.remove();
+    detailMap = null;
+  }
+}
+function mountDetailMap(home) {
+  destroyDetailMap();
+  const el = document.getElementById("detail-map");
+  if (!el || typeof L === "undefined") return;
+  const route = routeOf(home);
+  detailMap = L.map(el, { zoomControl: false, attributionControl: true });
+  addTiles(detailMap);
+  const line = L.polyline(route.line, { color: "#1f8a57", weight: 5 }).addTo(detailMap);
+  L.circleMarker(route.line[0], {
+    radius: 7, color: "#0e6b45", weight: 2, fillColor: "#f7f4ee", fillOpacity: 1
+  }).addTo(detailMap).bindTooltip("Escritório");
+  L.circleMarker(route.line[route.line.length - 1], {
+    radius: 7, color: "#0e6b45", weight: 2, fillColor: "#0e6b45", fillOpacity: 1
+  }).addTo(detailMap).bindTooltip(home.title);
+  detailMap.fitBounds(line.getBounds(), { padding: [20, 20] });
+  setTimeout(function () { if (detailMap) detailMap.invalidateSize(); }, 60);
+  setTimeout(function () { if (detailMap) detailMap.invalidateSize(); }, 380);
+}
+function ensureAtlas() {
+  if (atlas || typeof L === "undefined") return;
+  atlas = L.map(document.getElementById("atlas"), { zoomControl: false, attributionControl: true });
+  addTiles(atlas);
+}
+function drawAtlas() {
+  if (!atlas) return;
+  if (atlasLayer) atlas.removeLayer(atlasLayer);
+  atlasLayer = L.layerGroup().addTo(atlas);
+  const visible = HOMES.filter(matches);
+  const seen = {};
+  const bounds = [[OFFICE.lat, OFFICE.lon]];
+  L.circleMarker([OFFICE.lat, OFFICE.lon], {
+    radius: 8, color: "#1c1915", weight: 2, fillColor: "#f4f1ea", fillOpacity: 1
+  }).addTo(atlasLayer).bindTooltip("Escritório", { permanent: true, direction: "top", offset: [0, -8] });
+  visible.forEach(function (home) {
+    const key = ROUTE_OF[home.id];
+    if (!seen[key]) seen[key] = [];
+    seen[key].push(home);
+  });
+  Object.keys(seen).forEach(function (key) {
+    const route = ROUTES[key];
+    const homes = seen[key];
+    L.polyline(route.line, { color: "#1f8a57", weight: 4, opacity: 0.92 }).addTo(atlasLayer);
+    const end = route.line[route.line.length - 1];
+    bounds.push(end);
+    const label = homes.length === 1
+      ? homes[0].title + " · " + route.min + " min · " + kmText(route.km)
+      : homes.length + " casas · " + route.min + " min · " + kmText(route.km);
+    const marker = L.circleMarker(end, {
+      radius: 7, color: "#ffffff", weight: 2, fillColor: "#0e6b45", fillOpacity: 1
+    }).addTo(atlasLayer);
+    marker.bindTooltip(label, { direction: "top" });
+    marker.on("click", function () { openHome(homes[0].id); });
+  });
+  atlas.fitBounds(bounds, { padding: [36, 28, 92, 28] });
+  setTimeout(function () { if (atlas) atlas.invalidateSize(); }, 60);
+}
 const FILTERS = [
   ["todos", "Todos"],
   ["conversa", "Na conversa"],
@@ -891,6 +1137,7 @@ function card(home) {
   article.querySelector(".meta").textContent = meta;
   article.querySelector(".addr").textContent = home.address + " · " + home.place.replace(/ /g, "\u00A0");
   article.querySelector(".agency").textContent = home.agency + " · " + listingCode(home);
+  article.querySelector(".body").appendChild(tripBlock(home));
   heart.addEventListener("click", function (event) {
     event.stopPropagation();
     toggleSaved(home.id);
@@ -912,7 +1159,11 @@ function render() {
     chip.setAttribute("aria-pressed", chip.dataset.filter === state.filter ? "true" : "false");
   });
   document.getElementById("tab-all").setAttribute("aria-selected", state.tab === "all" ? "true" : "false");
+  document.getElementById("tab-map").setAttribute("aria-selected", state.tab === "map" ? "true" : "false");
   document.getElementById("tab-saved").setAttribute("aria-selected", state.tab === "saved" ? "true" : "false");
+  const onMap = state.tab === "map";
+  document.getElementById("scroller").hidden = onMap;
+  document.getElementById("atlas-wrap").hidden = !onMap;
 
   const visible = HOMES.filter(matches);
   const showRail = state.tab === "all" && state.filter === "todos" && !state.q.trim();
@@ -937,6 +1188,12 @@ function render() {
     visible.forEach(function (home) { listEl.appendChild(card(home)); });
   }
 
+  if (onMap) {
+    countEl.textContent = "Do escritório · Salgado Filho, 9533";
+    ensureAtlas();
+    drawAtlas();
+    return;
+  }
   const n = state.tab === "saved" ? state.saved.size : HOMES.length;
   countEl.textContent = n + (n === 1 ? " imóvel" : " imóveis") + " · Viamão";
 }
@@ -1001,7 +1258,14 @@ function fillSheet(home) {
   const summary = document.createElement("p");
   summary.className = "summary";
   summary.textContent = home.summary;
-  scroll.append(photo, price, title, meta, addr);
+  const trip = tripBlock(home);
+  const mapEl = document.createElement("div");
+  mapEl.className = "detail-map";
+  mapEl.id = "detail-map";
+  const pin = document.createElement("p");
+  pin.className = "pin-note";
+  pin.textContent = pinText(home);
+  scroll.append(photo, price, title, meta, addr, trip, mapEl, pin);
   if (home.was) {
     const was = document.createElement("p");
     was.className = "was";
@@ -1023,6 +1287,12 @@ function fillSheet(home) {
   open.target = "_blank";
   open.rel = "noopener noreferrer";
   open.textContent = "Abrir anúncio";
+  const routeLink = document.createElement("a");
+  routeLink.className = "btn ghost";
+  routeLink.href = directionsUrl(home);
+  routeLink.target = "_blank";
+  routeLink.rel = "noopener noreferrer";
+  routeLink.textContent = "Abrir caminho no mapa";
   const copy = document.createElement("button");
   copy.className = "btn ghost";
   copy.type = "button";
@@ -1033,15 +1303,17 @@ function fillSheet(home) {
   save.type = "button";
   save.textContent = saved ? "Remover dos salvos" : "Salvar neste celular";
   save.addEventListener("click", function () { toggleSaved(home.id); });
-  actions.append(open, copy, save);
+  actions.append(open, routeLink, copy, save);
   scroll.appendChild(actions);
   sheet.append(nav, scroll);
   sheet.scrollTop = 0;
   const inner = sheet.querySelector(".sheet-scroll");
   if (inner) inner.scrollTop = 0;
+  setTimeout(function () { mountDetailMap(home); }, 40);
 }
 
 function closeSheet() {
+  destroyDetailMap();
   sheet.classList.remove("on");
   scrim.classList.remove("on");
   history.replaceState(null, "", location.pathname + location.search);
@@ -1080,6 +1352,10 @@ document.getElementById("tab-all").addEventListener("click", function () {
   render();
   document.getElementById("scroller").scrollTop = 0;
 });
+document.getElementById("tab-map").addEventListener("click", function () {
+  state.tab = "map";
+  render();
+});
 document.getElementById("tab-saved").addEventListener("click", function () {
   state.tab = "saved";
   render();
@@ -1095,6 +1371,8 @@ document.getElementById("theme").addEventListener("click", function () {
   localStorage.setItem("casas-tema", next);
   const meta = document.querySelector('meta[name="theme-color"]');
   meta.content = next === "dark" ? "#0e0e0c" : "#f4f1ea";
+  if (detailMap) addTiles(detailMap);
+  if (atlas) addTiles(atlas);
 });
 
 const install = document.getElementById("install");
@@ -1110,6 +1388,7 @@ else {
   });
 }
 
+if (new URLSearchParams(location.search).get("aba") === "mapa") state.tab = "map";
 render();
 const hash = location.hash.replace("#", "");
 if (HOMES.some(function (home) { return home.id === hash; })) openHome(hash);
