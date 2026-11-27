@@ -205,6 +205,13 @@
     color: var(--muted);
     font-size: 13px;
   }
+  .purpose {
+    margin: 12px 0 0;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .purpose strong { font-weight: 720; }
   .icon-btn {
     width: 40px;
     height: 40px;
@@ -664,6 +671,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
         </button>
       </div>
+      <p class="purpose"><strong id="purpose-lead">Para comparar as casas da conversa em Viamão.</strong> Cada uma mostra o caminho de carro até o escritório, na Av. Senador Salgado Filho, 9533, sala 15, e o link do anúncio.</p>
       <label class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Pesquise enquanto digita: rua, CEP, preço, bairro" enterkeyhint="search" autocomplete="off" aria-controls="list" aria-label="Pesquisar dados do imóvel">
@@ -1594,14 +1602,11 @@ function render() {
       : "";
   }
 
-  if (state.q.trim()) {
-    countEl.textContent = document.getElementById("found").textContent;
-  } else if (onMap) {
-    countEl.textContent = "Do escritório · Salgado Filho, 9533";
-  } else {
-    const n = state.tab === "saved" ? state.saved.size : HOMES.length;
-    countEl.textContent = n + (n === 1 ? " imóvel" : " imóveis") + " · Viamão";
-  }
+  const total = HOMES.length;
+  const totalLabel = total + (total === 1 ? " casa" : " casas");
+  countEl.textContent = totalLabel;
+  const purposeLead = document.getElementById("purpose-lead");
+  if (purposeLead) purposeLead.textContent = "Para comparar as " + totalLabel + " da conversa em Viamão.";
   if (onMap) {
     ensureAtlas();
     drawAtlas();
