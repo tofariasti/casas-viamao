@@ -394,6 +394,18 @@
   }
   .heart[aria-pressed="true"] { background: #9d2c2c; }
   .body { padding: 12px 12px 14px; }
+  .finance {
+    display: inline-block;
+    margin: 6px 0 0;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 760;
+    line-height: 1.3;
+  }
+  .finance.yes { background: var(--good-bg); color: #0b5a38; }
+  html[data-theme="dark"] .finance.yes { color: #8ee0b0; }
+  .finance.unknown { background: var(--chip); color: var(--muted); }
   .price-row {
     display: flex;
     align-items: baseline;
@@ -1022,10 +1034,10 @@ const HOMES = [
     photo: "fotos/querencia.jpg",
     href: "https://www.auxiliadorapredial.com.br/imovel/venda/769767/casa+Viam%C3%A3o+Rio+Grande+do+Sul/11748",
     condo: false,
-    finance: false,
+    finance: true,
     spotlight: true,
     badge: "Quase no escritório",
-    note: "Marcada como a ideal, quase do lado do escritório. Sobre financiamento, a resposta ficou para o dia seguinte.",
+    note: "Marcada como a ideal, quase do lado do escritório. O anúncio diz que aceita financiamento. Na conversa, a confirmação tinha ficado para o dia seguinte.",
     summary: "Casa de 3 quartos e 92 m² na Rua Vista Alegre, 88, Querência. Dois banheiros. Anunciada por R$ 395 mil."
   },
   {
@@ -1552,7 +1564,7 @@ function searchBlob(home) {
     home.beds + " dormitorios", home.beds + " quartos",
     home.baths ? home.baths + " banheiros" : "",
     home.condo ? "condominio" : "",
-    home.finance ? "financiamento aceita" : "",
+    home.finance ? "aceita financiamento" : "financiamento não informado",
     loc.line, loc.where, loc.query,
     route.min + " min", kmText(route.km),
     String(home.price), brl.format(home.price)
@@ -1677,6 +1689,10 @@ function card(home) {
   heart.setAttribute("aria-pressed", saved ? "true" : "false");
   heart.setAttribute("aria-label", saved ? "Remover dos salvos" : "Salvar imóvel");
   article.querySelector(".price").appendChild(highlight(brl.format(home.price)));
+  const fin = document.createElement("p");
+  fin.className = "finance " + (home.finance ? "yes" : "unknown");
+  fin.appendChild(highlight(home.finance ? "Aceita financiamento" : "Financiamento não informado no anúncio"));
+  article.querySelector(".price-row").after(fin);
   if (home.was) article.querySelector(".was").textContent = brl.format(home.was);
   article.querySelector(".title").appendChild(highlight(home.title));
   article.querySelector(".meta").appendChild(highlight(meta));
@@ -1816,6 +1832,9 @@ function fillSheet(home) {
   const price = document.createElement("div");
   price.className = "price";
   price.textContent = brl.format(home.price);
+  const fin = document.createElement("p");
+  fin.className = "finance " + (home.finance ? "yes" : "unknown");
+  fin.textContent = home.finance ? "Aceita financiamento" : "Financiamento não informado no anúncio";
   const title = document.createElement("h2");
   title.id = "sheet-title";
   title.className = "title";
@@ -1847,7 +1866,7 @@ function fillSheet(home) {
   const legend = document.createElement("p");
   legend.className = "trip-legend";
   legend.textContent = "Bolinha vazia: escritório. Linha: ruas de carro. Bolinha cheia: a casa. A barra compara com a casa mais longe.";
-  scroll.append(step, photo, price, title, meta, addr, trip, legend, locationBlock(home), shopBlock(home), mapEl, pin);
+  scroll.append(step, photo, price, fin, title, meta, addr, trip, legend, locationBlock(home), shopBlock(home), mapEl, pin);
   if (home.was) {
     const was = document.createElement("p");
     was.className = "was";
