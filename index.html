@@ -238,6 +238,30 @@
     height: 40px;
   }
   .search input::placeholder { color: var(--muted); }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  #clear-q {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 2px;
+    flex: none;
+  }
+  .found {
+    margin: 8px 0 0;
+    color: var(--accent);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .found[hidden] { display: none; }
+  mark {
+    background: #f4e2a4;
+    color: inherit;
+    border-radius: 3px;
+    padding: 0 1px;
+  }
+  html[data-theme="dark"] mark { background: #6a5420; color: #fff6d8; }
   .chips {
     display: flex;
     gap: 8px;
@@ -668,8 +692,10 @@
       </div>
       <label class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Busque por bairro, rua ou imobiliária" enterkeyhint="search" autocomplete="off">
+        <input id="q" type="search" placeholder="Pesquise enquanto digita: rua, CEP, preço, bairro" enterkeyhint="search" autocomplete="off" aria-controls="list" aria-label="Pesquisar dados do imóvel">
+        <button type="button" id="clear-q" hidden aria-label="Limpar pesquisa">×</button>
       </label>
+      <p class="found" id="found" hidden aria-live="polite"></p>
       <p class="section-lead filter-help">Filtrar a lista. No celular, deslize os botões para o lado.</p>
       <div class="chips" id="chips" role="toolbar" aria-label="Filtros"></div>
     </header>
@@ -718,7 +744,7 @@
       <p class="section-lead" style="letter-spacing:0.08em;text-transform:uppercase;font-weight:700">Como ver uma casa</p>
       <h2>Três passos, do escritório até o anúncio</h2>
       <ol class="howto">
-        <li><span>1</span><div><strong>Escolha na lista</strong><p>Busque por bairro ou rua, ou filtre. “Na conversa” são as casas que vocês comentaram.</p></div></li>
+        <li><span>1</span><div><strong>Escolha na lista</strong><p>O campo acima filtra enquanto você digita: rua, CEP, preço ou bairro. “Na conversa” são as casas que vocês comentaram.</p></div></li>
         <li><span>2</span><div><strong>Veja o caminho</strong><p>A linha verde é o carro até a sala 15, na Av. Senador Salgado Filho, 9533. A barra mostra se a casa é perto ou longe.</p></div></li>
         <li><span>3</span><div><strong>Abra o anúncio</strong><p>O botão verde no fim da ficha abre o site da imobiliária, com fotos e contato.</p></div></li>
       </ol>
@@ -1421,16 +1447,91 @@ FILTERS.forEach(function (pair) {
   chipsEl.appendChild(b);
 });
 
+function fold(value) {
+  return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function searchBlob(home) {
+  const loc = LOC[home.id];
+  const route = routeOf(home);
+  const parts = [
+    home.title, home.place, home.address, home.agency, home.summary, home.note || "",
+    home.badge || "", listingCode(home), home.area,
+    home.beds + " dormitorios", home.beds + " quartos",
+    home.baths ? home.baths + " banheiros" : "",
+    home.condo ? "condominio" : "",
+    home.finance ? "financiamento aceita" : "",
+    loc.line, loc.where, loc.query,
+    route.min + " min", kmText(route.km),
+    String(home.price), brl.format(home.price)
+  ];
+  loc.rows.forEach(function (pair) { parts.push(pair[0], pair[1]); });
+  return fold(parts.map(function (part) {
+    const digits = String(part).replace(/\D/g, "");
+    return digits.length >= 3 ? part + " " + digits : part;
+  }).join(" "));
+}
+function queryWords() {
+  return fold(state.q).split(/\s+/).filter(Boolean);
+}
 function matches(home) {
   if (state.tab === "saved" && !state.saved.has(home.id)) return false;
   if (state.filter === "conversa" && !home.spotlight) return false;
   if (state.filter === "condo" && !home.condo) return false;
   if (state.filter === "finance" && !home.finance) return false;
   if (state.filter === "ate450" && home.price > 450000) return false;
-  const q = state.q.trim().toLowerCase();
-  if (!q) return true;
-  const blob = [home.title, home.place, home.address, home.agency, home.summary, home.note || ""].join(" ").toLowerCase();
-  return blob.includes(q);
+  const words = queryWords();
+  if (!words.length) return true;
+  const blob = searchBlob(home);
+  return words.every(function (word) { return blob.indexOf(word) >= 0; });
+}
+function highlight(text) {
+  const frag = document.createDocumentFragment();
+  const words = queryWords();
+  const chars = Array.from(String(text || ""));
+  if (!words.length || !chars.length) {
+    frag.appendChild(document.createTextNode(chars.join("")));
+    return frag;
+  }
+  const map = [];
+  let folded = "";
+  chars.forEach(function (ch, index) {
+    const piece = fold(ch);
+    for (let i = 0; i < piece.length; i++) {
+      folded += piece.charAt(i);
+      map.push(index);
+    }
+  });
+  const marks = chars.map(function () { return false; });
+  words.forEach(function (word) {
+    let from = 0;
+    while (from < folded.length) {
+      const at = folded.indexOf(word, from);
+      if (at < 0) break;
+      const start = map[at];
+      const end = map[at + word.length - 1];
+      for (let i = start; i <= end; i++) marks[i] = true;
+      from = at + Math.max(word.length, 1);
+    }
+  });
+  let buf = "";
+  let on = false;
+  function flush() {
+    if (!buf) return;
+    if (on) {
+      const mark = document.createElement("mark");
+      mark.textContent = buf;
+      frag.appendChild(mark);
+    } else {
+      frag.appendChild(document.createTextNode(buf));
+    }
+    buf = "";
+  }
+  chars.forEach(function (ch, index) {
+    if (marks[index] !== on) { flush(); on = marks[index]; }
+    buf += ch;
+  });
+  flush();
+  return frag;
 }
 
 function heartSvg() {
@@ -1461,21 +1562,21 @@ function card(home) {
     '</div>';
   article.querySelector("img").src = home.photo;
   article.querySelector("img").alt = home.title + " em " + home.place;
-  if (home.badge) article.querySelector(".badge").textContent = home.badge;
+  if (home.badge) article.querySelector(".badge").appendChild(highlight(home.badge));
   const heart = article.querySelector(".heart");
   heart.innerHTML = heartSvg();
   heart.setAttribute("aria-pressed", saved ? "true" : "false");
   heart.setAttribute("aria-label", saved ? "Remover dos salvos" : "Salvar imóvel");
-  article.querySelector(".price").textContent = brl.format(home.price);
+  article.querySelector(".price").appendChild(highlight(brl.format(home.price)));
   if (home.was) article.querySelector(".was").textContent = brl.format(home.was);
-  article.querySelector(".title").textContent = home.title;
-  article.querySelector(".meta").textContent = meta;
-  article.querySelector(".addr").textContent = LOC[home.id].line;
+  article.querySelector(".title").appendChild(highlight(home.title));
+  article.querySelector(".meta").appendChild(highlight(meta));
+  article.querySelector(".addr").appendChild(highlight(LOC[home.id].line));
   const where = document.createElement("p");
   where.className = "where";
-  where.textContent = LOC[home.id].where;
+  where.appendChild(highlight(LOC[home.id].where));
   article.querySelector(".addr").after(where);
-  article.querySelector(".agency").textContent = home.agency + " · " + listingCode(home);
+  article.querySelector(".agency").appendChild(highlight(home.agency + " · " + listingCode(home)));
   article.querySelector(".body").appendChild(tripBlock(home));
   heart.addEventListener("click", function (event) {
     event.stopPropagation();
@@ -1514,7 +1615,9 @@ function render() {
     });
   }
 
-  listLabel.textContent = state.tab === "saved" ? "Casas salvas" : (state.filter === "todos" ? "Todas as casas" : "Casas deste filtro");
+  listLabel.textContent = state.q.trim()
+    ? "Resultado da pesquisa"
+    : (state.tab === "saved" ? "Casas salvas" : (state.filter === "todos" ? "Todas as casas" : "Casas deste filtro"));
   const lead = document.getElementById("list-lead");
   if (lead) {
     lead.textContent = state.tab === "saved"
@@ -1533,22 +1636,39 @@ function render() {
   if (!visible.length) {
     const p = document.createElement("p");
     p.className = "empty";
-    p.textContent = state.tab === "saved"
-      ? "Nenhuma casa salva ainda. Volte em Imóveis e toque no coração."
-      : "Nenhuma casa com esse filtro. Toque em Todos para ver a lista inteira.";
+    const typed = state.q.trim();
+    p.textContent = typed
+      ? "Nenhuma casa com “" + typed + "”. Apague uma letra para ampliar."
+      : (state.tab === "saved"
+        ? "Nenhuma casa salva ainda. Volte em Lista e toque no coração."
+        : "Nenhuma casa com esse filtro. Toque em Todos para ver a lista inteira.");
     listEl.appendChild(p);
   } else {
     visible.forEach(function (home) { listEl.appendChild(card(home)); });
   }
+  const typed = state.q.trim();
+  const found = document.getElementById("found");
+  const clearBtn = document.getElementById("clear-q");
+  if (clearBtn) clearBtn.hidden = !typed;
+  if (found) {
+    found.hidden = !typed;
+    found.textContent = typed
+      ? (visible.length === 1 ? "1 casa encontrada" : visible.length + " casas encontradas")
+      : "";
+  }
 
-  if (onMap) {
+  if (state.q.trim()) {
+    countEl.textContent = document.getElementById("found").textContent;
+  } else if (onMap) {
     countEl.textContent = "Do escritório · Salgado Filho, 9533";
+  } else {
+    const n = state.tab === "saved" ? state.saved.size : HOMES.length;
+    countEl.textContent = n + (n === 1 ? " imóvel" : " imóveis") + " · Viamão";
+  }
+  if (onMap) {
     ensureAtlas();
     drawAtlas();
-    return;
   }
-  const n = state.tab === "saved" ? state.saved.size : HOMES.length;
-  countEl.textContent = n + (n === 1 ? " imóvel" : " imóveis") + " · Viamão";
 }
 
 function toggleSaved(id) {
@@ -1704,9 +1824,19 @@ function showToast(text) {
   toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 1800);
 }
 
-document.getElementById("q").addEventListener("input", function (event) {
-  state.q = event.target.value;
+function applySearch(value) {
+  state.q = value;
   render();
+  document.getElementById("scroller").scrollTop = 0;
+}
+document.getElementById("q").addEventListener("input", function (event) {
+  applySearch(event.target.value);
+});
+document.getElementById("clear-q").addEventListener("click", function () {
+  const input = document.getElementById("q");
+  input.value = "";
+  applySearch("");
+  input.focus();
 });
 document.getElementById("tab-all").addEventListener("click", function () {
   state.tab = "all";
