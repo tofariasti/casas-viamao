@@ -79,8 +79,9 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  button, input { font: inherit; color: inherit; }
+  button, input, select { font: inherit; color: inherit; }
   button,
+  select,
   a[href],
   [role="button"],
   .card,
@@ -272,6 +273,33 @@
     font-weight: 700;
   }
   .found[hidden] { display: none; }
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .filters select {
+    height: 40px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--chip);
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: 0;
+    text-transform: none;
+  }
   mark {
     background: #f4e2a4;
     color: inherit;
@@ -637,7 +665,8 @@
     #clear-q,
     .install button,
     .loc a,
-    .leaflet-bar a {
+    .leaflet-bar a,
+    .filters select {
       transition: background-color 0.15s ease;
     }
     .card:hover,
@@ -648,7 +677,8 @@
     #clear-q:hover,
     .install button:hover,
     .loc a:hover,
-    .leaflet-bar a:hover {
+    .leaflet-bar a:hover,
+    .filters select:hover {
       background: var(--hover);
     }
     .tab:hover,
@@ -710,6 +740,24 @@
         <button type="button" id="clear-q" hidden aria-label="Limpar pesquisa">×</button>
       </label>
       <p class="found" id="found" hidden aria-live="polite"></p>
+      <div class="filters">
+        <label>Valor
+          <select id="price-filter" aria-label="Filtrar por valor do imóvel">
+            <option value="all">Qualquer</option>
+            <option value="450">Até R$ 450 mil</option>
+            <option value="550">Até R$ 550 mil</option>
+            <option value="above550">Acima de R$ 550 mil</option>
+          </select>
+        </label>
+        <label>Distância
+          <select id="km-filter" aria-label="Filtrar por distância até o escritório">
+            <option value="all">Qualquer</option>
+            <option value="10">Até 10 km</option>
+            <option value="20">Até 20 km</option>
+            <option value="far">Mais de 20 km</option>
+          </select>
+        </label>
+      </div>
     </header>
     <div class="workspace">
     <div class="pane">
@@ -751,7 +799,7 @@
       <p class="section-lead" style="letter-spacing:0.08em;text-transform:uppercase;font-weight:700">Como ver uma casa</p>
       <h2>Três passos, do escritório até o anúncio</h2>
       <ol class="howto">
-        <li><span>1</span><div><strong>Escolha na lista</strong><p>O campo acima filtra enquanto você digita: rua, CEP, preço ou bairro.</p></div></li>
+        <li><span>1</span><div><strong>Escolha na lista</strong><p>O campo acima filtra enquanto você digita. Valor e distância recortam a lista, da casa mais perto do escritório para a mais longe.</p></div></li>
         <li><span>2</span><div><strong>Veja o caminho</strong><p>A linha verde é o carro até a sala 15, na Av. Senador Salgado Filho, 9533. A barra mostra se a casa é perto ou longe.</p></div></li>
         <li><span>3</span><div><strong>Abra o anúncio</strong><p>O botão verde no fim da ficha abre o site da imobiliária, com fotos e contato.</p></div></li>
       </ol>
@@ -1415,6 +1463,8 @@ function drawAtlas() {
 const state = {
   tab: "all",
   q: "",
+  price: "all",
+  km: "all",
   saved: loadSaved()
 };
 
@@ -1460,12 +1510,31 @@ function searchBlob(home) {
 function queryWords() {
   return fold(state.q).split(/\s+/).filter(Boolean);
 }
+function passesPrice(home) {
+  if (state.price === "450") return home.price <= 450000;
+  if (state.price === "550") return home.price <= 550000;
+  if (state.price === "above550") return home.price > 550000;
+  return true;
+}
+function passesKm(home) {
+  const km = routeOf(home).km;
+  if (state.km === "10") return km <= 10;
+  if (state.km === "20") return km <= 20;
+  if (state.km === "far") return km > 20;
+  return true;
+}
 function matches(home) {
   if (state.tab === "saved" && !state.saved.has(home.id)) return false;
+  if (!passesPrice(home) || !passesKm(home)) return false;
   const words = queryWords();
   if (!words.length) return true;
   const blob = searchBlob(home);
   return words.every(function (word) { return blob.indexOf(word) >= 0; });
+}
+function byDistance(a, b) {
+  const gap = routeOf(a).km - routeOf(b).km;
+  if (gap) return gap;
+  return a.price - b.price;
 }
 function highlight(text) {
   const frag = document.createDocumentFragment();
@@ -1585,16 +1654,17 @@ function render() {
   document.getElementById("scroller").hidden = onMap;
   document.getElementById("atlas-wrap").hidden = !onMap;
 
-  const visible = HOMES.filter(matches);
+  const visible = HOMES.filter(matches).sort(byDistance);
+  const filtering = state.price !== "all" || state.km !== "all";
 
   listLabel.textContent = state.q.trim()
     ? "Resultado da pesquisa"
-    : (state.tab === "saved" ? "Casas salvas" : "Todas as casas");
+    : (state.tab === "saved" ? "Casas salvas" : (filtering ? "Casas do filtro" : "Todas as casas"));
   const lead = document.getElementById("list-lead");
   if (lead) {
     lead.textContent = state.tab === "saved"
-      ? "Toque numa casa para abrir a ficha. O coração tira ela desta lista."
-      : "Toque num card para ver endereço, caminho e anúncio.";
+      ? "Da mais perto do escritório para a mais longe. O coração tira a casa desta lista."
+      : "Da mais perto do escritório para a mais longe.";
   }
   const hint = document.getElementById("hint");
   if (hint) {
@@ -1609,7 +1679,9 @@ function render() {
     const typed = state.q.trim();
     p.textContent = typed
       ? "Nenhuma casa com “" + typed + "”. Apague uma letra para ampliar."
-      : "Nenhuma casa salva ainda. Volte em Lista e toque no coração.";
+      : (state.tab === "saved"
+        ? "Nenhuma casa salva ainda. Volte em Lista e toque no coração."
+        : "Nenhuma casa nesse valor e nessa distância.");
     listEl.appendChild(p);
   } else {
     visible.forEach(function (home) { listEl.appendChild(card(home)); });
@@ -1619,10 +1691,11 @@ function render() {
   const clearBtn = document.getElementById("clear-q");
   if (clearBtn) clearBtn.hidden = !typed;
   if (found) {
-    found.hidden = !typed;
-    found.textContent = typed
-      ? (visible.length === 1 ? "1 casa encontrada" : visible.length + " casas encontradas")
-      : "";
+    const showCount = typed || filtering;
+    found.hidden = !showCount;
+    found.textContent = !showCount
+      ? ""
+      : (visible.length === 1 ? "1 casa" : visible.length + " casas") + (typed ? " encontrada" + (visible.length === 1 ? "" : "s") : " neste filtro");
   }
 
   const total = HOMES.length;
@@ -1800,6 +1873,14 @@ function applySearch(value) {
 document.getElementById("q").addEventListener("input", function (event) {
   applySearch(event.target.value);
 });
+function applyFilters() {
+  state.price = document.getElementById("price-filter").value;
+  state.km = document.getElementById("km-filter").value;
+  render();
+  document.getElementById("scroller").scrollTop = 0;
+}
+document.getElementById("price-filter").addEventListener("change", applyFilters);
+document.getElementById("km-filter").addEventListener("change", applyFilters);
 document.getElementById("clear-q").addEventListener("click", function () {
   const input = document.getElementById("q");
   input.value = "";
