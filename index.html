@@ -44,6 +44,8 @@
     --sheet: #fffcf7;
     --tab: rgba(255, 252, 247, 0.9);
     --good-bg: #e5f4ec;
+    --hover: #d7f0e3;
+    --hover-strong: #0a5538;
     --note-bg: #f3ecdc;
     color-scheme: light;
   }
@@ -62,6 +64,8 @@
     --sheet: #161614;
     --tab: rgba(22, 22, 20, 0.92);
     --good-bg: #143224;
+    --hover: #1c4632;
+    --hover-strong: #69d59a;
     --note-bg: #2a261c;
     color-scheme: dark;
   }
@@ -622,6 +626,40 @@
     background: transparent;
     color: var(--ink);
     border: 1px solid var(--line);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card,
+    .icon-btn,
+    .tab,
+    .btn,
+    .heart,
+    .sheet-nav button,
+    #clear-q,
+    .install button,
+    .loc a,
+    .leaflet-bar a {
+      transition: background-color 0.15s ease;
+    }
+    .card:hover,
+    .icon-btn:hover,
+    .tab:hover,
+    .btn.ghost:hover,
+    .sheet-nav button:hover,
+    #clear-q:hover,
+    .install button:hover,
+    .loc a:hover,
+    .leaflet-bar a:hover {
+      background: var(--hover);
+    }
+    .tab:hover,
+    .sheet-nav button:hover,
+    #clear-q:hover,
+    .install button:hover { border-radius: 10px; }
+    .btn.primary:hover { background: var(--hover-strong); }
+    .heart:hover { background: rgba(20, 16, 12, 0.72); }
+    .heart[aria-pressed="true"]:hover { background: #b42323; }
+    .loc a:hover { border-radius: 4px; }
+    .scrim.on:hover { background: rgba(16, 12, 8, 0.62); }
   }
   .toast {
     position: absolute;
@@ -1363,6 +1401,12 @@ function drawAtlas() {
       radius: 7, color: "#ffffff", weight: 2, fillColor: "#0e6b45", fillOpacity: 1
     }).addTo(atlasLayer);
     marker.bindTooltip(label, { direction: "top" });
+    marker.on("mouseover", function () {
+      marker.setStyle({ fillColor: "#3dbe7a", radius: 9 });
+    });
+    marker.on("mouseout", function () {
+      marker.setStyle({ fillColor: "#0e6b45", radius: 7 });
+    });
     marker.on("click", function () { openHome(homes[0].id); });
   });
   atlas.fitBounds(bounds, { padding: [36, 28, 92, 28] });
