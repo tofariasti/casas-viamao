@@ -437,6 +437,12 @@
     font-size: 15px;
     line-height: 1.45;
   }
+  .shops {
+    margin: 8px 0 0;
+    color: var(--ink);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
   .foot {
     margin: 18px 4px 0;
     color: var(--muted);
@@ -774,7 +780,7 @@
         <p class="section-lead" id="list-lead">Toque num card para ver endereço, caminho e anúncio.</p>
         <div class="list" id="list"></div>
       </section>
-      <p class="foot">Fotos e preços lidos nos anúncios em 26 nov 2026. O caminho é de carro, sem trânsito, saindo da Av. Senador Salgado Filho, 9533, sala 15. Onde o anúncio não traz o número, a linha vai até a rua ou o condomínio.</p>
+      <p class="foot">Fotos e preços lidos nos anúncios em 26 nov 2026. O caminho é de carro, sem trânsito, saindo da Av. Senador Salgado Filho, 9533, sala 15. Onde o anúncio não traz o número, a linha vai até a rua ou o condomínio. O comércio perto de cada casa é em linha reta, pelo OpenStreetMap.</p>
     </main>
     <div class="atlas-wrap" id="atlas-wrap" hidden>
       <div class="atlas" id="atlas"></div>
@@ -1341,6 +1347,56 @@ const LOC = {
 function mapsSearch(query) {
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
 }
+const SHOPS = {"querencia":[{"type":"Mercado","name":"Super Viamar","m":50},{"type":"Doceria","name":"Caroline Osório Doceria Artesanal","m":280},{"type":"Restaurante","name":"Dom Lorenzo Gastronomia & Pizzaria","m":380},{"type":"Posto","name":"Dalpetro Distribuidora de Combustíveis","m":780},{"type":"Loja","name":"Havan","m":930},{"type":"Farmácia","name":"Bella Farma","m":980},{"type":"Açougue","name":"Açougue Carne Fresca","m":1000},{"type":"Banco","name":"Bradesco","m":1700},{"type":"Shopping","name":"Life Open Mall","m":2000}],"sao-lucas":[{"type":"Mercado","name":"Mercado Progresso","m":790},{"type":"Posto","name":"Auto Posto Seminário","m":1100},{"type":"Açougue","name":"Açougue Carne Fresca","m":1200},{"type":"Loja","name":"Havan","m":1200},{"type":"Doceria","name":"Caroline Osório Doceria Artesanal","m":1300},{"type":"Restaurante","name":"Dom Lorenzo Gastronomia & Pizzaria","m":1400},{"type":"Farmácia","name":"Agafarma","m":1500},{"type":"Banco","name":"Bradesco","m":3100},{"type":"Shopping","name":"Fachini Center","m":3300}],"taruma":[{"type":"Posto","name":"Ipiranga","m":910},{"type":"Mercado","name":"Supermercado Autódromo","m":1100},{"type":"Restaurante","name":"Churrasco Viamão","m":1300},{"type":"Shopping","name":"Life Open Mall","m":1500},{"type":"Farmácia","name":"Farmácia São João","m":1600},{"type":"Padaria","name":"Q Delícia","m":1600},{"type":"Banco","name":"Banco do Brasil","m":1600},{"type":"Loja","name":"Casas Bahia","m":1600}],"krahe":[{"type":"Mercado","name":"G&F Minimercado","m":560},{"type":"Posto","name":"RodOil","m":1200},{"type":"Restaurante","name":"Tchê Sushi","m":1300},{"type":"Doceria","name":"Cia dos Doces","m":1400},{"type":"Banco","name":"Bradesco","m":1500},{"type":"Loja","name":"Magazine Luiza","m":1500},{"type":"Farmácia","name":"Agafarma","m":1600},{"type":"Açougue","name":"Açougue Carne Fresca","m":1700},{"type":"Shopping","name":"Life Open Mall","m":1800}],"branquinha":[{"type":"Restaurante","name":"Frango do Albino","m":2500},{"type":"Mercado","name":"Super Santos","m":3200},{"type":"Posto","name":"","m":4400},{"type":"Farmácia","name":"Agafarma","m":6600},{"type":"Padaria","name":"Q Delícia","m":8700}],"rs040":[{"type":"Restaurante","name":"Pepe Lanches","m":60},{"type":"Açougue","name":"Casa Angus","m":70},{"type":"Hortifruti","name":"Hortifruti do Rancho","m":950},{"type":"Mercado","name":"Super Oliveira","m":1500},{"type":"Posto","name":"Posto Shell - da Figueira","m":2200},{"type":"Padaria","name":"Q Delícia","m":17700},{"type":"Farmácia","name":"Farmácia São João","m":17900}],"goufe":[{"type":"Açougue","name":"Casa Angus","m":1200},{"type":"Restaurante","name":"Pepe Lanches","m":1200},{"type":"Mercado","name":"Super Oliveira","m":1300},{"type":"Posto","name":"Posto Shell - da Figueira","m":1900},{"type":"Hortifruti","name":"Hortifruti do Rancho","m":2000},{"type":"Padaria","name":"Q Delícia","m":17000},{"type":"Farmácia","name":"Farmácia São João","m":17200}],"rancho-fox":[{"type":"Hortifruti","name":"Hortifruti do Rancho","m":120},{"type":"Restaurante","name":"Pepe Lanches","m":810},{"type":"Açougue","name":"Casa Angus","m":820},{"type":"Mercado","name":"Super Oliveira","m":1700},{"type":"Posto","name":"Posto Shell - da Figueira","m":2200},{"type":"Padaria","name":"Q Delícia","m":18500},{"type":"Farmácia","name":"Farmácia São João","m":18700}],"rancho":[{"type":"Hortifruti","name":"Hortifruti do Rancho","m":1600},{"type":"Açougue","name":"Casa Angus","m":2500},{"type":"Restaurante","name":"Pepe Lanches","m":2500},{"type":"Mercado","name":"Super Oliveira","m":2600},{"type":"Posto","name":"Posto Shell - da Figueira","m":2700},{"type":"Padaria","name":"Q Delícia","m":20200},{"type":"Farmácia","name":"Farmácia São João","m":20500}]};
+const SHOP_NOTE = {
+  sitio: "As distâncias saem do ponto da RS-040. A casa fica cerca de 800 m depois.",
+  goufe: "O ponto é o centro do Goufe II, porque os anúncios não trazem o lote."
+};
+function shopsOf(home) {
+  return SHOPS[ROUTE_OF[home.id]] || [];
+}
+function shopNote(home) {
+  if (SHOP_NOTE[home.id]) return SHOP_NOTE[home.id];
+  return SHOP_NOTE[ROUTE_OF[home.id]] || "";
+}
+function distText(m) {
+  if (m < 1000) return m + " m";
+  return (m / 1000).toFixed(1).replace(".", ",") + " km";
+}
+function shopSummary(home) {
+  return shopsOf(home).slice(0, 3).map(function (item) {
+    return item.type + " a " + distText(item.m);
+  }).join(" · ");
+}
+function shopBlock(home) {
+  const items = shopsOf(home);
+  const wrap = document.createDocumentFragment();
+  const box = document.createElement("section");
+  box.className = "loc";
+  const title = document.createElement("p");
+  title.textContent = "Comércio próximo";
+  box.appendChild(title);
+  items.forEach(function (item) {
+    const row = document.createElement("div");
+    const k = document.createElement("span");
+    k.className = "k";
+    k.textContent = item.type;
+    const v = document.createElement("span");
+    v.className = "v";
+    v.textContent = (item.name ? item.name + " · " : "") + distText(item.m);
+    row.append(k, v);
+    box.appendChild(row);
+  });
+  wrap.appendChild(box);
+  const note = document.createElement("p");
+  note.className = "pin-note";
+  const bits = ["Em linha reta, a partir do ponto do anúncio no mapa."];
+  const extra = shopNote(home);
+  if (extra) bits.push(extra);
+  note.textContent = bits.join(" ");
+  wrap.appendChild(note);
+  return wrap;
+}
 function locationBlock(home) {
   const loc = LOC[home.id];
   const box = document.createElement("section");
@@ -1501,6 +1557,7 @@ function searchBlob(home) {
     route.min + " min", kmText(route.km),
     String(home.price), brl.format(home.price)
   ];
+  shopsOf(home).forEach(function (item) { parts.push(item.type, item.name || "", distText(item.m)); });
   loc.rows.forEach(function (pair) { parts.push(pair[0], pair[1]); });
   return fold(parts.map(function (part) {
     const digits = String(part).replace(/\D/g, "");
@@ -1629,6 +1686,10 @@ function card(home) {
   where.appendChild(highlight(LOC[home.id].where));
   article.querySelector(".addr").after(where);
   article.querySelector(".agency").appendChild(highlight(home.agency + " · " + listingCode(home)));
+  const near = document.createElement("p");
+  near.className = "shops";
+  near.appendChild(highlight(shopSummary(home)));
+  article.querySelector(".agency").after(near);
   article.querySelector(".body").appendChild(tripBlock(home));
   heart.addEventListener("click", function (event) {
     event.stopPropagation();
@@ -1786,7 +1847,7 @@ function fillSheet(home) {
   const legend = document.createElement("p");
   legend.className = "trip-legend";
   legend.textContent = "Bolinha vazia: escritório. Linha: ruas de carro. Bolinha cheia: a casa. A barra compara com a casa mais longe.";
-  scroll.append(step, photo, price, title, meta, addr, trip, legend, locationBlock(home), mapEl, pin);
+  scroll.append(step, photo, price, title, meta, addr, trip, legend, locationBlock(home), shopBlock(home), mapEl, pin);
   if (home.was) {
     const was = document.createElement("p");
     was.className = "was";
