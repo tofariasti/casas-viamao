@@ -92,15 +92,84 @@
     flex-direction: column;
     overflow: hidden;
   }
-  @media (min-width: 840px) {
-    .stage { align-items: center; padding: 28px 16px; }
+  .workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .pane { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+  .desk-guide { display: none; }
+  .mobile-steps, .section-lead, .trip-legend, .sheet-step {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .mobile-steps {
+    margin: 4px 0 12px;
+    padding: 10px 12px;
+    background: var(--good-bg);
+    border-radius: 14px;
+  }
+  .mobile-steps p { margin: 0; }
+  .mobile-steps strong { color: var(--ink); }
+  .section-lead { margin: -4px 0 10px; }
+  .filter-help { margin: 10px 0 0; }
+  .sheet-step { margin: 8px 0 4px; }
+  .trip-legend { margin: 8px 0 0; }
+  @media (min-width: 1000px) {
+    body { background: var(--bg); }
+    .stage { padding: 0; align-items: stretch; background: var(--bg); }
     .app {
-      width: min(420px, 100%);
-      height: min(920px, calc(100dvh - 56px));
-      border-radius: 32px;
-      box-shadow: 0 30px 80px rgba(40, 28, 12, 0.28), 0 0 0 1px rgba(255,255,255,0.35);
+      width: min(1180px, 100%);
+      height: 100dvh;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      grid-template-rows: auto 1fr;
     }
-    .install { display: none; }
+    header.top { grid-column: 1; grid-row: 1; }
+    .workspace { display: contents; }
+    .pane { grid-column: 1; grid-row: 2; min-height: 0; }
+    .desk-guide {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      padding: 48px 56px;
+      border-left: 1px solid var(--line);
+    }
+    .desk-guide[hidden] { display: none !important; }
+    .desk-guide h2 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: -0.03em;
+      text-transform: none;
+      color: var(--ink);
+      font-weight: 720;
+    }
+    .howto { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+    .howto li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+    .howto span {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--accent); color: var(--accent-ink); font-weight: 760;
+    }
+    .howto strong { display: block; font-size: 17px; }
+    .howto p { margin: 2px 0 0; color: var(--muted); }
+    .legend-line { margin: 0; color: var(--muted); font-size: 14px; }
+    .mobile-steps, .filter-help { display: none; }
+    .chips { flex-wrap: wrap; overflow: visible; }
+    .sheet {
+      position: relative;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      transform: none;
+      inset: auto;
+      height: auto;
+      border-left: 1px solid var(--line);
+      z-index: 2;
+    }
+    .sheet.on { transform: none; }
+    .scrim { display: none !important; }
+    .install { display: none !important; }
   }
   header.top {
     padding: calc(env(safe-area-inset-top) + 10px) 16px 8px;
@@ -496,8 +565,11 @@
   .sheet-scroll {
     overflow: auto;
     -webkit-overflow-scrolling: touch;
+    flex: 1;
+    min-height: 0;
     padding: 0 16px calc(18px + env(safe-area-inset-bottom));
   }
+  .sheet[hidden] { display: none !important; }
   .sheet-photo {
     margin: 0 -16px 14px;
     background: var(--photo);
@@ -596,33 +668,41 @@
       </div>
       <label class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Bairro, rua ou imobiliária" enterkeyhint="search" autocomplete="off">
+        <input id="q" type="search" placeholder="Busque por bairro, rua ou imobiliária" enterkeyhint="search" autocomplete="off">
       </label>
+      <p class="section-lead filter-help">Filtrar a lista. No celular, deslize os botões para o lado.</p>
       <div class="chips" id="chips" role="toolbar" aria-label="Filtros"></div>
     </header>
+    <div class="workspace">
+    <div class="pane">
     <main class="scroller" id="scroller">
+      <div class="mobile-steps" id="mobile-steps">
+        <p id="hint"><strong>1.</strong> Toque numa casa. <strong>2.</strong> Veja o caminho até o escritório. <strong>3.</strong> Abra o anúncio.</p>
+      </div>
       <div class="install" id="install">
         <p id="install-text"></p>
         <button type="button" id="install-close" aria-label="Fechar dica">✕</button>
       </div>
       <section id="spotlight-block">
         <h2>Na conversa</h2>
+        <p class="section-lead">As casas que vocês comentaram.</p>
         <div class="rail" id="rail"></div>
       </section>
       <section>
-        <h2 id="list-label">Todos os anúncios</h2>
+        <h2 id="list-label">Todas as casas</h2>
+        <p class="section-lead" id="list-lead">Toque num card para ver endereço, caminho e anúncio.</p>
         <div class="list" id="list"></div>
       </section>
       <p class="foot">Fotos e preços lidos nos anúncios em 26 nov 2026. O caminho é de carro, sem trânsito, saindo da Av. Senador Salgado Filho, 9533, sala 15. Onde o anúncio não traz o número, a linha vai até a rua ou o condomínio.</p>
     </main>
     <div class="atlas-wrap" id="atlas-wrap" hidden>
       <div class="atlas" id="atlas"></div>
-      <p class="map-hint">Cada linha sai do escritório, na Salgado Filho, 9533. Toque num ponto para abrir o imóvel.</p>
+      <p class="map-hint">Passo 2. A linha verde sai do escritório, na Salgado Filho, 9533. Toque num ponto verde para abrir a casa.</p>
     </div>
-    <nav class="tabs" aria-label="Seções">
+    <nav class="tabs" aria-label="Passos">
       <button class="tab" id="tab-all" type="button" aria-selected="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
-        Imóveis
+        Lista
       </button>
       <button class="tab" id="tab-map" type="button" aria-selected="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
@@ -633,6 +713,18 @@
         Salvos
       </button>
     </nav>
+    </div>
+    <aside class="desk-guide" id="desk-guide">
+      <p class="section-lead" style="letter-spacing:0.08em;text-transform:uppercase;font-weight:700">Como ver uma casa</p>
+      <h2>Três passos, do escritório até o anúncio</h2>
+      <ol class="howto">
+        <li><span>1</span><div><strong>Escolha na lista</strong><p>Busque por bairro ou rua, ou filtre. “Na conversa” são as casas que vocês comentaram.</p></div></li>
+        <li><span>2</span><div><strong>Veja o caminho</strong><p>A linha verde é o carro até a sala 15, na Av. Senador Salgado Filho, 9533. A barra mostra se a casa é perto ou longe.</p></div></li>
+        <li><span>3</span><div><strong>Abra o anúncio</strong><p>O botão verde no fim da ficha abre o site da imobiliária, com fotos e contato.</p></div></li>
+      </ol>
+      <p class="legend-line">Na linha do caminho, a bolinha vazia é o escritório e a bolinha cheia é a casa.</p>
+    </aside>
+    </div>
     <div class="scrim" id="scrim"></div>
     <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></section>
     <div class="toast" id="toast" role="status"></div>
@@ -1284,8 +1376,8 @@ function drawAtlas() {
 const FILTERS = [
   ["todos", "Todos"],
   ["conversa", "Na conversa"],
-  ["condo", "Condomínio"],
-  ["finance", "Financiamento"],
+  ["condo", "Em condomínio"],
+  ["finance", "Aceita financiamento"],
   ["ate450", "Até R$ 450 mil"]
 ];
 
@@ -1422,14 +1514,28 @@ function render() {
     });
   }
 
-  listLabel.textContent = state.tab === "saved" ? "Salvos neste celular" : (state.filter === "todos" ? "Todos os anúncios" : "Resultados");
+  listLabel.textContent = state.tab === "saved" ? "Casas salvas" : (state.filter === "todos" ? "Todas as casas" : "Casas deste filtro");
+  const lead = document.getElementById("list-lead");
+  if (lead) {
+    lead.textContent = state.tab === "saved"
+      ? "Toque numa casa para abrir a ficha. O coração tira ela desta lista."
+      : (state.filter === "todos"
+        ? "Toque num card para ver endereço, caminho e anúncio."
+        : "Toque num card para continuar.");
+  }
+  const hint = document.getElementById("hint");
+  if (hint) {
+    hint.innerHTML = state.tab === "saved"
+      ? "<strong>Salvas neste celular.</strong> Toque numa casa para rever o caminho. O coração remove da lista."
+      : "<strong>1.</strong> Toque numa casa. <strong>2.</strong> Veja o caminho até o escritório. <strong>3.</strong> Abra o anúncio.";
+  }
   listEl.replaceChildren();
   if (!visible.length) {
     const p = document.createElement("p");
     p.className = "empty";
     p.textContent = state.tab === "saved"
-      ? "Nenhum imóvel salvo. Toque no coração para guardar neste celular."
-      : "Nenhum imóvel com esse filtro.";
+      ? "Nenhuma casa salva ainda. Volte em Imóveis e toque no coração."
+      : "Nenhuma casa com esse filtro. Toque em Todos para ver a lista inteira.";
     listEl.appendChild(p);
   } else {
     visible.forEach(function (home) { listEl.appendChild(card(home)); });
@@ -1460,6 +1566,7 @@ function openHome(id) {
   history.replaceState(null, "", "#" + id);
   fillSheet(home);
   sheet.hidden = false;
+  document.getElementById("desk-guide").hidden = true;
   requestAnimationFrame(function () {
     sheet.classList.add("on");
     scrim.classList.add("on");
@@ -1473,7 +1580,7 @@ function fillSheet(home) {
   nav.className = "sheet-nav";
   const back = document.createElement("button");
   back.type = "button";
-  back.textContent = "← Imóveis";
+  back.textContent = "← Voltar à lista";
   back.addEventListener("click", closeSheet);
   nav.appendChild(back);
   const scroll = document.createElement("div");
@@ -1512,7 +1619,13 @@ function fillSheet(home) {
   const pin = document.createElement("p");
   pin.className = "pin-note";
   pin.textContent = pinText(home);
-  scroll.append(photo, price, title, meta, addr, trip, locationBlock(home), mapEl, pin);
+  const step = document.createElement("p");
+  step.className = "sheet-step";
+  step.textContent = "Passo 2 de 3. Endereço e caminho até o escritório. O botão verde, no fim, abre o anúncio.";
+  const legend = document.createElement("p");
+  legend.className = "trip-legend";
+  legend.textContent = "Bolinha vazia: escritório. Linha: ruas de carro. Bolinha cheia: a casa. A barra compara com a casa mais longe.";
+  scroll.append(step, photo, price, title, meta, addr, trip, legend, locationBlock(home), mapEl, pin);
   if (home.was) {
     const was = document.createElement("p");
     was.className = "was";
@@ -1533,13 +1646,13 @@ function fillSheet(home) {
   open.href = home.href;
   open.target = "_blank";
   open.rel = "noopener noreferrer";
-  open.textContent = "Abrir anúncio";
+  open.textContent = "3. Abrir o anúncio";
   const routeLink = document.createElement("a");
   routeLink.className = "btn ghost";
   routeLink.href = directionsUrl(home);
   routeLink.target = "_blank";
   routeLink.rel = "noopener noreferrer";
-  routeLink.textContent = "Abrir caminho no mapa";
+  routeLink.textContent = "Abrir este caminho no Google Maps";
   const copy = document.createElement("button");
   copy.className = "btn ghost";
   copy.type = "button";
@@ -1563,6 +1676,7 @@ function closeSheet() {
   destroyDetailMap();
   sheet.classList.remove("on");
   scrim.classList.remove("on");
+  document.getElementById("desk-guide").hidden = false;
   history.replaceState(null, "", location.pathname + location.search);
   setTimeout(function () {
     if (!sheet.classList.contains("on")) sheet.hidden = true;
