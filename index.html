@@ -2,2016 +2,684 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f1ea">
-<meta name="color-scheme" content="light dark">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Casas">
-<meta name="description" content="Lista de imóveis enviados pela Aline pelo WhatsApp em 26/11/2026, interessantes para moradia em Viamão.">
-<title>Casas em Viamão</title>
-<link rel="icon" href="icon-512.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<script>
-(function () {
-  var q = new URLSearchParams(location.search).get("tema");
-  var t = q === "escuro" || q === "claro" ? (q === "escuro" ? "dark" : "light") : localStorage.getItem("casas-tema");
-  if (t !== "dark" && t !== "light") {
-    t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  document.documentElement.dataset.theme = t;
-  var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = t === "dark" ? "#0e0e0c" : "#f4f1ea";
-})();
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="30 casas e apartamentos à venda mais próximos da Av. Senador Salgado Filho, 9533, em Viamão. Valor, distância e tempo a pé e de carro.">
+<title>Imóveis perto da Salgado Filho, 9533</title>
 <style>
   :root {
-    --bg: #f4f1ea;
-    --bg-elev: rgba(244, 241, 234, 0.88);
+    --bg: #f3f0e8;
     --card: #fffcf7;
     --ink: #1c1915;
-    --muted: #6f675e;
-    --line: rgba(40, 28, 16, 0.1);
+    --muted: #5e584f;
+    --line: #e4ddd0;
     --accent: #0e6b45;
-    --accent-ink: #f3faf6;
+    --accent-ink: #f4fbf7;
     --chip: #efeae1;
-    --photo: #e5dfd4;
-    --shadow: 0 10px 28px rgba(48, 32, 12, 0.08);
-    --danger: #9d2c2c;
-    --sheet: #fffcf7;
-    --tab: rgba(255, 252, 247, 0.9);
-    --good-bg: #e5f4ec;
-    --hover: #d7f0e3;
-    --hover-strong: #0a5538;
-    --note-bg: #f3ecdc;
-    color-scheme: light;
+    --nao: #8a3b32;
   }
-  html[data-theme="dark"] {
-    --bg: #0e0e0c;
-    --bg-elev: rgba(18, 18, 16, 0.9);
-    --card: #1a1a17;
-    --ink: #f6f3ec;
-    --muted: #b0a79b;
-    --line: rgba(255, 248, 236, 0.1);
-    --accent: #3dbe7a;
-    --accent-ink: #062216;
-    --chip: #2a2924;
-    --photo: #242420;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    --sheet: #161614;
-    --tab: rgba(22, 22, 20, 0.92);
-    --good-bg: #143224;
-    --hover: #1c4632;
-    --hover-strong: #69d59a;
-    --note-bg: #2a261c;
-    color-scheme: dark;
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121210;
+      --card: #1c1c18;
+      --ink: #f6f3ec;
+      --muted: #b7b0a4;
+      --line: #2e2e28;
+      --accent: #3dbe7a;
+      --accent-ink: #062216;
+      --chip: #2a2924;
+      --nao: #f0a8a0;
+    }
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
   body {
     margin: 0;
-    background: #cfc8bc;
+    background: var(--bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    line-height: 1.4;
   }
-  button, input, select { font: inherit; color: inherit; }
-  button,
-  select,
-  a[href],
-  [role="button"],
-  .card,
-  .scrim.on,
-  .leaflet-interactive,
-  .leaflet-control a {
+  .pagina {
+    width: min(720px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0 64px;
+  }
+  header h1 {
+    font-size: 1.7rem;
+    line-height: 1.15;
+    margin: 0 0 10px;
+  }
+  header p, footer p { color: var(--muted); margin: 0 0 10px; }
+  .filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 8px;
+  }
+  .filtros button {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
     cursor: pointer;
   }
-  img { display: block; max-width: 100%; }
-  .stage {
-    min-height: 100%;
-    display: flex;
-    justify-content: center;
+  .filtros button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
-  .app {
-    width: 100%;
-    height: 100dvh;
-    background: var(--bg);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .pane { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
-  .desk-guide { display: none; }
-  .mobile-steps, .section-lead, .trip-legend, .sheet-step {
-    color: var(--muted);
-    font-size: 13.5px;
-    line-height: 1.4;
-  }
-  .mobile-steps {
-    margin: 4px 0 12px;
-    padding: 10px 12px;
-    background: var(--good-bg);
-    border-radius: 14px;
-  }
-  .mobile-steps p { margin: 0; }
-  .mobile-steps strong { color: var(--ink); }
-  .section-lead { margin: -4px 0 10px; }
-  .sheet-step { margin: 8px 0 4px; }
-  .trip-legend { margin: 8px 0 0; }
-  @media (min-width: 1000px) {
-    body { background: var(--bg); }
-    .stage { padding: 0; align-items: stretch; background: var(--bg); }
-    .app {
-      width: min(1180px, 100%);
-      height: 100dvh;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 440px 1fr;
-      grid-template-rows: auto 1fr;
-    }
-    header.top { grid-column: 1; grid-row: 1; }
-    .workspace { display: contents; }
-    .pane { grid-column: 1; grid-row: 2; min-height: 0; }
-    .desk-guide {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      padding: 48px 56px;
-      border-left: 1px solid var(--line);
-    }
-    .desk-guide[hidden] { display: none !important; }
-    .desk-guide h2 {
-      margin: 0;
-      font-size: 32px;
-      letter-spacing: -0.03em;
-      text-transform: none;
-      color: var(--ink);
-      font-weight: 720;
-    }
-    .howto { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-    .howto li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
-    .howto span {
-      width: 36px; height: 36px; border-radius: 50%;
-      display: grid; place-items: center;
-      background: var(--accent); color: var(--accent-ink); font-weight: 760;
-    }
-    .howto strong { display: block; font-size: 17px; }
-    .howto p { margin: 2px 0 0; color: var(--muted); }
-    .legend-line { margin: 0; color: var(--muted); font-size: 14px; }
-    .mobile-steps { display: none; }
-    .sheet {
-      position: relative;
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      transform: none;
-      inset: auto;
-      height: auto;
-      border-left: 1px solid var(--line);
-      z-index: 2;
-    }
-    .sheet.on { transform: none; }
-    .scrim { display: none !important; }
-    .install { display: none !important; }
-  }
-  header.top {
-    padding: calc(env(safe-area-inset-top) + 10px) 16px 8px;
-    background: var(--bg-elev);
-    backdrop-filter: saturate(1.4) blur(16px);
-    -webkit-backdrop-filter: saturate(1.4) blur(16px);
-    z-index: 2;
-  }
-  .top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .brand img {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-  }
-  h1 {
-    margin: 0;
-    font-size: 28px;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    font-weight: 720;
-  }
-  .sub {
-    margin: 2px 0 0;
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .purpose {
-    margin: 12px 0 0;
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-  .purpose strong { font-weight: 720; }
-  .icon-btn {
-    width: 40px;
-    height: 40px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--chip);
-    display: grid;
-    place-items: center;
-    flex: none;
-  }
-  .icon-btn:active { transform: scale(0.96); }
-  .search {
-    margin-top: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--chip);
-    border-radius: 12px;
-    padding: 0 12px;
-    height: 40px;
-  }
-  .search svg { flex: none; opacity: 0.7; }
-  .search input {
-    border: 0;
-    outline: 0;
-    background: transparent;
-    width: 100%;
-    font-size: 16px;
-    height: 40px;
-  }
-  .search input::placeholder { color: var(--muted); }
-  .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
-  #clear-q {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1;
-    padding: 0 2px;
-    flex: none;
-  }
-  .found {
-    margin: 8px 0 0;
-    color: var(--accent);
-    font-size: 13.5px;
-    font-weight: 700;
-  }
-  .found[hidden] { display: none; }
-  .filters {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  .filters label {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .filters select {
-    height: 40px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--chip);
-    padding: 0 10px;
-    font-size: 14px;
-    font-weight: 650;
-    letter-spacing: 0;
-    text-transform: none;
-  }
-  mark {
-    background: #f4e2a4;
-    color: inherit;
-    border-radius: 3px;
-    padding: 0 1px;
-  }
-  html[data-theme="dark"] mark { background: #6a5420; color: #fff6d8; }
-  .scroller {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-    padding: 4px 16px calc(76px + env(safe-area-inset-bottom));
-  }
-  .install {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    background: var(--good-bg);
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 14px;
-    font-size: 13.5px;
-    line-height: 1.35;
-  }
-  .install p { margin: 0; }
-  .install button {
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-weight: 700;
-    padding: 0 2px;
-  }
-  h2 {
-    margin: 6px 0 10px;
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 700;
-  }
-  .list { display: grid; gap: 14px; }
-  .card {
+  #vazio { display: none; padding: 18px 0; }
+  article {
     background: var(--card);
     border-radius: 18px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--line);
-    text-align: left;
-    padding: 0;
-    width: 100%;
-    display: block;
+    padding: 18px 18px 16px;
+    margin: 14px 0;
+    box-shadow: 0 8px 24px rgba(40, 28, 12, 0.06);
   }
-  .card:active { transform: scale(0.985); }
-  .photo {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    background: var(--photo);
-  }
-  .photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .badge, .heart {
-    position: absolute;
-    top: 10px;
-    z-index: 1;
-  }
-  .badge {
-    left: 10px;
-    background: rgba(255, 252, 247, 0.94);
-    color: #1c1915;
-    border-radius: 999px;
-    padding: 5px 9px;
-    font-size: 12px;
+  .valor {
+    font-size: 2rem;
     font-weight: 700;
-    max-width: calc(100% - 64px);
-  }
-  .heart {
-    right: 10px;
-    width: 36px;
-    height: 36px;
-    border: 0;
-    border-radius: 999px;
-    background: rgba(20, 16, 12, 0.38);
-    color: white;
-    display: grid;
-    place-items: center;
-    backdrop-filter: blur(8px);
-  }
-  .heart[aria-pressed="true"] { background: #9d2c2c; }
-  .body { padding: 12px 12px 14px; }
-  .finance {
-    display: inline-block;
-    margin: 6px 0 0;
-    padding: 4px 8px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 760;
-    line-height: 1.3;
-  }
-  .finance.yes { background: var(--good-bg); color: #0b5a38; }
-  html[data-theme="dark"] .finance.yes { color: #8ee0b0; }
-  .finance.unknown { background: var(--chip); color: var(--muted); }
-  .price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .price {
-    font-size: 22px;
-    font-weight: 760;
     letter-spacing: -0.03em;
+    margin: 0 0 12px;
   }
-  .was {
-    color: var(--muted);
-    text-decoration: line-through;
-    font-size: 14px;
-  }
-  .title {
-    margin: 2px 0 0;
-    font-size: 16px;
-    font-weight: 680;
-    letter-spacing: -0.02em;
-  }
-  .meta, .addr {
-    margin: 3px 0 0;
-    color: var(--muted);
-    font-size: 13.5px;
-    line-height: 1.35;
-  }
-  .agency {
-    margin-top: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .empty {
-    text-align: center;
-    color: var(--muted);
-    padding: 48px 12px;
-    font-size: 15px;
-    line-height: 1.45;
-  }
-  .shops {
-    margin: 8px 0 0;
-    color: var(--ink);
-    font-size: 13.5px;
-    line-height: 1.4;
-  }
-  .foot {
-    margin: 18px 4px 0;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.4;
-  }
-  .trip {
+  .metricas {
     display: grid;
-    grid-template-columns: 96px 1fr;
-    gap: 10px;
-    align-items: center;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-  }
-  .trip svg { width: 96px; height: 58px; display: block; }
-  .trip strong { display: block; font-size: 16px; letter-spacing: -0.03em; }
-  .trip em { display: block; color: var(--muted); font-style: normal; font-size: 12.5px; margin-top: 1px; }
-  .track {
-    margin-top: 7px;
-    height: 6px;
-    background: var(--chip);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-  .track i {
-    display: block;
-    height: 100%;
-    background: var(--accent);
-    border-radius: 99px;
-    min-width: 8px;
-  }
-  .detail-map {
-    height: 240px;
-    margin: 12px -16px 0;
-    background: var(--photo);
-  }
-  .pin-note { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
-  .where { margin: 2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.35; }
-  .loc {
-    margin: 14px 0 0;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--card);
-  }
-  .loc p {
-    margin: 0;
-    padding: 10px 12px 2px;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 700;
-  }
-  .loc div {
-    display: grid;
-    grid-template-columns: 108px 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    padding: 8px 12px;
-    border-top: 1px solid var(--line);
-    font-size: 14.5px;
-    line-height: 1.35;
+    margin-bottom: 14px;
   }
-  .loc .k { color: var(--muted); font-weight: 650; }
-  .loc .v { margin: 0; }
-  .loc a { color: var(--accent); font-weight: 700; text-decoration: none; }
-  .atlas-wrap { flex: 1; min-height: 0; position: relative; background: var(--photo); }
-  .atlas-wrap[hidden] { display: none !important; }
-  .atlas { position: absolute; inset: 0; }
-  .map-hint {
-    position: absolute;
-    z-index: 500;
-    left: 10px;
-    right: 10px;
-    bottom: calc(68px + env(safe-area-inset-bottom));
-    background: var(--card);
-    color: var(--ink);
+  .metricas div {
+    background: var(--bg);
     border-radius: 12px;
-    padding: 8px 10px;
-    font-size: 12.5px;
-    line-height: 1.35;
-    box-shadow: var(--shadow);
-    pointer-events: none;
+    padding: 10px 10px 8px;
   }
-  .leaflet-container { font-family: inherit; background: var(--photo); }
-  .leaflet-container img { max-width: none !important; }
-  .leaflet-bottom { margin-bottom: 8px; }
-  .atlas-wrap .leaflet-bottom { margin-bottom: calc(58px + env(safe-area-inset-bottom)); }
-  html[data-theme="dark"] .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92);
-  }
-  nav.tabs {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    background: var(--tab);
-    border-top: 1px solid var(--line);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    z-index: 3;
-  }
-  .tab {
-    border: 0;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 6px 0 4px;
+  .metricas span, .metricas small {
+    display: block;
     color: var(--muted);
-    font-size: 11px;
-    font-weight: 650;
+    font-size: 0.78rem;
   }
-  .tab[aria-selected="true"] { color: var(--accent); }
-  .scrim {
-    position: absolute;
-    inset: 0;
-    background: rgba(16, 12, 8, 0.46);
-    z-index: 5;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
+  .metricas strong {
+    display: block;
+    font-size: 1.35rem;
+    margin: 2px 0;
   }
-  .scrim.on { opacity: 1; pointer-events: auto; }
-  .sheet {
-    position: absolute;
-    inset: 0;
-    z-index: 6;
-    background: var(--sheet);
-    transform: translateX(100%);
-    transition: transform 0.32s cubic-bezier(0.22, 0.9, 0.28, 1);
-    display: flex;
-    flex-direction: column;
-  }
-  .sheet.on { transform: translateY(0); }
-  .sheet-nav {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: calc(env(safe-area-inset-top) + 8px) 8px 8px;
-    flex: none;
-    background: var(--bg-elev);
-    border-bottom: 1px solid var(--line);
-  }
-  .sheet-nav button {
-    border: 0;
-    background: transparent;
-    font-weight: 700;
-    font-size: 16px;
-    padding: 8px 10px;
-  }
-  .sheet-scroll {
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-    flex: 1;
-    min-height: 0;
-    padding: 0 16px calc(18px + env(safe-area-inset-bottom));
-  }
-  .sheet[hidden] { display: none !important; }
-  .sheet-photo {
-    margin: 0 -16px 14px;
-    background: var(--photo);
-    max-height: 46vh;
-    overflow: hidden;
-  }
-  .sheet-photo img {
+  .lugar { font-weight: 600; margin: 0 0 2px; }
+  .endereco { margin: 0 0 6px; }
+  .extra, .fonte, .citacao { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
+  img {
     width: 100%;
-    max-height: 46vh;
+    max-height: 180px;
     object-fit: cover;
+    border-radius: 12px;
+    margin: 4px 0 10px;
+    background: var(--chip);
   }
-  .note {
-    background: var(--note-bg);
-    border-radius: 14px;
-    padding: 12px;
-    margin: 12px 0;
-    font-size: 14.5px;
-    line-height: 1.4;
-  }
-  .summary {
-    margin: 8px 0 0;
-    font-size: 16px;
-    line-height: 1.45;
-  }
-  #sheet-title {
-    margin: 4px 0 0;
-    font-size: 24px;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    text-transform: none;
-    color: var(--ink);
-    font-weight: 720;
-  }
-  .actions {
-    display: grid;
-    gap: 8px;
-    margin-top: 16px;
-  }
-  .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 50px;
-    border-radius: 14px;
-    text-decoration: none;
-    font-weight: 720;
-    border: 0;
-  }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); }
-  .btn.ghost {
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid var(--line);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .card,
-    .icon-btn,
-    .tab,
-    .btn,
-    .heart,
-    .sheet-nav button,
-    #clear-q,
-    .install button,
-    .loc a,
-    .leaflet-bar a,
-    .filters select {
-      transition: background-color 0.15s ease;
-    }
-    .card:hover,
-    .icon-btn:hover,
-    .tab:hover,
-    .btn.ghost:hover,
-    .sheet-nav button:hover,
-    #clear-q:hover,
-    .install button:hover,
-    .loc a:hover,
-    .leaflet-bar a:hover,
-    .filters select:hover {
-      background: var(--hover);
-    }
-    .tab:hover,
-    .sheet-nav button:hover,
-    #clear-q:hover,
-    .install button:hover { border-radius: 10px; }
-    .btn.primary:hover { background: var(--hover-strong); }
-    .heart:hover { background: rgba(20, 16, 12, 0.72); }
-    .heart[aria-pressed="true"]:hover { background: #b42323; }
-    .loc a:hover { border-radius: 4px; }
-    .scrim.on:hover { background: rgba(16, 12, 8, 0.62); }
-  }
-  .toast {
-    position: absolute;
-    left: 50%;
-    bottom: calc(72px + env(safe-area-inset-bottom));
-    transform: translateX(-50%) translateY(12px);
-    background: var(--ink);
-    color: var(--bg);
+  .selos { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .selo {
+    background: var(--chip);
     border-radius: 999px;
-    padding: 10px 14px;
-    font-size: 13.5px;
-    font-weight: 650;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 8;
-    white-space: nowrap;
+    padding: 4px 10px;
+    font-size: 0.82rem;
   }
-  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
-  @media (prefers-reduced-motion: reduce) {
-    .sheet, .scrim, .toast, .card { transition: none; }
+  .selo.sim { background: #e5f4ec; color: #0e6b45; }
+  .selo.nao { background: #f8e8e6; color: var(--nao); }
+  @media (prefers-color-scheme: dark) {
+    .selo.sim { background: #143224; color: #8ee0b0; }
+    .selo.nao { background: #3a221f; color: #f0a8a0; }
+    article { box-shadow: none; border: 1px solid var(--line); }
   }
-  @media (display-mode: standalone), (min-width: 840px) {
-    .install { display: none !important; }
+  .ver {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  footer { margin-top: 28px; font-size: 0.92rem; }
+  footer h2 { font-size: 1rem; margin: 18px 0 6px; }
+  @media (max-width: 560px) {
+    .valor { font-size: 1.7rem; }
+    .metricas strong { font-size: 1.15rem; }
   }
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="app">
-    <header class="top">
-      <div class="top-row">
-        <div class="brand">
-          <img src="apple-touch-icon.png" alt="">
-          <div>
-            <h1>Casas</h1>
-            <p class="sub" id="count">Viamão</p>
-          </div>
+<div class="pagina">
+  <header>
+    <p>Pesquisa de 2 de dezembro de 2026</p>
+    <h1>Perto da Salgado Filho, 9533</h1>
+    <p>Ponto de partida: Avenida Senador Salgado Filho, 9533, Querência, Viamão/RS. Coordenada −30,07975, −51,03774. O número 9533 está no mapa do OpenStreetMap, no mesmo prédio da Estação das Carnes e do Studio Corpus Pilates.</p>
+    <p>Casas e apartamentos à venda, com 2 dormitórios ou mais, num raio de 5 km em linha reta. Estes são os 30 mais próximos.</p>
+    <div class="filtros" role="group" aria-label="Filtrar a lista">
+      <button type="button" aria-pressed="true" data-filtro="todos">Todos</button>
+      <button type="button" aria-pressed="false" data-filtro="casa">Casas</button>
+      <button type="button" aria-pressed="false" data-filtro="apartamento">Apartamentos</button>
+      <button type="button" aria-pressed="false" data-filtro="fin">Aceita financiamento</button>
+      <button type="button" aria-pressed="false" data-filtro="troca">Aceita troca</button>
+    </div>
+    <p id="contagem">30 imóveis</p>
+  </header>
+  <p id="vazio">Nenhum imóvel neste filtro.</p>
+  <main id="lista">
+    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 225.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,1 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>2 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>3 min</strong><small>caminho de rua</small></div>
         </div>
-        <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro e escuro">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
-        </button>
-      </div>
-      <p class="purpose"><strong id="purpose-lead">Lista de imóveis enviados pela Aline pelo WhatsApp em 26/11/2026, interessantes para moradia.</strong> Cada um mostra o caminho de carro até o escritório, na Av. Senador Salgado Filho, 9533, sala 15, e o link do anúncio.</p>
-      <label class="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Pesquise enquanto digita: rua, CEP, preço, bairro" enterkeyhint="search" autocomplete="off" aria-controls="list" aria-label="Pesquisar dados do imóvel">
-        <button type="button" id="clear-q" hidden aria-label="Limpar pesquisa">×</button>
-      </label>
-      <p class="found" id="found" hidden aria-live="polite"></p>
-      <div class="filters">
-        <label>Valor
-          <select id="price-filter" aria-label="Filtrar por valor do imóvel">
-            <option value="all">Qualquer</option>
-            <option value="450">Até R$ 450 mil</option>
-            <option value="550">Até R$ 550 mil</option>
-            <option value="above550">Acima de R$ 550 mil</option>
-          </select>
-        </label>
-        <label>Distância
-          <select id="km-filter" aria-label="Filtrar por distância até o escritório">
-            <option value="all">Qualquer</option>
-            <option value="10">Até 10 km</option>
-            <option value="20">Até 20 km</option>
-            <option value="far">Mais de 20 km</option>
-          </select>
-        </label>
-      </div>
-    </header>
-    <div class="workspace">
-    <div class="pane">
-    <main class="scroller" id="scroller">
-      <div class="mobile-steps" id="mobile-steps">
-        <p id="hint"><strong>1.</strong> Toque numa casa. <strong>2.</strong> Veja o caminho até o escritório. <strong>3.</strong> Abra o anúncio.</p>
-      </div>
-      <div class="install" id="install">
-        <p id="install-text"></p>
-        <button type="button" id="install-close" aria-label="Fechar dica">✕</button>
-      </div>
-      <section>
-        <h2 id="list-label">Todas as casas</h2>
-        <p class="section-lead" id="list-lead">Toque num card para ver endereço, caminho e anúncio.</p>
-        <div class="list" id="list"></div>
-      </section>
-      <p class="foot">Fotos e preços lidos nos anúncios em 26 nov 2026. O caminho é de carro, sem trânsito, saindo da Av. Senador Salgado Filho, 9533, sala 15. Onde o anúncio não traz o número, a linha vai até a rua ou o condomínio. O comércio perto de cada casa é em linha reta, pelo OpenStreetMap.</p>
-    </main>
-    <div class="atlas-wrap" id="atlas-wrap" hidden>
-      <div class="atlas" id="atlas"></div>
-      <p class="map-hint">Passo 2. A linha verde sai do escritório, na Salgado Filho, 9533. Toque num ponto verde para abrir a casa.</p>
-    </div>
-    <nav class="tabs" aria-label="Passos">
-      <button class="tab" id="tab-all" type="button" aria-selected="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
-        Lista
-      </button>
-      <button class="tab" id="tab-map" type="button" aria-selected="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4 4 6v14l5-2 6 2 5-2V4l-5 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
-        Mapa
-      </button>
-      <button class="tab" id="tab-saved" type="button" aria-selected="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-3.2L6 20V5a1 1 0 0 1 1-1z"/></svg>
-        Salvos
-      </button>
-    </nav>
-    </div>
-    <aside class="desk-guide" id="desk-guide">
-      <p class="section-lead" style="letter-spacing:0.08em;text-transform:uppercase;font-weight:700">Como ver uma casa</p>
-      <h2>Três passos, do escritório até o anúncio</h2>
-      <ol class="howto">
-        <li><span>1</span><div><strong>Escolha na lista</strong><p>O campo acima filtra enquanto você digita. Valor e distância recortam a lista, da casa mais perto do escritório para a mais longe.</p></div></li>
-        <li><span>2</span><div><strong>Veja o caminho</strong><p>A linha verde é o carro até a sala 15, na Av. Senador Salgado Filho, 9533. A barra mostra se a casa é perto ou longe.</p></div></li>
-        <li><span>3</span><div><strong>Abra o anúncio</strong><p>O botão verde no fim da ficha abre o site da imobiliária, com fotos e contato.</p></div></li>
-      </ol>
-      <p class="legend-line">Na linha do caminho, a bolinha vazia é o escritório e a bolinha cheia é a casa.</p>
-    </aside>
-    </div>
-    <div class="scrim" id="scrim"></div>
-    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></section>
-    <div class="toast" id="toast" role="status"></div>
-  </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rodovia Tapir Rocha, 9566</p>
+        <p class="extra">40 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/237979/44973911/viamao-rodovia-tapir-rocha-a-venda-2-quartos-6adf5420-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 21/11/2026. IMOBILIÁRIA MIELLIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-rs-viamao-centro-20m2-RS225000/id-44973911/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 279.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,1 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>2 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>3 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rodovia Tapir Rocha, 9566</p>
+        <p class="extra">51 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/237979/44973871/rs-viamao-centro-rodovia-tapir-rocha-a-venda-2-quartos-6adf4d0e-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 21/11/2026. IMOBILIÁRIA MIELLIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-rs-viamao-centro-20m2-RS279000/id-44973871/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 560.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,1 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>2 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Avenida Mendanha (sem número no anúncio)</p>
+        <p class="extra">94 m² · 3 dormitórios, 1 suíte · 2 banheiros · 2 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/799675/32100612/rs-viamao-centro-nao-encontrado-a-venda-3-quartos-6a7e2dce-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 11/11/2026. IMÓVEIS BLESS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-centro-94m2-RS560000/id-32100612/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 650.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,1 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>2 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Avenida Mendanha, 500</p>
+        <p class="extra">100 m² · 3 dormitórios, 1 suíte · 2 banheiros · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/49403154/rs-viamao-centro-avenida-mendanha-casa-sobrado-a-venda-3-quartos-6b0f1fc7-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 01/12/2026. LEANDRO CIDADE IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-centro-203m2-RS650000/id-49403154/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 260.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,2 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>2 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>1 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Jose Geraldo De Godoy, 177</p>
+        <p class="extra">68 m² · 4 dormitórios · 1 banheiro · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/727559/44237291/rs-viamao-jardim-krahe-estrada-jose-de-alencar-casa-sobrado-a-venda-4-quartos-6a455537-23.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 02/09/2026. PÁGINA 1 IMÓVEIS LTDA</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-jardim-krahe-RS260000/id-44237291/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 277.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,2 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>2 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>1 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua José Geraldo De Godoy, 208</p>
+        <p class="extra">90 m² · 3 dormitórios, 1 suíte · 2 banheiros · 2 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/43430595/rs-viamao-estrada-jose-de-alencar-casa-sobrado-a-venda-3-quartos-6a26908a-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 17/10/2026. FOXTER CIA IMOBILIÁRIA</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-jardim-krahe-90m2-RS277000/id-43430595/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 500.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,2 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>4 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>1 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua Américo Caetano De Souza, 146</p>
+        <p class="extra">620 m² · 2 dormitórios · 1 banheiro · 3 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197198/rs-viamao-rua-americo-caetano-de-souza-casa-sobrado-a-venda-2-quartos-6b070e5a-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-rs-viamao-jardim-krahe-620m2-RS500000/id-49197198/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 590.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,2 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>3 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Avenida Mendanha, 146</p>
+        <p class="extra">99 m² · 3 dormitórios, 1 suíte · 3 banheiros · 2 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/40704490/rs-viamao-centro-avenida-mendanha-casa-sobrado-a-venda-3-quartos-69be6566-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 22/05/2026. LEANDRO CIDADE IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-centro-130m2-RS590000/id-40704490/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="sim" data-troca="sim">
+        <p class="valor">R$ 700.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,2 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>4 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>1 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua Américo Caetano De Souza, 180</p>
+        <p class="extra">300 m² · 4 dormitórios, 1 suíte · 3 banheiros · 4 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/34788206/rs-viamao-rua-americo-caetano-de-souza-casa-sobrado-a-venda-4-quartos-68c460f1-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo sim">Aceita financiamento</span>
+        <span class="selo sim">Aceita troca</span></p>
+        <p class="citacao">“Trabalhamos com financiamento pelos principais bancos analisamos seu veículo como parte do pagamento”</p>
+        <p class="fonte">Atualizado em 06/10/2026. BERTÉ IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-jardim-krahe-300m2-RS700000/id-34788206/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 120.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,3 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>5 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>3 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Apartamento · Centro</p>
+        <p class="endereco">Rua Doutor Valter De Azeredo, 200</p>
+        <p class="extra">51 m² · 2 dormitórios · 1 banheiro</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/683154/48721532/rs-viamao-centro-rua-doutor-valter-de-azeredo-apartamento-a-venda-2-quartos-6af361f4-00.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 10/11/2026. EVERTON MARINHO CORRETOR CREDENCIADO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-rs-viamao-centro-RS120000/id-48721532/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 181.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,3 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>5 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Apartamento · Querência</p>
+        <p class="endereco">Rua Panambi, 127</p>
+        <p class="extra">39 m² · 2 dormitórios · 1 banheiro</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/43087527/rs-viamao-querencia-rua-panambi-apartamento-a-venda-2-quartos-6addd382-5.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 28/11/2026. FOXTER CIA IMOBILIÁRIA</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-rs-viamao-querencia-42m2-RS181000/id-43087527/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 395.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>6 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua Felinto De Almeida, 260</p>
+        <p class="extra">164 m² · 3 dormitórios · 1 banheiro · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/28715589/rs-viamao-rua-felinto-de-almeida-casa-sobrado-a-venda-3-quartos-67bef882-15.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-jardim-krahe-465m2-RS395000/id-28715589/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não" data-troca="não informado">
+        <p class="valor">R$ 297.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>7 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua Felinto De Almeida, 152</p>
+        <p class="extra">180 m² · 3 dormitórios · 2 banheiros · 2 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197036/rs-viamao-rua-felinto-de-almeida-casa-sobrado-a-venda-3-quartos-6b070e26-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo nao">Não aceita financiamento</span>
+        <span class="selo ">Troca não informada</span></p>
+        <p class="citacao">“não aceita financiamento”</p>
+        <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-jardim-krahe-300m2-RS297000/id-49197036/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 770.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>6 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rua Bento Gonçalves, 163</p>
+        <p class="extra">132 m² · 3 dormitórios · 2 banheiros · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49423612/rs-viamao-centro-rua-bento-goncalves-casa-sobrado-a-venda-3-quartos-6b10064b-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 02/12/2026. CRÉDITO REAL VIAMÃO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-centro-275m2-RS770000/id-49423612/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 1.250.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>6 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>1 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua Borges De Barros, 50</p>
+        <p class="extra">100 m² · 5 dormitórios · 3 banheiros · 3 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197037/rs-viamao-rua-borges-de-barros-casa-sobrado-a-venda-5-quartos-6b070e27-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-rs-viamao-jardim-krahe-540m2-RS1250000/id-49197037/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 470.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>8 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>4 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rua Capitão Emílio Nunes, 356</p>
+        <p class="extra">300 m² · 4 dormitórios, 1 suíte · 2 banheiros · 2 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155857/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-4-quartos-69a97993-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 20/03/2026. A A SALOMONE LTDA</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-centro-828m2-RS470000/id-40155857/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 189.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>9 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>4 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rua Capitão Emílio Nunes, 426</p>
+        <p class="extra">98 m² · 4 dormitórios · 3 banheiros · 4 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48006439/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-4-quartos-6ada1332-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 23/10/2026. LIBERTAS IMOBILIÁRIA</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-centro-646m2-RS189000/id-48006439/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 265.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>9 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>3 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Querência</p>
+        <p class="endereco">Rua Cachoeira Do Sul (sem número no anúncio)</p>
+        <p class="extra">98 m² · 3 dormitórios · 1 banheiro · 4 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/947199/41761918/rs-viamao-querencia-rua-cachoeira-do-sul-casa-sobrado-a-venda-3-quartos-69e61e2b-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 18/05/2026. AMPLATH IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-querencia-RS265000/id-41761918/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 280.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>7 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Apartamento · Centro</p>
+        <p class="endereco">Rua Reverendo Américo Vespúcio Cabral, 75</p>
+        <p class="extra">47 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/35269143/rs-viamao-centro-rua-reverendo-americo-vespucio-cabral-apartamento-a-venda-2-quartos-68d6aad8-3.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-rs-viamao-centro-57m2-RS280000/id-35269143/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 2.100.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>7 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>3 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rua Bento Gonçalves, 340</p>
+        <p class="extra">400 m² · 4 dormitórios · 2 banheiros · 4 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968204/rs-viamao-centro-rua-bento-goncalves-casa-sobrado-a-venda-4-quartos-6660de9c-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-centro-400m2-RS2100000/id-21968204/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 266.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>9 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua Almeida Rosa, 82</p>
+        <p class="extra">62 m² · 2 dormitórios · 2 banheiros · 2 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/47903986/rs-viamao-rua-almeida-rosa-casa-sobrado-a-venda-2-quartos-6ad73911-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 23/11/2026. FOXTER CIA IMOBILIÁRIA</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-rs-viamao-jardim-krahe-62m2-RS266000/id-47903986/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não" data-troca="sim">
+        <p class="valor">R$ 480.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>11 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>5 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rua Felisberto Luís De Barcelos, 394</p>
+        <p class="extra">43 m² · 3 dormitórios · 1 banheiro · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/204516/30276829/rs-viamao-centro-rua-felisberto-luis-de-barcelos-casa-sobrado-a-venda-3-quartos-680a7d72-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo nao">Não aceita financiamento</span>
+        <span class="selo sim">Aceita troca</span></p>
+        <p class="citacao">“Venda somente a vista. Estuda receber imóvel de menor valor, carro e moto.”</p>
+        <p class="fonte">Atualizado em 19/03/2026. DHI IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-centro-220m2-RS480000/id-30276829/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 375.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>8 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rua Onze De Junho, 79</p>
+        <p class="extra">180 m² · 3 dormitórios · 2 banheiros</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/43417209/rs-viamao-centro-rua-onze-de-junho-casa-sobrado-a-venda-3-quartos-6a2539ca-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 21/07/2026. LEANDRO CIDADE IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-rs-viamao-centro-299m2-RS375000/id-43417209/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 375.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>8 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rua Onze De Junho (sem número no anúncio)</p>
+        <p class="extra">180 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/46884881/rs-viamao-centro-rua-onze-de-junho-casa-sobrado-a-venda-2-quartos-6aadc5e2-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 30/09/2026. J JANES IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-rs-viamao-centro-299m2-RS375000/id-46884881/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 690.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>8 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua Cinco De Maio, 65</p>
+        <p class="extra">250 m² · 3 dormitórios · 3 banheiros</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/30394374/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-3-quartos-681144d2-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-rs-viamao-jardim-krahe-300m2-RS690000/id-30394374/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 499.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>12 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua José De Anchieta, 36</p>
+        <p class="extra">140 m² · 3 dormitórios, 1 suíte · 2 banheiros</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/111699/42814908/rs-viamao-rua-jose-de-anchieta-casa-sobrado-a-venda-3-quartos-6a0ece89-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 29/10/2026. AUXILIADORA PREDIAL - PETROPOLIS F</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-rs-viamao-jardim-krahe-420m2-RS499000/id-42814908/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 2.500.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>9 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>2 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Lucideo Antunes Porciuncula (sem número no anúncio)</p>
+        <p class="extra">432 m² · 4 dormitórios · 4 banheiros · 6 vagas</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/38979187/rs-viamao-estrada-lucidio-antunes-porciuncula-casa-sobrado-a-venda-4-quartos-697a07de-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 28/07/2026. J JANES IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-jardim-krahe-550m2-RS2500000/id-38979187/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+        <p class="valor">R$ 150.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>10 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>3 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Jardim Krahe</p>
+        <p class="endereco">Rua Alexandre Braga, 299</p>
+        <p class="extra">48 m² · 2 dormitórios · 1 banheiro</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/204516/44214197/rs-viamao-rua-alexandre-braga-casa-sobrado-a-venda-2-quartos-6a44c40f-5.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo ">Financiamento não informado</span>
+        <span class="selo ">Troca não informada</span></p>
+        
+        <p class="fonte">Atualizado em 08/07/2026. DHI IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-rs-viamao-jardim-krahe-88m2-RS150000/id-44214197/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="sim" data-troca="não informado">
+        <p class="valor">R$ 115.684</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,7 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>13 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>4 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Querência</p>
+        <p class="endereco">Rua Cantegril, 935</p>
+        <p class="extra">66 m² · 2 dormitórios · 1 banheiro</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/268658/45413542/rs-viamao-querencia-rua-cantegril-casa-sobrado-a-venda-2-quartos-6b09f061-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo sim">Aceita financiamento</span>
+        <span class="selo ">Troca não informada</span></p>
+        <p class="citacao">“permite utilização de fgts”</p>
+        <p class="fonte">Atualizado em 27/11/2026. MARCIUS SALDANHA NEGÓCIOS IMOBILIÁRIOS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-rs-viamao-querencia-60m2-RS115684/id-45413542/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article><article data-tipo="casa" data-fin="sim" data-troca="sim">
+        <p class="valor">R$ 350.000</p>
+        <div class="metricas">
+          <div><span>Distância</span><strong>0,7 km</strong><small>em linha reta</small></div>
+          <div><span>A pé</span><strong>11 min</strong><small>caminho de rua</small></div>
+          <div><span>De carro</span><strong>4 min</strong><small>caminho de rua</small></div>
+        </div>
+        <p class="lugar">Casa · Centro</p>
+        <p class="endereco">Rua Tio Valêncio, 99</p>
+        <p class="extra">396 m² · 2 dormitórios</p>
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/34792069/rs-viamao-centro-rua-tio-valencio-casa-sobrado-a-venda-2-quartos-68c463bc-1.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <p class="selos"><span class="selo sim">Aceita financiamento</span>
+        <span class="selo sim">Aceita troca</span></p>
+        <p class="citacao">“Trabalhamos com financiamento pelos principais bancos analisamos seu veículo como parte do pagamento”</p>
+        <p class="fonte">Atualizado em 01/11/2026. BERTÉ IMÓVEIS</p>
+        <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-rs-viamao-centro-396m2-RS350000/id-34792069/" target="_blank" rel="noopener">Ver anúncio</a>
+      </article>
+  </main>
+  <footer>
+    <h2>De onde veio esta lista</h2>
+    <p>Fonte dos anúncios: Chaves na Mão, páginas de casas e apartamentos à venda em Viamão (Querência, Jardim Krahe, Centro, Santa Isabel, São Lucas, Viamópolis, Cecília, Santa Cecília, Vila Elsa e Tarumã), abertas em 2 de dezembro de 2026. Cada card leva à ficha do anúncio.</p>
+    <p>ZAP Imóveis, VivaReal, OLX e Imovelweb não abriram daqui (o site recusou o acesso). O Facebook não abre sem login. Por isso nenhum anúncio dessas fontes entrou na lista.</p>
+    <h2>O que ficou de fora</h2>
+    <p>Terrenos, salas, kitnets e anúncios sem rua. Anúncios repetidos no mesmo endereço, do mesmo tipo e com preço parecido. Havia 263 anúncios com rua e 2 dormitórios ou mais dentro dos 5 km, depois de tirar as repetições. A página fica nos 30 mais próximos.</p>
+    <h2>Como ler a distância e o tempo</h2>
+    <p>A distância é em linha reta até o número 9533 e é o que ordena a lista. O tempo a pé e de carro é o caminho de rua, calculado no mapa público do OpenStreetMap (Valhalla). Financiamento e troca aparecem como “aceita” só quando o texto daquele anúncio diz isso. Se o texto não fala no assunto, o card diz “não informado”.</p>
+  </footer>
 </div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
-const HOMES = [
-  {
-    id: "sitio",
-    title: "Sítio na RS-040",
-    price: 520000,
-    was: 600000,
-    beds: 6,
-    baths: 3,
-    area: "100 m²",
-    place: "Águas Claras",
-    address: "RS-040 · 800 m da rodovia",
-    agency: "Crédito Real",
-    photo: "fotos/sitio-credito.jpg",
-    href: "https://www.creditoreal.com.br/vendas/imovel/sitio-em-aguas-claras-viamao-ag-302-cod-74193351",
-    condo: true,
-    finance: false,
-    spotlight: true,
-    badge: "Sala de jogos",
-    note: "Na conversa, este é o sítio dentro do condomínio. A casa tem sala de jogos.",
-    summary: "Casa de dois pisos com 6 quartos, 1 suíte, 3 banheiros e 4 vagas, em terreno de 1.500 m². Piscina com escorregador, churrasqueira, poço artesiano e pátio com árvores frutíferas. De R$ 600 mil por R$ 520 mil."
-  },
-  {
-    id: "goufe-1805",
-    title: "Sítio no Goufe II",
-    price: 550000,
-    beds: 3,
-    baths: 3,
-    area: "mais de 1.000 m²",
-    place: "Águas Claras",
-    address: "Condomínio Goufe II",
-    agency: "Samir Corretor",
-    photo: "fotos/goufe-1805.jpg",
-    href: "https://www.samircorretor.com.br/site/index.php?action=listingview&listingID=1805",
-    condo: true,
-    finance: false,
-    spotlight: true,
-    badge: "É linda",
-    note: "Reação na conversa: “É linda”.",
-    summary: "Casa principal com 2 dormitórios e casa anexa com mais 1, 3 banheiros no total. Portaria 24 horas, piscinas, campo, quadra e mata com trilhas. Terreno plano, acima de 1.000 m²."
-  },
-  {
-    id: "rs040",
-    title: "Casa de madeira na RS-040",
-    price: 300000,
-    beds: 2,
-    baths: 2,
-    area: "cerca de 590 m²",
-    place: "Águas Claras",
-    address: "Condomínio fechado · RS-040",
-    agency: "Samir Corretor",
-    photo: "fotos/rs040-1820.jpg",
-    href: "https://www.samircorretor.com.br/site/index.php?action=listingview&listingID=1820",
-    condo: true,
-    finance: false,
-    summary: "Casa nova de madeira com 2 dormitórios, lareira, cozinha planejada e varanda de vidro. Portão eletrônico, câmeras, lago, playground e quadra. Terreno arborizado de cerca de 590 m²."
-  },
-  {
-    id: "rancho",
-    title: "Chalé em Rancho Alegre",
-    price: 350000,
-    beds: 3,
-    baths: 1,
-    area: "terreno de esquina",
-    place: "Águas Claras",
-    address: "Rancho Alegre · condomínio fechado",
-    agency: "Samir Corretor",
-    photo: "fotos/rancho-1792.jpg",
-    href: "https://www.samircorretor.com.br/site/index.php?action=listingview&listingID=1792",
-    condo: true,
-    finance: false,
-    summary: "Chalé de madeira com 3 dormitórios, mezanino e varanda gourmet com churrasqueira, forno e fogão a lenha. Piscina no terreno. O condomínio tem lagoa, salão de festas e quadras."
-  },
-  {
-    id: "goufe-1794",
-    title: "Sítio no Goufe II",
-    price: 589000,
-    beds: 3,
-    baths: 2,
-    area: "terreno de 1.015 m²",
-    place: "Águas Claras",
-    address: "Condomínio Goufe II",
-    agency: "Samir Corretor",
-    photo: "fotos/goufe-1794.jpg",
-    href: "https://www.samircorretor.com.br/site/index.php?action=listingview&listingID=1794",
-    condo: true,
-    finance: false,
-    summary: "Casa de alvenaria com 3 dormitórios, salas amplas, espaço gourmet e varanda fechada com vidro. Terreno plano de 1.015 m², com piscina. Portaria 24 horas, lago, campo e quadra."
-  },
-  {
-    id: "goufe-1765",
-    title: "Sítio no Goufe II",
-    price: 550000,
-    beds: 3,
-    baths: 2,
-    area: "terreno de 1.015 m²",
-    place: "Águas Claras",
-    address: "Condomínio Goufe II",
-    agency: "Samir Corretor",
-    photo: "fotos/goufe-1765.jpg",
-    href: "https://www.samircorretor.com.br/site/index.php?action=listingview&listingID=1765",
-    condo: true,
-    finance: false,
-    summary: "Casa de alvenaria com 3 dormitórios, sendo uma suíte, lareira e varandas com vidro. Terreno de 1.015 m² com piscina e pomar. Portaria 24 horas, campo, quadra de areia e academia."
-  },
-  {
-    id: "goufe-1725",
-    title: "Casa no Goufe II",
-    price: 371000,
-    beds: 3,
-    baths: 2,
-    area: "terreno de 556 m²",
-    place: "Águas Claras",
-    address: "Condomínio Goufe II",
-    agency: "Samir Corretor",
-    photo: "fotos/goufe-1725.jpg",
-    href: "https://www.samircorretor.com.br/site/index.php?action=listingview&listingID=1725",
-    condo: true,
-    finance: true,
-    spotlight: true,
-    badge: "Aceita financiamento",
-    note: "O anúncio aceita financiamento habitacional. Piscina, lago e quadra são do condomínio.",
-    summary: "Três dormitórios, uma suíte, salão de festas com churrasqueira, garagem fechada e cozinha com fogão a lenha. Terreno plano de 556 m². É o anúncio de R$ 371 mil."
-  },
-  {
-    id: "goufe-1719",
-    title: "Casa no Goufe II",
-    price: 590000,
-    beds: 3,
-    baths: 2,
-    area: "terreno acima de 500 m²",
-    place: "Águas Claras",
-    address: "Condomínio Goufe II",
-    agency: "Samir Corretor",
-    photo: "fotos/goufe-1719.jpg",
-    href: "https://www.samircorretor.com.br/site/index.php?action=listingview&listingID=1719",
-    condo: true,
-    finance: false,
-    spotlight: true,
-    badge: "Perto da Perdigão",
-    note: "Perto da Casa Perdigão, no condomínio em que o Dr. Roberto morava.",
-    summary: "Três dormitórios, suíte com hidromassagem e sacada, estar com lareira e salão de festas. Aquecimento a gás e placas solares. Terreno plano, acima de 500 m², com portaria 24 horas."
-  },
-  {
-    id: "krahe",
-    title: "Casa no Krahe",
-    price: 414900,
-    beds: 4,
-    baths: 2,
-    area: "188 m²",
-    place: "Krahe",
-    address: "Estrada Marciano José Goulart, 336",
-    agency: "Foxter",
-    photo: "fotos/krahe.jpg",
-    href: "https://www.foxterciaimobiliaria.com.br/imovel/848018?corretor=vera-koren",
-    condo: false,
-    finance: false,
-    summary: "Casa residencial de 188 m² com 4 dormitórios, 2 banheiros e 4 vagas, na Estrada Marciano José Goulart, 336, bairro Krahe."
-  },
-  {
-    id: "rancho-fox",
-    title: "Casa em condomínio",
-    price: 576000,
-    beds: 3,
-    baths: null,
-    area: "170 m²",
-    place: "Águas Claras",
-    address: "Estrada Rancho Alegre, 632",
-    agency: "Foxter",
-    photo: "fotos/rancho-fox.jpg",
-    href: "https://www.foxterciaimobiliaria.com.br/imovel/819461?corretor=vera-koren",
-    condo: true,
-    finance: false,
-    summary: "Casa no empreendimento Rancho Alegre, 170 m², 3 dormitórios e 3 vagas. Condomínio de R$ 300 por mês. Estrada Rancho Alegre, 632, distrito de Águas Claras."
-  },
-  {
-    id: "branquinha",
-    title: "Casa na Branquinha",
-    price: 532000,
-    beds: 3,
-    baths: 2,
-    area: "190 m²",
-    place: "Branquinha",
-    address: "Travessa Antônio Marcos, 79",
-    agency: "Foxter",
-    photo: "fotos/branquinha.jpg",
-    href: "https://www.foxterciaimobiliaria.com.br/imovel/1020012?corretor=vera-koren",
-    condo: false,
-    finance: false,
-    summary: "Casa residencial de 190 m² com 3 dormitórios, 2 suítes e 2 vagas, na Travessa Antônio Marcos, 79, bairro Branquinha."
-  },
-  {
-    id: "querencia",
-    title: "Casa em Querência",
-    price: 395000,
-    beds: 3,
-    baths: 2,
-    area: "92 m²",
-    place: "Querência",
-    address: "Rua Vista Alegre, 88",
-    agency: "Auxiliadora Predial",
-    photo: "fotos/querencia.jpg",
-    href: "https://www.auxiliadorapredial.com.br/imovel/venda/769767/casa+Viam%C3%A3o+Rio+Grande+do+Sul/11748",
-    condo: false,
-    finance: true,
-    spotlight: true,
-    badge: "Quase no escritório",
-    note: "Marcada como a ideal, quase do lado do escritório. O anúncio diz que aceita financiamento. Na conversa, a confirmação tinha ficado para o dia seguinte.",
-    summary: "Casa de 3 quartos e 92 m² na Rua Vista Alegre, 88, Querência. Dois banheiros. Anunciada por R$ 395 mil."
-  },
-  {
-    id: "sao-lucas",
-    title: "Casa em São Lucas",
-    price: 550000,
-    beds: 3,
-    baths: 2,
-    area: "235 m²",
-    place: "São Lucas",
-    address: "Rua Cangerana, 6614, Cantegril II",
-    agency: "Auxiliadora Predial",
-    photo: "fotos/sao-lucas.jpg",
-    href: "https://www.auxiliadorapredial.com.br/imovel/venda/741464/casa+Viam%C3%A3o+Rio+Grande+do+Sul/11748",
-    condo: true,
-    finance: false,
-    summary: "Casa de 3 quartos e 235 m² na Rua Cangerana, 6614. Dois banheiros. Condomínio de R$ 570 por mês. Anunciada por R$ 550 mil."
-  },
-  {
-    id: "taruma",
-    title: "Casa no Tarumã",
-    price: 450000,
-    beds: 3,
-    baths: 2,
-    area: "193 m²",
-    place: "Tarumã",
-    address: "Rua Venâncio Aires, 267",
-    agency: "Auxiliadora Predial",
-    photo: "fotos/taruma.jpg",
-    href: "https://www.auxiliadorapredial.com.br/imovel/venda/211695/casa+Viam%C3%A3o+Rio+Grande+do+Sul/11748",
-    condo: false,
-    finance: false,
-    summary: "Casa de 3 quartos e 193 m² na Rua Venâncio Aires, 267, Tarumã. Dois banheiros. Anunciada por R$ 450 mil."
-  }
-];
-
-const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-function listingCode(home) {
-  const match = home.href.match(/listingID=(\d+)/) || home.href.match(/\/imovel\/(?:venda\/)?(\d+)/) || home.href.match(/cod-(\d+)/);
-  return match ? match[1] : "";
-}
-
-const OFFICE = { lat: -30.0797675, lon: -51.0377053 };
-const ROUTE_OF = {
-  "sitio": "rs040",
-  "goufe-1805": "goufe",
-  "rs040": "rs040",
-  "rancho": "rancho",
-  "goufe-1794": "goufe",
-  "goufe-1765": "goufe",
-  "goufe-1725": "goufe",
-  "goufe-1719": "goufe",
-  "krahe": "krahe",
-  "rancho-fox": "rancho-fox",
-  "branquinha": "branquinha",
-  "querencia": "querencia",
-  "sao-lucas": "sao-lucas",
-  "taruma": "taruma"
-};
-const ROUTE_EXTRA = {
-  "sitio": "O anúncio coloca a casa cerca de 800 m depois da rodovia, num condomínio sem nome. Esses 800 m não entram na linha."
-};
-const ROUTES = {"querencia": {"km": 1.8, "min": 4, "note": "A linha termina no ponto do anúncio, na Rua Vista Alegre, 88.", "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08026, -51.03692], [-30.08054, -51.03713], [-30.08131, -51.038], [-30.08341, -51.03927], [-30.0826, -51.04105], [-30.08349, -51.04218], [-30.08321, -51.04271], [-30.08422, -51.04355], [-30.08123, -51.04879], [-30.08054, -51.0491], [-30.08035, -51.04843]]}, "sao-lucas": {"km": 5.5, "min": 10, "note": "A linha termina no ponto do anúncio, na Rua Cangerana, 6614, dentro do Cantegril II.", "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08287, -51.0345], [-30.08278, -51.03413], [-30.08083, -51.03586], [-30.07987, -51.03701], [-30.07682, -51.04197], [-30.07638, -51.04317], [-30.07602, -51.04557], [-30.0761, -51.04672], [-30.07651, -51.04785], [-30.07687, -51.04863], [-30.07754, -51.0495], [-30.08324, -51.05397], [-30.08505, -51.05572], [-30.08817, -51.05958], [-30.08783, -51.06029], [-30.08724, -51.06065], [-30.0869, -51.06072], [-30.08616, -51.06041], [-30.08537, -51.06069], [-30.08498, -51.06198], [-30.08507, -51.06267], [-30.08479, -51.06311], [-30.08455, -51.0632], [-30.08425, -51.06313], [-30.08384, -51.06253], [-30.08349, -51.06245], [-30.08283, -51.06286], [-30.08264, -51.06348], [-30.08206, -51.06362], [-30.08173, -51.06395], [-30.08141, -51.06389], [-30.0813, -51.06305], [-30.07988, -51.06326], [-30.07965, -51.06256], [-30.07791, -51.06254]]}, "taruma": {"km": 2.5, "min": 5, "note": "A linha termina no ponto do anúncio, na Rua Venâncio Aires, 267.", "line": [[-30.0798, -51.03764], [-30.0802, -51.03796], [-30.07921, -51.03982], [-30.07855, -51.0393], [-30.07939, -51.03792], [-30.0793, -51.03784], [-30.07799, -51.0376], [-30.07512, -51.03645], [-30.07342, -51.03476], [-30.07215, -51.0339], [-30.07179, -51.03331], [-30.07165, -51.03157], [-30.07138, -51.03089], [-30.07074, -51.03026], [-30.06938, -51.02934], [-30.06849, -51.02737], [-30.06765, -51.02661], [-30.06813, -51.02574]]}, "branquinha": {"km": 14.7, "min": 19, "note": "A linha termina no ponto do anúncio, na Travessa Antônio Marcos, 79.", "line": [[-30.0798, -51.03764], [-30.08692, -51.03046], [-30.08866, -51.02256], [-30.09351, -51.02049], [-30.10408, -51.01746], [-30.10644, -51.01815], [-30.11116, -51.01767], [-30.11286, -51.01839], [-30.11501, -51.02055], [-30.1187, -51.02199], [-30.12178, -51.0279], [-30.1239, -51.02829], [-30.12717, -51.0269], [-30.13073, -51.02882], [-30.13682, -51.02823], [-30.14608, -51.03528], [-30.15569, -51.04011], [-30.15526, -51.04182], [-30.1528, -51.04483], [-30.15195, -51.047], [-30.14919, -51.04973], [-30.14958, -51.05097], [-30.15155, -51.05237], [-30.15226, -51.05371], [-30.15214, -51.05827], [-30.15272, -51.06086], [-30.14976, -51.06249], [-30.1488, -51.07056], [-30.15003, -51.07621], [-30.14924, -51.07628], [-30.14914, -51.07548]]}, "krahe": {"km": 1.9, "min": 4, "note": "A linha termina no ponto do anúncio, na Estrada Marciano José Goulart, 336.", "line": [[-30.0798, -51.03764], [-30.07963, -51.03753], [-30.08005, -51.03698], [-30.08172, -51.03555], [-30.08669, -51.03857], [-30.08791, -51.03875], [-30.09225, -51.03771], [-30.09286, -51.03803], [-30.09371, -51.03926], [-30.09426, -51.03953]]}, "rancho-fox": {"km": 21.3, "min": 27, "note": "A linha termina no ponto do anúncio, na Estrada Rancho Alegre, 632, no empreendimento Rancho Alegre.", "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13538, -50.91475], [-30.1417, -50.88973], [-30.13575, -50.85833], [-30.13129, -50.85269], [-30.13393, -50.85126], [-30.13556, -50.84516]]}, "rancho": {"km": 23.4, "min": 31, "note": "A linha vai até o condomínio Rancho Alegre e Feliz. O anúncio do chalé não traz o número do lote.", "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13538, -50.91475], [-30.14123, -50.89361], [-30.14162, -50.88816], [-30.13575, -50.85833], [-30.13129, -50.85269], [-30.13393, -50.85126], [-30.13565, -50.84579], [-30.13522, -50.84236], [-30.13721, -50.83909], [-30.13564, -50.83328], [-30.13757, -50.82961], [-30.14048, -50.8279]]}, "goufe": {"km": 21.6, "min": 28, "note": "A linha vai até o Goufe II. Os anúncios não informam rua nem lote, então estas casas compartilham o mesmo caminho.", "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12617, -50.92861], [-30.13425, -50.91726], [-30.14123, -50.89361], [-30.14133, -50.88628], [-30.13505, -50.85655], [-30.13129, -50.85269], [-30.12076, -50.85613]]}, "rs040": {"km": 20.3, "min": 25, "note": "A linha vai até a RS-040, na Parada 91, em Águas Claras. O anúncio não traz o endereço completo.", "line": [[-30.0798, -51.03764], [-30.08747, -51.02911], [-30.0905, -51.01016], [-30.10721, -50.94676], [-30.11699, -50.93498], [-30.12656, -50.92816], [-30.13425, -50.91726], [-30.13605, -50.9124], [-30.14123, -50.89361], [-30.14162, -50.88816], [-30.13575, -50.85833], [-30.13115, -50.85259]]}};
-const MAX_KM = 23.4;
-function kmText(km) {
-  return km.toFixed(1).replace(".", ",") + " km";
-}
-function routeOf(home) {
-  return ROUTES[ROUTE_OF[home.id]];
-}
-function routeSvg(line) {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns, "svg");
-  svg.setAttribute("viewBox", "0 0 160 64");
-  svg.setAttribute("aria-hidden", "true");
-  const cos = Math.cos(-30.1 * Math.PI / 180);
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  const pts = line.map(function (p) {
-    const x = p[1] * cos;
-    const y = -p[0];
-    minX = Math.min(minX, x); maxX = Math.max(maxX, x);
-    minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-    return [x, y];
-  });
-  const pad = 8, w = 144, h = 48;
-  const dx = (maxX - minX) || 0.00001;
-  const dy = (maxY - minY) || 0.00001;
-  const scale = Math.min(w / dx, h / dy);
-  const ox = pad + (w - dx * scale) / 2;
-  const oy = pad + (h - dy * scale) / 2;
-  const mapped = pts.map(function (p) {
-    return [ox + (p[0] - minX) * scale, oy + (p[1] - minY) * scale];
-  });
-  const d = mapped.map(function (p, i) {
-    return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
-  }).join(" ");
-  const path = document.createElementNS(ns, "path");
-  path.setAttribute("d", d);
-  path.setAttribute("fill", "none");
-  path.setAttribute("stroke", "currentColor");
-  path.setAttribute("stroke-width", "3.2");
-  path.setAttribute("stroke-linecap", "round");
-  path.setAttribute("stroke-linejoin", "round");
-  function dot(p, filled) {
-    const c = document.createElementNS(ns, "circle");
-    c.setAttribute("cx", p[0].toFixed(1));
-    c.setAttribute("cy", p[1].toFixed(1));
-    c.setAttribute("r", filled ? "4.2" : "3.4");
-    c.setAttribute("fill", filled ? "currentColor" : "var(--card)");
-    c.setAttribute("stroke", "currentColor");
-    c.setAttribute("stroke-width", "2");
-    return c;
-  }
-  svg.style.color = "var(--accent)";
-  svg.append(path, dot(mapped[0], false), dot(mapped[mapped.length - 1], true));
-  return svg;
-}
-function tripBlock(home) {
-  const route = routeOf(home);
-  const wrap = document.createElement("div");
-  wrap.className = "trip";
-  wrap.appendChild(routeSvg(route.line));
-  const copy = document.createElement("div");
-  const strong = document.createElement("strong");
-  strong.textContent = route.min + " min";
-  const em = document.createElement("em");
-  em.textContent = kmText(route.km) + " de carro";
-  const track = document.createElement("div");
-  track.className = "track";
-  const bar = document.createElement("i");
-  bar.style.width = Math.max(6, (route.km / MAX_KM) * 100) + "%";
-  track.appendChild(bar);
-  track.title = kmText(route.km) + " em relação ao mais longe, " + kmText(MAX_KM);
-  copy.append(strong, em, track);
-  wrap.appendChild(copy);
-  return wrap;
-}
-function coordText(lat, lon) {
-  const ns = lat < 0 ? "S" : "N";
-  const ew = lon < 0 ? "O" : "L";
-  return Math.abs(lat).toFixed(5).replace(".", ",") + "° " + ns + ", " + Math.abs(lon).toFixed(5).replace(".", ",") + "° " + ew;
-}
-const LOC = {
-  sitio: {
-    line: "RS-040, a cerca de 800 m · Águas Claras",
-    where: "Viamão, RS · condomínio sem nome no anúncio",
-    query: "RS-040, Águas Claras, Viamão, RS",
-    rows: [
-      ["Endereço", "RS-040, cerca de 800 m da rodovia"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["Condomínio", "Dentro de condomínio; o anúncio não diz o nome"],
-      ["Referência", "Parada 91 da RS-040. A casa fica uns 800 m além da rodovia."]
-    ]
-  },
-  "goufe-1805": {
-    line: "Condomínio Goufe II · Águas Claras",
-    where: "Viamão, RS · lote não informado",
-    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
-    rows: [
-      ["Condomínio", "Goufe II, portaria 24 horas"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["Endereço", "Rua e lote não constam no anúncio"],
-      ["No terreno", "Casa principal e casa anexa, mais de 1.000 m²"]
-    ]
-  },
-  rs040: {
-    line: "Condomínio fechado na RS-040 · Águas Claras",
-    where: "Viamão, RS · nome do condomínio não informado",
-    query: "RS-040, Águas Claras, Viamão, RS",
-    rows: [
-      ["Endereço", "Às margens da RS-040"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["Condomínio", "Fechado, com portão eletrônico. O anúncio não traz o nome nem o lote."],
-      ["Terreno", "Cerca de 590 m²"]
-    ]
-  },
-  rancho: {
-    line: "Rancho Alegre e Feliz · Águas Claras",
-    where: "Viamão, RS · lote não informado",
-    query: "Condomínio Rancho Alegre e Feliz, Águas Claras, Viamão, RS",
-    rows: [
-      ["Condomínio", "Rancho Alegre e Feliz, fechado, com lagoa"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["Endereço", "Lote não informado no anúncio"],
-      ["Referência", "Estrada Rancho Alegre, distrito de Águas Claras"]
-    ]
-  },
-  "goufe-1794": {
-    line: "Condomínio Goufe II · Águas Claras",
-    where: "Viamão, RS · lote não informado",
-    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
-    rows: [
-      ["Condomínio", "Goufe II, portaria 24 horas"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["Endereço", "Rua e lote não constam no anúncio"],
-      ["Terreno", "1.015 m², plano"]
-    ]
-  },
-  "goufe-1765": {
-    line: "Condomínio Goufe II · Águas Claras",
-    where: "Viamão, RS · lote não informado",
-    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
-    rows: [
-      ["Condomínio", "Goufe II, portaria 24 horas"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["Endereço", "Rua e lote não constam no anúncio"],
-      ["Terreno", "1.015 m², com piscina e pomar"]
-    ]
-  },
-  "goufe-1725": {
-    line: "Condomínio Goufe II · Águas Claras",
-    where: "Viamão, RS · CEP da rua não informado",
-    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
-    rows: [
-      ["Condomínio", "Goufe II, portaria 24 horas"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["Endereço", "Rua e lote não constam no anúncio"],
-      ["Terreno", "556 m², plano e fechado"],
-      ["Do condomínio", "Piscina, lago e quadra"]
-    ]
-  },
-  "goufe-1719": {
-    line: "Condomínio Goufe II · Águas Claras",
-    where: "Viamão, RS · perto da Casa Perdigão",
-    query: "Condomínio Goufe II, Águas Claras, Viamão, RS",
-    rows: [
-      ["Condomínio", "Goufe II, onde o Dr. Roberto morava"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["Endereço", "Rua e lote não constam no anúncio"],
-      ["Referência", "Perto da Casa Perdigão"],
-      ["Terreno", "Mais de 500 m², plano e cercado"]
-    ]
-  },
-  krahe: {
-    line: "Estrada Marciano José Goulart, 336 · Krahe",
-    where: "Viamão, RS · CEP 94435-400",
-    query: "Estrada Marciano José Goulart, 336, Krahe, Viamão, RS, 94435-400",
-    rows: [
-      ["Endereço", "Estrada Marciano José Goulart, 336"],
-      ["Bairro", "Krahe"],
-      ["Cidade", "Viamão, RS"],
-      ["CEP", "94435-400"],
-      ["Coordenadas", coordText(-30.0942538, -51.0395374)]
-    ]
-  },
-  "rancho-fox": {
-    line: "Estrada Rancho Alegre, 632 · Águas Claras",
-    where: "Viamão, RS · CEP 94576-100",
-    query: "Estrada Rancho Alegre, 632, Águas Claras, Viamão, RS, 94576-100",
-    rows: [
-      ["Endereço", "Estrada Rancho Alegre, 632"],
-      ["Empreendimento", "Rancho Alegre"],
-      ["Bairro", "Águas Claras"],
-      ["Cidade", "Viamão, RS"],
-      ["CEP", "94576-100"],
-      ["Condomínio", "R$ 300 por mês"],
-      ["Coordenadas", coordText(-30.1356057, -50.845142)]
-    ]
-  },
-  branquinha: {
-    line: "Travessa Antônio Marcos, 79 · Branquinha",
-    where: "Viamão, RS · CEP 94463-532",
-    query: "Travessa Antônio Marcos, 79, Branquinha, Viamão, RS, 94463-532",
-    rows: [
-      ["Endereço", "Travessa Antônio Marcos, 79"],
-      ["Bairro", "Branquinha"],
-      ["Cidade", "Viamão, RS"],
-      ["CEP", "94463-532"],
-      ["Coordenadas", coordText(-30.1493, -51.0754533)]
-    ]
-  },
-  querencia: {
-    line: "Rua Vista Alegre, 88 · Querência",
-    where: "Viamão, RS · CEP 94440-110",
-    query: "Rua Vista Alegre, 88, Querência, Viamão, RS, 94440-110",
-    rows: [
-      ["Endereço", "Rua Vista Alegre, 88"],
-      ["Bairro", "Querência"],
-      ["Cidade", "Viamão, RS"],
-      ["CEP", "94440-110"],
-      ["Coordenadas", coordText(-30.0802325, -51.0484711)]
-    ]
-  },
-  "sao-lucas": {
-    line: "Rua Cangerana, 6614 · São Lucas",
-    where: "Cantegril II · Viamão, RS · CEP 94451-180",
-    query: "Rua Cangerana, 6614, Cantegril II, São Lucas, Viamão, RS, 94451-180",
-    rows: [
-      ["Endereço", "Rua Cangerana, 6614"],
-      ["Condomínio", "Cantegril II"],
-      ["Bairro", "São Lucas"],
-      ["Cidade", "Viamão, RS"],
-      ["CEP", "94451-180"],
-      ["Condomínio mensal", "R$ 570"],
-      ["Coordenadas", coordText(-30.0779102, -51.0625337)]
-    ]
-  },
-  taruma: {
-    line: "Rua Venâncio Aires, 267 · Tarumã",
-    where: "Viamão, RS · CEP 94415-200",
-    query: "Rua Venâncio Aires, 267, Tarumã, Viamão, RS, 94415-200",
-    rows: [
-      ["Endereço", "Rua Venâncio Aires, 267"],
-      ["Bairro", "Tarumã"],
-      ["Cidade", "Viamão, RS"],
-      ["CEP", "94415-200"],
-      ["Coordenadas", coordText(-30.068134, -51.0257371)]
-    ]
-  }
-};
-function mapsSearch(query) {
-  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
-}
-const SHOPS = {"querencia":[{"type":"Mercado","name":"Super Viamar","m":50},{"type":"Doceria","name":"Caroline Osório Doceria Artesanal","m":280},{"type":"Restaurante","name":"Dom Lorenzo Gastronomia & Pizzaria","m":380},{"type":"Posto","name":"Dalpetro Distribuidora de Combustíveis","m":780},{"type":"Loja","name":"Havan","m":930},{"type":"Farmácia","name":"Bella Farma","m":980},{"type":"Açougue","name":"Açougue Carne Fresca","m":1000},{"type":"Banco","name":"Bradesco","m":1700},{"type":"Shopping","name":"Life Open Mall","m":2000}],"sao-lucas":[{"type":"Mercado","name":"Mercado Progresso","m":790},{"type":"Posto","name":"Auto Posto Seminário","m":1100},{"type":"Açougue","name":"Açougue Carne Fresca","m":1200},{"type":"Loja","name":"Havan","m":1200},{"type":"Doceria","name":"Caroline Osório Doceria Artesanal","m":1300},{"type":"Restaurante","name":"Dom Lorenzo Gastronomia & Pizzaria","m":1400},{"type":"Farmácia","name":"Agafarma","m":1500},{"type":"Banco","name":"Bradesco","m":3100},{"type":"Shopping","name":"Fachini Center","m":3300}],"taruma":[{"type":"Posto","name":"Ipiranga","m":910},{"type":"Mercado","name":"Supermercado Autódromo","m":1100},{"type":"Restaurante","name":"Churrasco Viamão","m":1300},{"type":"Shopping","name":"Life Open Mall","m":1500},{"type":"Farmácia","name":"Farmácia São João","m":1600},{"type":"Padaria","name":"Q Delícia","m":1600},{"type":"Banco","name":"Banco do Brasil","m":1600},{"type":"Loja","name":"Casas Bahia","m":1600}],"krahe":[{"type":"Mercado","name":"G&F Minimercado","m":560},{"type":"Posto","name":"RodOil","m":1200},{"type":"Restaurante","name":"Tchê Sushi","m":1300},{"type":"Doceria","name":"Cia dos Doces","m":1400},{"type":"Banco","name":"Bradesco","m":1500},{"type":"Loja","name":"Magazine Luiza","m":1500},{"type":"Farmácia","name":"Agafarma","m":1600},{"type":"Açougue","name":"Açougue Carne Fresca","m":1700},{"type":"Shopping","name":"Life Open Mall","m":1800}],"branquinha":[{"type":"Restaurante","name":"Frango do Albino","m":2500},{"type":"Mercado","name":"Super Santos","m":3200},{"type":"Posto","name":"","m":4400},{"type":"Farmácia","name":"Agafarma","m":6600},{"type":"Padaria","name":"Q Delícia","m":8700}],"rs040":[{"type":"Restaurante","name":"Pepe Lanches","m":60},{"type":"Açougue","name":"Casa Angus","m":70},{"type":"Hortifruti","name":"Hortifruti do Rancho","m":950},{"type":"Mercado","name":"Super Oliveira","m":1500},{"type":"Posto","name":"Posto Shell - da Figueira","m":2200},{"type":"Padaria","name":"Q Delícia","m":17700},{"type":"Farmácia","name":"Farmácia São João","m":17900}],"goufe":[{"type":"Açougue","name":"Casa Angus","m":1200},{"type":"Restaurante","name":"Pepe Lanches","m":1200},{"type":"Mercado","name":"Super Oliveira","m":1300},{"type":"Posto","name":"Posto Shell - da Figueira","m":1900},{"type":"Hortifruti","name":"Hortifruti do Rancho","m":2000},{"type":"Padaria","name":"Q Delícia","m":17000},{"type":"Farmácia","name":"Farmácia São João","m":17200}],"rancho-fox":[{"type":"Hortifruti","name":"Hortifruti do Rancho","m":120},{"type":"Restaurante","name":"Pepe Lanches","m":810},{"type":"Açougue","name":"Casa Angus","m":820},{"type":"Mercado","name":"Super Oliveira","m":1700},{"type":"Posto","name":"Posto Shell - da Figueira","m":2200},{"type":"Padaria","name":"Q Delícia","m":18500},{"type":"Farmácia","name":"Farmácia São João","m":18700}],"rancho":[{"type":"Hortifruti","name":"Hortifruti do Rancho","m":1600},{"type":"Açougue","name":"Casa Angus","m":2500},{"type":"Restaurante","name":"Pepe Lanches","m":2500},{"type":"Mercado","name":"Super Oliveira","m":2600},{"type":"Posto","name":"Posto Shell - da Figueira","m":2700},{"type":"Padaria","name":"Q Delícia","m":20200},{"type":"Farmácia","name":"Farmácia São João","m":20500}]};
-const SHOP_NOTE = {
-  sitio: "As distâncias saem do ponto da RS-040. A casa fica cerca de 800 m depois.",
-  goufe: "O ponto é o centro do Goufe II, porque os anúncios não trazem o lote."
-};
-function shopsOf(home) {
-  return SHOPS[ROUTE_OF[home.id]] || [];
-}
-function shopNote(home) {
-  if (SHOP_NOTE[home.id]) return SHOP_NOTE[home.id];
-  return SHOP_NOTE[ROUTE_OF[home.id]] || "";
-}
-function distText(m) {
-  if (m < 1000) return m + " m";
-  return (m / 1000).toFixed(1).replace(".", ",") + " km";
-}
-function shopSummary(home) {
-  return shopsOf(home).slice(0, 3).map(function (item) {
-    return item.type + " a " + distText(item.m);
-  }).join(" · ");
-}
-function shopBlock(home) {
-  const items = shopsOf(home);
-  const wrap = document.createDocumentFragment();
-  const box = document.createElement("section");
-  box.className = "loc";
-  const title = document.createElement("p");
-  title.textContent = "Comércio próximo";
-  box.appendChild(title);
-  items.forEach(function (item) {
-    const row = document.createElement("div");
-    const k = document.createElement("span");
-    k.className = "k";
-    k.textContent = item.type;
-    const v = document.createElement("span");
-    v.className = "v";
-    v.textContent = (item.name ? item.name + " · " : "") + distText(item.m);
-    row.append(k, v);
-    box.appendChild(row);
-  });
-  wrap.appendChild(box);
-  const note = document.createElement("p");
-  note.className = "pin-note";
-  const bits = ["Em linha reta, a partir do ponto do anúncio no mapa."];
-  const extra = shopNote(home);
-  if (extra) bits.push(extra);
-  note.textContent = bits.join(" ");
-  wrap.appendChild(note);
-  return wrap;
-}
-function locationBlock(home) {
-  const loc = LOC[home.id];
-  const box = document.createElement("section");
-  box.className = "loc";
-  const title = document.createElement("p");
-  title.textContent = "Localização";
-  box.appendChild(title);
-  loc.rows.forEach(function (pair) {
-    const row = document.createElement("div");
-    const k = document.createElement("span");
-    k.className = "k";
-    k.textContent = pair[0];
-    const v = document.createElement("span");
-    v.className = "v";
-    const canLink = pair[0] === "Endereço" && !/não consta|não informado|cerca de/.test(pair[1]);
-    if (canLink) {
-      const a = document.createElement("a");
-      a.href = mapsSearch(loc.query);
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = pair[1];
-      v.appendChild(a);
-    } else {
-      v.textContent = pair[1];
-    }
-    row.append(k, v);
-    box.appendChild(row);
-  });
-  return box;
-}
-function pinText(home) {
-  const route = routeOf(home);
-  return route.note + (ROUTE_EXTRA[home.id] ? " " + ROUTE_EXTRA[home.id] : "");
-}
-function directionsUrl(home) {
-  const end = routeOf(home).line.slice(-1)[0];
-  return "https://www.google.com/maps/dir/?api=1&origin=" + OFFICE.lat + "," + OFFICE.lon + "&destination=" + end[0] + "," + end[1] + "&travelmode=driving";
-}
-function tileUrl() {
-  return "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-}
-function addTiles(map) {
-  if (map._tileLayer) map.removeLayer(map._tileLayer);
-  map._tileLayer = L.tileLayer(tileUrl(), {
-    maxZoom: 19,
-    attribution: "&copy; OpenStreetMap"
-  }).addTo(map);
-}
-let detailMap = null;
-let atlas = null;
-let atlasLayer = null;
-function destroyDetailMap() {
-  if (detailMap) {
-    detailMap.remove();
-    detailMap = null;
-  }
-}
-function mountDetailMap(home) {
-  destroyDetailMap();
-  const el = document.getElementById("detail-map");
-  if (!el || typeof L === "undefined") return;
-  const route = routeOf(home);
-  detailMap = L.map(el, { zoomControl: false, attributionControl: true });
-  addTiles(detailMap);
-  const line = L.polyline(route.line, { color: "#1f8a57", weight: 5 }).addTo(detailMap);
-  L.circleMarker(route.line[0], {
-    radius: 7, color: "#0e6b45", weight: 2, fillColor: "#f7f4ee", fillOpacity: 1
-  }).addTo(detailMap).bindTooltip("Escritório");
-  L.circleMarker(route.line[route.line.length - 1], {
-    radius: 7, color: "#0e6b45", weight: 2, fillColor: "#0e6b45", fillOpacity: 1
-  }).addTo(detailMap).bindTooltip(home.title);
-  detailMap.fitBounds(line.getBounds(), { padding: [20, 20] });
-  setTimeout(function () { if (detailMap) detailMap.invalidateSize(); }, 60);
-  setTimeout(function () { if (detailMap) detailMap.invalidateSize(); }, 380);
-}
-function ensureAtlas() {
-  if (atlas || typeof L === "undefined") return;
-  atlas = L.map(document.getElementById("atlas"), { zoomControl: false, attributionControl: true });
-  addTiles(atlas);
-}
-function drawAtlas() {
-  if (!atlas) return;
-  if (atlasLayer) atlas.removeLayer(atlasLayer);
-  atlasLayer = L.layerGroup().addTo(atlas);
-  const visible = HOMES.filter(matches);
-  const seen = {};
-  const bounds = [[OFFICE.lat, OFFICE.lon]];
-  L.circleMarker([OFFICE.lat, OFFICE.lon], {
-    radius: 8, color: "#1c1915", weight: 2, fillColor: "#f4f1ea", fillOpacity: 1
-  }).addTo(atlasLayer).bindTooltip("Escritório", { permanent: true, direction: "top", offset: [0, -8] });
-  visible.forEach(function (home) {
-    const key = ROUTE_OF[home.id];
-    if (!seen[key]) seen[key] = [];
-    seen[key].push(home);
-  });
-  Object.keys(seen).forEach(function (key) {
-    const route = ROUTES[key];
-    const homes = seen[key];
-    L.polyline(route.line, { color: "#1f8a57", weight: 4, opacity: 0.92 }).addTo(atlasLayer);
-    const end = route.line[route.line.length - 1];
-    bounds.push(end);
-    const label = homes.length === 1
-      ? homes[0].title + " · " + route.min + " min · " + kmText(route.km)
-      : homes.length + " casas · " + route.min + " min · " + kmText(route.km);
-    const marker = L.circleMarker(end, {
-      radius: 7, color: "#ffffff", weight: 2, fillColor: "#0e6b45", fillOpacity: 1
-    }).addTo(atlasLayer);
-    marker.bindTooltip(label, { direction: "top" });
-    marker.on("mouseover", function () {
-      marker.setStyle({ fillColor: "#3dbe7a", radius: 9 });
+(function () {
+  var botoes = document.querySelectorAll("[data-filtro]");
+  var cards = document.querySelectorAll("#lista article");
+  var contagem = document.getElementById("contagem");
+  var vazio = document.getElementById("vazio");
+  function aplica(filtro) {
+    var n = 0;
+    cards.forEach(function (card) {
+      var ok = filtro === "todos"
+        || (filtro === "casa" && card.dataset.tipo === "casa")
+        || (filtro === "apartamento" && card.dataset.tipo === "apartamento")
+        || (filtro === "fin" && card.dataset.fin === "sim")
+        || (filtro === "troca" && card.dataset.troca === "sim");
+      card.hidden = !ok;
+      if (ok) n += 1;
     });
-    marker.on("mouseout", function () {
-      marker.setStyle({ fillColor: "#0e6b45", radius: 7 });
+    contagem.textContent = n + (n === 1 ? " imóvel" : " imóveis");
+    vazio.style.display = n ? "none" : "block";
+  }
+  botoes.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      botoes.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      botao.setAttribute("aria-pressed", "true");
+      aplica(botao.dataset.filtro);
     });
-    marker.on("click", function () { openHome(homes[0].id); });
   });
-  atlas.fitBounds(bounds, { padding: [36, 28, 92, 28] });
-  setTimeout(function () { if (atlas) atlas.invalidateSize(); }, 60);
-}
-const state = {
-  tab: "all",
-  q: "",
-  price: "all",
-  km: "all",
-  saved: loadSaved()
-};
-
-function loadSaved() {
-  try { return new Set(JSON.parse(localStorage.getItem("casas-salvos") || "[]")); }
-  catch (e) { return new Set(); }
-}
-function storeSaved() {
-  localStorage.setItem("casas-salvos", JSON.stringify([...state.saved]));
-}
-
-const listEl = document.getElementById("list");
-const listLabel = document.getElementById("list-label");
-const countEl = document.getElementById("count");
-const sheet = document.getElementById("sheet");
-const scrim = document.getElementById("scrim");
-const toast = document.getElementById("toast");
-let toastTimer = 0;
-
-function fold(value) {
-  return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
-function searchBlob(home) {
-  const loc = LOC[home.id];
-  const route = routeOf(home);
-  const parts = [
-    home.title, home.place, home.address, home.agency, home.summary, home.note || "",
-    home.badge || "", listingCode(home), home.area,
-    home.beds + " dormitorios", home.beds + " quartos",
-    home.baths ? home.baths + " banheiros" : "",
-    home.condo ? "condominio" : "",
-    home.finance ? "aceita financiamento" : "financiamento não informado",
-    loc.line, loc.where, loc.query,
-    route.min + " min", kmText(route.km),
-    String(home.price), brl.format(home.price)
-  ];
-  shopsOf(home).forEach(function (item) { parts.push(item.type, item.name || "", distText(item.m)); });
-  loc.rows.forEach(function (pair) { parts.push(pair[0], pair[1]); });
-  return fold(parts.map(function (part) {
-    const digits = String(part).replace(/\D/g, "");
-    return digits.length >= 3 ? part + " " + digits : part;
-  }).join(" "));
-}
-function queryWords() {
-  return fold(state.q).split(/\s+/).filter(Boolean);
-}
-function passesPrice(home) {
-  if (state.price === "450") return home.price <= 450000;
-  if (state.price === "550") return home.price <= 550000;
-  if (state.price === "above550") return home.price > 550000;
-  return true;
-}
-function passesKm(home) {
-  const km = routeOf(home).km;
-  if (state.km === "10") return km <= 10;
-  if (state.km === "20") return km <= 20;
-  if (state.km === "far") return km > 20;
-  return true;
-}
-function matches(home) {
-  if (state.tab === "saved" && !state.saved.has(home.id)) return false;
-  if (!passesPrice(home) || !passesKm(home)) return false;
-  const words = queryWords();
-  if (!words.length) return true;
-  const blob = searchBlob(home);
-  return words.every(function (word) { return blob.indexOf(word) >= 0; });
-}
-function byDistance(a, b) {
-  const gap = routeOf(a).km - routeOf(b).km;
-  if (gap) return gap;
-  return a.price - b.price;
-}
-function highlight(text) {
-  const frag = document.createDocumentFragment();
-  const words = queryWords();
-  const chars = Array.from(String(text || ""));
-  if (!words.length || !chars.length) {
-    frag.appendChild(document.createTextNode(chars.join("")));
-    return frag;
-  }
-  const map = [];
-  let folded = "";
-  chars.forEach(function (ch, index) {
-    const piece = fold(ch);
-    for (let i = 0; i < piece.length; i++) {
-      folded += piece.charAt(i);
-      map.push(index);
-    }
-  });
-  const marks = chars.map(function () { return false; });
-  words.forEach(function (word) {
-    let from = 0;
-    while (from < folded.length) {
-      const at = folded.indexOf(word, from);
-      if (at < 0) break;
-      const start = map[at];
-      const end = map[at + word.length - 1];
-      for (let i = start; i <= end; i++) marks[i] = true;
-      from = at + Math.max(word.length, 1);
-    }
-  });
-  let buf = "";
-  let on = false;
-  function flush() {
-    if (!buf) return;
-    if (on) {
-      const mark = document.createElement("mark");
-      mark.textContent = buf;
-      frag.appendChild(mark);
-    } else {
-      frag.appendChild(document.createTextNode(buf));
-    }
-    buf = "";
-  }
-  chars.forEach(function (ch, index) {
-    if (marks[index] !== on) { flush(); on = marks[index]; }
-    buf += ch;
-  });
-  flush();
-  return frag;
-}
-
-function heartSvg() {
-  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4.6-7 9-7 9z"/></svg>';
-}
-
-function card(home) {
-  const article = document.createElement("article");
-  article.className = "card";
-  const saved = state.saved.has(home.id);
-  const meta = [
-    home.beds + (home.beds === 1 ? " dorm" : " dorms"),
-    home.baths ? home.baths + (home.baths === 1 ? " banheiro" : " banheiros") : "",
-    home.area
-  ].filter(Boolean).join(" · ");
-  article.innerHTML =
-    '<div class="photo">' +
-      (home.badge ? '<span class="badge"></span>' : '') +
-      '<button class="heart" type="button" aria-label="Salvar imóvel"></button>' +
-      '<img alt="" loading="lazy">' +
-    '</div>' +
-    '<div class="body">' +
-      '<div class="price-row"><span class="price"></span>' + (home.was ? '<span class="was"></span>' : '') + '</div>' +
-      '<p class="title"></p>' +
-      '<p class="meta"></p>' +
-      '<p class="addr"></p>' +
-      '<p class="agency"></p>' +
-    '</div>';
-  article.querySelector("img").src = home.photo;
-  article.querySelector("img").alt = home.title + " em " + home.place;
-  if (home.badge) article.querySelector(".badge").appendChild(highlight(home.badge));
-  const heart = article.querySelector(".heart");
-  heart.innerHTML = heartSvg();
-  heart.setAttribute("aria-pressed", saved ? "true" : "false");
-  heart.setAttribute("aria-label", saved ? "Remover dos salvos" : "Salvar imóvel");
-  article.querySelector(".price").appendChild(highlight(brl.format(home.price)));
-  const fin = document.createElement("p");
-  fin.className = "finance " + (home.finance ? "yes" : "unknown");
-  fin.appendChild(highlight(home.finance ? "Aceita financiamento" : "Financiamento não informado no anúncio"));
-  article.querySelector(".price-row").after(fin);
-  if (home.was) article.querySelector(".was").textContent = brl.format(home.was);
-  article.querySelector(".title").appendChild(highlight(home.title));
-  article.querySelector(".meta").appendChild(highlight(meta));
-  article.querySelector(".addr").appendChild(highlight(LOC[home.id].line));
-  const where = document.createElement("p");
-  where.className = "where";
-  where.appendChild(highlight(LOC[home.id].where));
-  article.querySelector(".addr").after(where);
-  article.querySelector(".agency").appendChild(highlight(home.agency + " · " + listingCode(home)));
-  const near = document.createElement("p");
-  near.className = "shops";
-  near.appendChild(highlight(shopSummary(home)));
-  article.querySelector(".agency").after(near);
-  article.querySelector(".body").appendChild(tripBlock(home));
-  heart.addEventListener("click", function (event) {
-    event.stopPropagation();
-    toggleSaved(home.id);
-  });
-  article.setAttribute("role", "button");
-  article.tabIndex = 0;
-  article.addEventListener("click", function () { openHome(home.id); });
-  article.addEventListener("keydown", function (event) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openHome(home.id);
-    }
-  });
-  return article;
-}
-
-function render() {
-  document.getElementById("tab-all").setAttribute("aria-selected", state.tab === "all" ? "true" : "false");
-  document.getElementById("tab-map").setAttribute("aria-selected", state.tab === "map" ? "true" : "false");
-  document.getElementById("tab-saved").setAttribute("aria-selected", state.tab === "saved" ? "true" : "false");
-  const onMap = state.tab === "map";
-  document.getElementById("scroller").hidden = onMap;
-  document.getElementById("atlas-wrap").hidden = !onMap;
-
-  const visible = HOMES.filter(matches).sort(byDistance);
-  const filtering = state.price !== "all" || state.km !== "all";
-
-  listLabel.textContent = state.q.trim()
-    ? "Resultado da pesquisa"
-    : (state.tab === "saved" ? "Casas salvas" : (filtering ? "Casas do filtro" : "Todas as casas"));
-  const lead = document.getElementById("list-lead");
-  if (lead) {
-    lead.textContent = state.tab === "saved"
-      ? "Da mais perto do escritório para a mais longe. O coração tira a casa desta lista."
-      : "Da mais perto do escritório para a mais longe.";
-  }
-  const hint = document.getElementById("hint");
-  if (hint) {
-    hint.innerHTML = state.tab === "saved"
-      ? "<strong>Salvas neste celular.</strong> Toque numa casa para rever o caminho. O coração remove da lista."
-      : "<strong>1.</strong> Toque numa casa. <strong>2.</strong> Veja o caminho até o escritório. <strong>3.</strong> Abra o anúncio.";
-  }
-  listEl.replaceChildren();
-  if (!visible.length) {
-    const p = document.createElement("p");
-    p.className = "empty";
-    const typed = state.q.trim();
-    p.textContent = typed
-      ? "Nenhuma casa com “" + typed + "”. Apague uma letra para ampliar."
-      : (state.tab === "saved"
-        ? "Nenhuma casa salva ainda. Volte em Lista e toque no coração."
-        : "Nenhuma casa nesse valor e nessa distância.");
-    listEl.appendChild(p);
-  } else {
-    visible.forEach(function (home) { listEl.appendChild(card(home)); });
-  }
-  const typed = state.q.trim();
-  const found = document.getElementById("found");
-  const clearBtn = document.getElementById("clear-q");
-  if (clearBtn) clearBtn.hidden = !typed;
-  if (found) {
-    const showCount = typed || filtering;
-    found.hidden = !showCount;
-    found.textContent = !showCount
-      ? ""
-      : (visible.length === 1 ? "1 casa" : visible.length + " casas") + (typed ? " encontrada" + (visible.length === 1 ? "" : "s") : " neste filtro");
-  }
-
-  const total = HOMES.length;
-  const totalLabel = total + (total === 1 ? " casa" : " casas");
-  const sentLabel = total === 1
-    ? "1 imóvel enviado pela Aline"
-    : total + " imóveis enviados pela Aline";
-  countEl.textContent = totalLabel;
-  const purposeLead = document.getElementById("purpose-lead");
-  if (purposeLead) purposeLead.textContent = "Lista de " + sentLabel + " pelo WhatsApp em 26/11/2026, interessantes para moradia.";
-  if (onMap) {
-    ensureAtlas();
-    drawAtlas();
-  }
-}
-
-function toggleSaved(id) {
-  if (state.saved.has(id)) state.saved.delete(id);
-  else state.saved.add(id);
-  storeSaved();
-  if (navigator.vibrate) navigator.vibrate(8);
-  render();
-  if (sheet.classList.contains("on")) fillSheet(HOMES.find(function (h) { return h.id === id; }));
-}
-
-function openHome(id) {
-  const home = HOMES.find(function (h) { return h.id === id; });
-  if (!home) return;
-  history.replaceState(null, "", "#" + id);
-  fillSheet(home);
-  sheet.hidden = false;
-  document.getElementById("desk-guide").hidden = true;
-  requestAnimationFrame(function () {
-    sheet.classList.add("on");
-    scrim.classList.add("on");
-  });
-}
-
-function fillSheet(home) {
-  const saved = state.saved.has(home.id);
-  sheet.replaceChildren();
-  const nav = document.createElement("div");
-  nav.className = "sheet-nav";
-  const back = document.createElement("button");
-  back.type = "button";
-  back.textContent = "← Voltar à lista";
-  back.addEventListener("click", closeSheet);
-  nav.appendChild(back);
-  const scroll = document.createElement("div");
-  scroll.className = "sheet-scroll";
-  const photo = document.createElement("div");
-  photo.className = "sheet-photo";
-  const img = document.createElement("img");
-  img.src = home.photo;
-  img.alt = home.title + " em " + home.place;
-  photo.appendChild(img);
-  const price = document.createElement("div");
-  price.className = "price";
-  price.textContent = brl.format(home.price);
-  const fin = document.createElement("p");
-  fin.className = "finance " + (home.finance ? "yes" : "unknown");
-  fin.textContent = home.finance ? "Aceita financiamento" : "Financiamento não informado no anúncio";
-  const title = document.createElement("h2");
-  title.id = "sheet-title";
-  title.className = "title";
-  title.textContent = home.title;
-  const meta = document.createElement("p");
-  meta.className = "meta";
-  meta.textContent = [
-    home.beds + " dormitórios",
-    home.baths ? home.baths + " banheiros" : "",
-    home.area,
-    home.place
-  ].filter(Boolean).join(" · ");
-  const addr = document.createElement("p");
-  addr.className = "addr";
-  addr.textContent = home.agency + " · " + listingCode(home);
-  const summary = document.createElement("p");
-  summary.className = "summary";
-  summary.textContent = home.summary;
-  const trip = tripBlock(home);
-  const mapEl = document.createElement("div");
-  mapEl.className = "detail-map";
-  mapEl.id = "detail-map";
-  const pin = document.createElement("p");
-  pin.className = "pin-note";
-  pin.textContent = pinText(home);
-  const step = document.createElement("p");
-  step.className = "sheet-step";
-  step.textContent = "Passo 2 de 3. Endereço e caminho até o escritório. O botão verde, no fim, abre o anúncio.";
-  const legend = document.createElement("p");
-  legend.className = "trip-legend";
-  legend.textContent = "Bolinha vazia: escritório. Linha: ruas de carro. Bolinha cheia: a casa. A barra compara com a casa mais longe.";
-  scroll.append(step, photo, price, fin, title, meta, addr, trip, legend, locationBlock(home), shopBlock(home), mapEl, pin);
-  if (home.was) {
-    const was = document.createElement("p");
-    was.className = "was";
-    was.textContent = "Antes " + brl.format(home.was);
-    scroll.appendChild(was);
-  }
-  if (home.note) {
-    const note = document.createElement("p");
-    note.className = "note";
-    note.textContent = home.note;
-    scroll.appendChild(note);
-  }
-  scroll.appendChild(summary);
-  const actions = document.createElement("div");
-  actions.className = "actions";
-  const open = document.createElement("a");
-  open.className = "btn primary";
-  open.href = home.href;
-  open.target = "_blank";
-  open.rel = "noopener noreferrer";
-  open.textContent = "3. Abrir o anúncio";
-  const routeLink = document.createElement("a");
-  routeLink.className = "btn ghost";
-  routeLink.href = directionsUrl(home);
-  routeLink.target = "_blank";
-  routeLink.rel = "noopener noreferrer";
-  routeLink.textContent = "Abrir este caminho no Google Maps";
-  const copy = document.createElement("button");
-  copy.className = "btn ghost";
-  copy.type = "button";
-  copy.textContent = "Copiar link";
-  copy.addEventListener("click", function () { copyLink(home.href); });
-  const save = document.createElement("button");
-  save.className = "btn ghost";
-  save.type = "button";
-  save.textContent = saved ? "Remover dos salvos" : "Salvar neste celular";
-  save.addEventListener("click", function () { toggleSaved(home.id); });
-  actions.append(open, routeLink, copy, save);
-  scroll.appendChild(actions);
-  sheet.append(nav, scroll);
-  sheet.scrollTop = 0;
-  const inner = sheet.querySelector(".sheet-scroll");
-  if (inner) inner.scrollTop = 0;
-  setTimeout(function () { mountDetailMap(home); }, 40);
-}
-
-function closeSheet() {
-  destroyDetailMap();
-  sheet.classList.remove("on");
-  scrim.classList.remove("on");
-  document.getElementById("desk-guide").hidden = false;
-  history.replaceState(null, "", location.pathname + location.search);
-  setTimeout(function () {
-    if (!sheet.classList.contains("on")) sheet.hidden = true;
-  }, 280);
-}
-
-function copyLink(url) {
-  const done = function () { showToast("Link do anúncio copiado"); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(done).catch(function () { fallbackCopy(url, done); });
-  } else fallbackCopy(url, done);
-}
-function fallbackCopy(url, done) {
-  const input = document.createElement("textarea");
-  input.value = url;
-  document.body.appendChild(input);
-  input.select();
-  try { document.execCommand("copy"); done(); } catch (e) { showToast("Não foi possível copiar"); }
-  input.remove();
-}
-function showToast(text) {
-  toast.textContent = text;
-  toast.classList.add("on");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 1800);
-}
-
-function applySearch(value) {
-  state.q = value;
-  render();
-  document.getElementById("scroller").scrollTop = 0;
-}
-document.getElementById("q").addEventListener("input", function (event) {
-  applySearch(event.target.value);
-});
-function applyFilters() {
-  state.price = document.getElementById("price-filter").value;
-  state.km = document.getElementById("km-filter").value;
-  render();
-  document.getElementById("scroller").scrollTop = 0;
-}
-document.getElementById("price-filter").addEventListener("change", applyFilters);
-document.getElementById("km-filter").addEventListener("change", applyFilters);
-document.getElementById("clear-q").addEventListener("click", function () {
-  const input = document.getElementById("q");
-  input.value = "";
-  applySearch("");
-  input.focus();
-});
-document.getElementById("tab-all").addEventListener("click", function () {
-  state.tab = "all";
-  render();
-  document.getElementById("scroller").scrollTop = 0;
-});
-document.getElementById("tab-map").addEventListener("click", function () {
-  state.tab = "map";
-  render();
-});
-document.getElementById("tab-saved").addEventListener("click", function () {
-  state.tab = "saved";
-  render();
-  document.getElementById("scroller").scrollTop = 0;
-});
-scrim.addEventListener("click", closeSheet);
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") closeSheet();
-});
-document.getElementById("theme").addEventListener("click", function () {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem("casas-tema", next);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  meta.content = next === "dark" ? "#0e0e0c" : "#f4f1ea";
-  if (detailMap) addTiles(detailMap);
-  if (atlas) addTiles(atlas);
-});
-
-const install = document.getElementById("install");
-if (localStorage.getItem("casas-install-off") === "1") install.remove();
-else {
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  document.getElementById("install-text").textContent = ios
-    ? "Para abrir como app, toque em Compartilhar e depois em Adicionar à Tela de Início."
-    : "Para abrir como app, use o menu do navegador e escolha Instalar app ou Adicionar à tela inicial.";
-  document.getElementById("install-close").addEventListener("click", function () {
-    localStorage.setItem("casas-install-off", "1");
-    install.remove();
-  });
-}
-
-if (new URLSearchParams(location.search).get("aba") === "mapa") state.tab = "map";
-render();
-const hash = location.hash.replace("#", "");
-if (HOMES.some(function (home) { return home.id === hash; })) openHome(hash);
+})();
 </script>
 </body>
 </html>
