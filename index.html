@@ -27,7 +27,7 @@ function fotoFalhou(img) {
   var n = Number(img.dataset.tries || 0);
   if (n >= 2) { img.remove(); return; }
   img.dataset.tries = String(n + 1);
-  var src = img.getAttribute("src").split("?")[0];
+  var src = (img.dataset.src || img.getAttribute("src") || "").split("?")[0];
   setTimeout(function () {
     img.removeAttribute("src");
     img.setAttribute("src", src);
@@ -142,6 +142,27 @@ function fotoFalhou(img) {
     border-color: var(--accent);
   }
   #vazio { display: none; padding: 18px 0; }
+  .paginas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 4px 0 8px;
+  }
+  .paginas[hidden] { display: none; }
+  .paginas button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .paginas button:disabled { opacity: 0.4; cursor: default; }
+  .paginas span { color: var(--muted); font-size: 0.92rem; min-width: 4.5rem; text-align: center; }
   article {
     background: var(--card);
     border-radius: 18px;
@@ -262,7 +283,12 @@ function fotoFalhou(img) {
   <div class="rolagem">
     <div class="miolo">
   <p id="vazio">Nenhum imóvel neste filtro.</p>
-  <main id="lista">
+  <nav class="paginas" aria-label="Páginas da lista" hidden>
+      <button type="button" data-pagina="anterior">Anterior</button>
+      <span data-pagina="info">1 de 1</span>
+      <button type="button" data-pagina="proxima">Próxima</button>
+    </nav>
+    <main id="lista">
     
     <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 225.000</p>
@@ -273,7 +299,7 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rodovia Tapir Rocha, 9566</p>
         <p class="extra">40 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/237979/44973911/viamao-rodovia-tapir-rocha-a-venda-2-quartos-6adf5420-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/237979/44973911/viamao-rodovia-tapir-rocha-a-venda-2-quartos-6adf5420-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/237979/44973911/viamao-rodovia-tapir-rocha-a-venda-2-quartos-6adf5420-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -289,7 +315,7 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rodovia Tapir Rocha, 9566</p>
         <p class="extra">51 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/237979/44973871/rs-viamao-centro-rodovia-tapir-rocha-a-venda-2-quartos-6adf4d0e-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/237979/44973871/rs-viamao-centro-rodovia-tapir-rocha-a-venda-2-quartos-6adf4d0e-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/237979/44973871/rs-viamao-centro-rodovia-tapir-rocha-a-venda-2-quartos-6adf4d0e-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -305,7 +331,7 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Avenida Mendanha (sem número no anúncio)</p>
         <p class="extra">94 m² · 3 dormitórios, 1 suíte · 2 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/799675/32100612/rs-viamao-centro-nao-encontrado-a-venda-3-quartos-6a7e2dce-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/799675/32100612/rs-viamao-centro-nao-encontrado-a-venda-3-quartos-6a7e2dce-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/799675/32100612/rs-viamao-centro-nao-encontrado-a-venda-3-quartos-6a7e2dce-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -321,7 +347,7 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Centro</p>
         <p class="endereco">Avenida Mendanha, 56</p>
         <p class="extra">50.000 m² · 2 dormitórios · 2 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562819/48236817/rs-viamao-centro-avenida-mendanha-chacara-a-venda-2-s-6ae33877-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562819/48236817/rs-viamao-centro-avenida-mendanha-chacara-a-venda-2-s-6ae33877-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562819/48236817/rs-viamao-centro-avenida-mendanha-chacara-a-venda-2-s-6ae33877-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -337,7 +363,7 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Avenida Mendanha, 500</p>
         <p class="extra">100 m² · 3 dormitórios, 1 suíte · 2 banheiros · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/49403154/rs-viamao-centro-avenida-mendanha-casa-sobrado-a-venda-3-quartos-6b0f1fc7-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/49403154/rs-viamao-centro-avenida-mendanha-casa-sobrado-a-venda-3-quartos-6b0f1fc7-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/49403154/rs-viamao-centro-avenida-mendanha-casa-sobrado-a-venda-3-quartos-6b0f1fc7-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -353,7 +379,7 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Jose Geraldo De Godoy, 177</p>
         <p class="extra">68 m² · 4 dormitórios · 1 banheiro · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/727559/44237291/rs-viamao-jardim-krahe-estrada-jose-de-alencar-casa-sobrado-a-venda-4-quartos-6a455537-23.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/727559/44237291/rs-viamao-jardim-krahe-estrada-jose-de-alencar-casa-sobrado-a-venda-4-quartos-6a455537-23.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/727559/44237291/rs-viamao-jardim-krahe-estrada-jose-de-alencar-casa-sobrado-a-venda-4-quartos-6a455537-23.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -369,7 +395,7 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua José Geraldo De Godoy, 208</p>
         <p class="extra">90 m² · 3 dormitórios, 1 suíte · 2 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/43430595/rs-viamao-estrada-jose-de-alencar-casa-sobrado-a-venda-3-quartos-6a26908a-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/43430595/rs-viamao-estrada-jose-de-alencar-casa-sobrado-a-venda-3-quartos-6a26908a-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/43430595/rs-viamao-estrada-jose-de-alencar-casa-sobrado-a-venda-3-quartos-6a26908a-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -385,7 +411,7 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua Américo Caetano De Souza, 146</p>
         <p class="extra">620 m² · 2 dormitórios · 1 banheiro · 3 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197198/rs-viamao-rua-americo-caetano-de-souza-casa-sobrado-a-venda-2-quartos-6b070e5a-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197198/rs-viamao-rua-americo-caetano-de-souza-casa-sobrado-a-venda-2-quartos-6b070e5a-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197198/rs-viamao-rua-americo-caetano-de-souza-casa-sobrado-a-venda-2-quartos-6b070e5a-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -401,7 +427,7 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Avenida Mendanha, 146</p>
         <p class="extra">99 m² · 3 dormitórios, 1 suíte · 3 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/40704490/rs-viamao-centro-avenida-mendanha-casa-sobrado-a-venda-3-quartos-69be6566-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/40704490/rs-viamao-centro-avenida-mendanha-casa-sobrado-a-venda-3-quartos-69be6566-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/40704490/rs-viamao-centro-avenida-mendanha-casa-sobrado-a-venda-3-quartos-69be6566-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
@@ -417,14 +443,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua Américo Caetano De Souza, 180</p>
         <p class="extra">300 m² · 4 dormitórios, 1 suíte · 3 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/34788206/rs-viamao-rua-americo-caetano-de-souza-casa-sobrado-a-venda-4-quartos-68c460f1-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/34788206/rs-viamao-rua-americo-caetano-de-souza-casa-sobrado-a-venda-4-quartos-68c460f1-1.jpg" data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/34788206/rs-viamao-rua-americo-caetano-de-souza-casa-sobrado-a-venda-4-quartos-68c460f1-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo sim">Aceita financiamento</span>
         <span class="selo sim">Aceita troca</span></p>
         <p class="citacao">“Trabalhamos com financiamento pelos principais bancos analisamos seu veículo como parte do pagamento”</p>
         <p class="fonte">Atualizado em 06/10/2026. BERTÉ IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-jardim-krahe-300m2-RS700000/id-34788206/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 120.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,3 km</strong><small>em linha reta</small></div>
@@ -433,14 +459,14 @@ function fotoFalhou(img) {
         <p class="lugar">Apartamento · Centro</p>
         <p class="endereco">Rua Doutor Valter De Azeredo, 200</p>
         <p class="extra">51 m² · 2 dormitórios · 1 banheiro</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/683154/48721532/rs-viamao-centro-rua-doutor-valter-de-azeredo-apartamento-a-venda-2-quartos-6af361f4-00.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/683154/48721532/rs-viamao-centro-rua-doutor-valter-de-azeredo-apartamento-a-venda-2-quartos-6af361f4-00.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 10/11/2026. EVERTON MARINHO CORRETOR CREDENCIADO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-rs-viamao-centro-RS120000/id-48721532/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 181.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,3 km</strong><small>em linha reta</small></div>
@@ -449,14 +475,14 @@ function fotoFalhou(img) {
         <p class="lugar">Apartamento · Querência</p>
         <p class="endereco">Rua Panambi, 127</p>
         <p class="extra">39 m² · 2 dormitórios · 1 banheiro</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/43087527/rs-viamao-querencia-rua-panambi-apartamento-a-venda-2-quartos-6addd382-5.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/43087527/rs-viamao-querencia-rua-panambi-apartamento-a-venda-2-quartos-6addd382-5.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 28/11/2026. FOXTER CIA IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-rs-viamao-querencia-42m2-RS181000/id-43087527/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 395.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
@@ -465,14 +491,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua Felinto De Almeida, 260</p>
         <p class="extra">164 m² · 3 dormitórios · 1 banheiro · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/28715589/rs-viamao-rua-felinto-de-almeida-casa-sobrado-a-venda-3-quartos-67bef882-15.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/28715589/rs-viamao-rua-felinto-de-almeida-casa-sobrado-a-venda-3-quartos-67bef882-15.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-jardim-krahe-465m2-RS395000/id-28715589/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não" data-troca="não informado">
         <p class="valor">R$ 297.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
@@ -481,14 +507,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua Felinto De Almeida, 152</p>
         <p class="extra">180 m² · 3 dormitórios · 2 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197036/rs-viamao-rua-felinto-de-almeida-casa-sobrado-a-venda-3-quartos-6b070e26-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197036/rs-viamao-rua-felinto-de-almeida-casa-sobrado-a-venda-3-quartos-6b070e26-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo nao">Não aceita financiamento</span>
         <span class="selo ">Troca não informada</span></p>
         <p class="citacao">“não aceita financiamento”</p>
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-jardim-krahe-300m2-RS297000/id-49197036/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 770.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
@@ -497,14 +523,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rua Bento Gonçalves, 163</p>
         <p class="extra">132 m² · 3 dormitórios · 2 banheiros · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49423612/rs-viamao-centro-rua-bento-goncalves-casa-sobrado-a-venda-3-quartos-6b10064b-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49423612/rs-viamao-centro-rua-bento-goncalves-casa-sobrado-a-venda-3-quartos-6b10064b-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 02/12/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-centro-275m2-RS770000/id-49423612/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 1.250.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
@@ -513,14 +539,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua Borges De Barros, 50</p>
         <p class="extra">100 m² · 5 dormitórios · 3 banheiros · 3 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197037/rs-viamao-rua-borges-de-barros-casa-sobrado-a-venda-5-quartos-6b070e27-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197037/rs-viamao-rua-borges-de-barros-casa-sobrado-a-venda-5-quartos-6b070e27-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-5-quartos-com-garagem-rs-viamao-jardim-krahe-540m2-RS1250000/id-49197037/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 470.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,4 km</strong><small>em linha reta</small></div>
@@ -529,14 +555,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rua Capitão Emílio Nunes, 356</p>
         <p class="extra">300 m² · 4 dormitórios, 1 suíte · 2 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155857/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-4-quartos-69a97993-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155857/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-4-quartos-69a97993-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 20/03/2026. A A SALOMONE LTDA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-centro-828m2-RS470000/id-40155857/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 189.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
@@ -545,14 +571,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rua Capitão Emílio Nunes, 426</p>
         <p class="extra">98 m² · 4 dormitórios · 3 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48006439/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-4-quartos-6ada1332-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48006439/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-4-quartos-6ada1332-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 23/10/2026. LIBERTAS IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-centro-646m2-RS189000/id-48006439/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 265.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
@@ -561,14 +587,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Querência</p>
         <p class="endereco">Rua Cachoeira Do Sul (sem número no anúncio)</p>
         <p class="extra">98 m² · 3 dormitórios · 1 banheiro · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/947199/41761918/rs-viamao-querencia-rua-cachoeira-do-sul-casa-sobrado-a-venda-3-quartos-69e61e2b-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/947199/41761918/rs-viamao-querencia-rua-cachoeira-do-sul-casa-sobrado-a-venda-3-quartos-69e61e2b-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 18/05/2026. AMPLATH IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-querencia-RS265000/id-41761918/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 810.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
@@ -577,14 +603,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Centro</p>
         <p class="endereco">Beco Do Capitão, 460</p>
         <p class="extra">70 m² · 2 dormitórios · 1 banheiro · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48006648/rs-viamao-centro-beco-do-capitao-fazenda-a-venda-2-s-6ada1371-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48006648/rs-viamao-centro-beco-do-capitao-fazenda-a-venda-2-s-6ada1371-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 23/10/2026. LIBERTAS IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-com-garagem-rs-viamao-centro-60000m2-RS810000/id-48006648/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="apartamento" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 280.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
@@ -593,14 +619,14 @@ function fotoFalhou(img) {
         <p class="lugar">Apartamento · Centro</p>
         <p class="endereco">Rua Reverendo Américo Vespúcio Cabral, 75</p>
         <p class="extra">47 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/35269143/rs-viamao-centro-rua-reverendo-americo-vespucio-cabral-apartamento-a-venda-2-quartos-68d6aad8-3.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/35269143/rs-viamao-centro-rua-reverendo-americo-vespucio-cabral-apartamento-a-venda-2-quartos-68d6aad8-3.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/apartamento-a-venda-2-quartos-com-garagem-rs-viamao-centro-57m2-RS280000/id-35269143/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 2.100.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
@@ -609,14 +635,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rua Bento Gonçalves, 340</p>
         <p class="extra">400 m² · 4 dormitórios · 2 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968204/rs-viamao-centro-rua-bento-goncalves-casa-sobrado-a-venda-4-quartos-6660de9c-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968204/rs-viamao-centro-rua-bento-goncalves-casa-sobrado-a-venda-4-quartos-6660de9c-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-centro-400m2-RS2100000/id-21968204/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 266.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,5 km</strong><small>em linha reta</small></div>
@@ -625,14 +651,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua Almeida Rosa, 82</p>
         <p class="extra">62 m² · 2 dormitórios · 2 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/47903986/rs-viamao-rua-almeida-rosa-casa-sobrado-a-venda-2-quartos-6ad73911-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/136620/47903986/rs-viamao-rua-almeida-rosa-casa-sobrado-a-venda-2-quartos-6ad73911-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 23/11/2026. FOXTER CIA IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-rs-viamao-jardim-krahe-62m2-RS266000/id-47903986/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não" data-troca="sim">
+    <article hidden data-tipo="casa" data-fin="não" data-troca="sim">
         <p class="valor">R$ 480.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
@@ -641,14 +667,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rua Felisberto Luís De Barcelos, 394</p>
         <p class="extra">43 m² · 3 dormitórios · 1 banheiro · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/204516/30276829/rs-viamao-centro-rua-felisberto-luis-de-barcelos-casa-sobrado-a-venda-3-quartos-680a7d72-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/204516/30276829/rs-viamao-centro-rua-felisberto-luis-de-barcelos-casa-sobrado-a-venda-3-quartos-680a7d72-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo nao">Não aceita financiamento</span>
         <span class="selo sim">Aceita troca</span></p>
         <p class="citacao">“Venda somente a vista. Estuda receber imóvel de menor valor, carro e moto.”</p>
         <p class="fonte">Atualizado em 19/03/2026. DHI IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-com-garagem-rs-viamao-centro-220m2-RS480000/id-30276829/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 375.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
@@ -657,14 +683,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rua Onze De Junho, 79</p>
         <p class="extra">180 m² · 3 dormitórios · 2 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/43417209/rs-viamao-centro-rua-onze-de-junho-casa-sobrado-a-venda-3-quartos-6a2539ca-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/43417209/rs-viamao-centro-rua-onze-de-junho-casa-sobrado-a-venda-3-quartos-6a2539ca-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 21/07/2026. LEANDRO CIDADE IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-rs-viamao-centro-299m2-RS375000/id-43417209/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 375.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
@@ -673,14 +699,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rua Onze De Junho (sem número no anúncio)</p>
         <p class="extra">180 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/46884881/rs-viamao-centro-rua-onze-de-junho-casa-sobrado-a-venda-2-quartos-6aadc5e2-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/46884881/rs-viamao-centro-rua-onze-de-junho-casa-sobrado-a-venda-2-quartos-6aadc5e2-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 30/09/2026. J JANES IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-com-garagem-rs-viamao-centro-299m2-RS375000/id-46884881/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 690.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
@@ -689,14 +715,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua Cinco De Maio, 65</p>
         <p class="extra">250 m² · 3 dormitórios · 3 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/30394374/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-3-quartos-681144d2-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/30394374/rs-viamao-centro-rua-capitao-emilio-nunes-casa-sobrado-a-venda-3-quartos-681144d2-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-rs-viamao-jardim-krahe-300m2-RS690000/id-30394374/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 499.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
@@ -705,14 +731,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua José De Anchieta, 36</p>
         <p class="extra">140 m² · 3 dormitórios, 1 suíte · 2 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/111699/42814908/rs-viamao-rua-jose-de-anchieta-casa-sobrado-a-venda-3-quartos-6a0ece89-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/111699/42814908/rs-viamao-rua-jose-de-anchieta-casa-sobrado-a-venda-3-quartos-6a0ece89-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 29/10/2026. AUXILIADORA PREDIAL - PETROPOLIS F</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-3-quartos-rs-viamao-jardim-krahe-420m2-RS499000/id-42814908/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="sim">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="sim">
         <p class="valor">R$ 790.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>aproximada</small></div>
@@ -721,14 +747,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Jardim Krahe</p>
         <p class="endereco">Jardim Krahe (sem rua no anúncio)</p>
         <p class="extra">200 m² · 3 dormitórios, 1 suíte · 2 banheiros · 4 vagas</p>
-        <img src="https://www.simorimoveis.com.br/imagens/imoveis/202606031305488238.jpeg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.simorimoveis.com.br/imagens/imoveis/202606031305488238.jpeg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo sim">Aceita troca</span></p>
         <p class="citacao">“Estuda proposta de apartamento no litoral norte do RS.”</p>
         <p class="fonte">Simor Imóveis</p>
         <a class="ver" href="https://www.simorimoveis.com.br/imovel/4265358/sitio-venda-viamao-rs-jardim-krahe" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 870.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>aproximada</small></div>
@@ -737,14 +763,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Jardim Krahe</p>
         <p class="endereco">Rodovia Tapir Rocha (sem número no anúncio)</p>
         <p class="extra">180 m² · 3 dormitórios · 4 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/127891/42247541/rs-viamao-rodovia-tapir-rocha-fazenda-a-venda-3-s-69fb09cb-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/127891/42247541/rs-viamao-rodovia-tapir-rocha-fazenda-a-venda-3-s-69fb09cb-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 06/05/2026. IMOBILIÁRIA VILA RICA - PORTO ALEGRE - VENDAS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-jardim-krahe-6600m2-RS870000/id-42247541/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 2.500.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
@@ -753,14 +779,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Lucideo Antunes Porciuncula (sem número no anúncio)</p>
         <p class="extra">432 m² · 4 dormitórios · 4 banheiros · 6 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/38979187/rs-viamao-estrada-lucidio-antunes-porciuncula-casa-sobrado-a-venda-4-quartos-697a07de-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/38979187/rs-viamao-estrada-lucidio-antunes-porciuncula-casa-sobrado-a-venda-4-quartos-697a07de-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 28/07/2026. J JANES IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-4-quartos-com-garagem-rs-viamao-jardim-krahe-550m2-RS2500000/id-38979187/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 150.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,6 km</strong><small>em linha reta</small></div>
@@ -769,14 +795,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Jardim Krahe</p>
         <p class="endereco">Rua Alexandre Braga, 299</p>
         <p class="extra">48 m² · 2 dormitórios · 1 banheiro</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/204516/44214197/rs-viamao-rua-alexandre-braga-casa-sobrado-a-venda-2-quartos-6a44c40f-5.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/204516/44214197/rs-viamao-rua-alexandre-braga-casa-sobrado-a-venda-2-quartos-6a44c40f-5.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 08/07/2026. DHI IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-rs-viamao-jardim-krahe-88m2-RS150000/id-44214197/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="sim" data-troca="não informado">
+    <article hidden data-tipo="casa" data-fin="sim" data-troca="não informado">
         <p class="valor">R$ 115.684</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,7 km</strong><small>em linha reta</small></div>
@@ -785,14 +811,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Querência</p>
         <p class="endereco">Rua Cantegril, 935</p>
         <p class="extra">66 m² · 2 dormitórios · 1 banheiro</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/268658/45413542/rs-viamao-querencia-rua-cantegril-casa-sobrado-a-venda-2-quartos-6b09f061-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/268658/45413542/rs-viamao-querencia-rua-cantegril-casa-sobrado-a-venda-2-quartos-6b09f061-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo sim">Aceita financiamento</span>
         <span class="selo ">Troca não informada</span></p>
         <p class="citacao">“permite utilização de fgts”</p>
         <p class="fonte">Atualizado em 27/11/2026. MARCIUS SALDANHA NEGÓCIOS IMOBILIÁRIOS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-rs-viamao-querencia-60m2-RS115684/id-45413542/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="casa" data-fin="sim" data-troca="sim">
+    <article hidden data-tipo="casa" data-fin="sim" data-troca="sim">
         <p class="valor">R$ 350.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,7 km</strong><small>em linha reta</small></div>
@@ -801,14 +827,14 @@ function fotoFalhou(img) {
         <p class="lugar">Casa · Centro</p>
         <p class="endereco">Rua Tio Valêncio, 99</p>
         <p class="extra">396 m² · 2 dormitórios</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/34792069/rs-viamao-centro-rua-tio-valencio-casa-sobrado-a-venda-2-quartos-68c463bc-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/34792069/rs-viamao-centro-rua-tio-valencio-casa-sobrado-a-venda-2-quartos-68c463bc-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo sim">Aceita financiamento</span>
         <span class="selo sim">Aceita troca</span></p>
         <p class="citacao">“Trabalhamos com financiamento pelos principais bancos analisamos seu veículo como parte do pagamento”</p>
         <p class="fonte">Atualizado em 01/11/2026. BERTÉ IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/casa-a-venda-2-quartos-rs-viamao-centro-396m2-RS350000/id-34792069/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 371.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,9 km</strong><small>aproximada</small></div>
@@ -817,14 +843,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Sitio São José</p>
         <p class="endereco">Estrada Passo Do Morrinho (sem número no anúncio)</p>
         <p class="extra">4 dormitórios, 1 suíte · 2 banheiros · 3 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/205192/22664883/rs-viamao-sitio-sao-jose-estrada-passo-do-morrinho-chacara-a-venda-4-s-67ac6e8f-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/205192/22664883/rs-viamao-sitio-sao-jose-estrada-passo-do-morrinho-chacara-a-venda-4-s-67ac6e8f-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 23/09/2026. RUDI IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-4-quartos-com-garagem-rs-viamao-sitio-sao-jose-10000m2-RS371000/id-22664883/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 400.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>0,9 km</strong><small>em linha reta</small></div>
@@ -833,14 +859,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Centro</p>
         <p class="endereco">Rs-040 (sem número no anúncio)</p>
         <p class="extra">6.000 m² · 3 dormitórios, 1 suíte · 3 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155763/rs-viamao-rodovia-tapir-rocha-km-28-chacara-a-venda-3-s-69a97987-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155763/rs-viamao-rodovia-tapir-rocha-km-28-chacara-a-venda-3-s-69a97987-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 06/05/2026. A A SALOMONE LTDA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-rs-viamao-centro-6000m2-RS400000/id-40155763/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 495.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,0 km</strong><small>em linha reta</small></div>
@@ -849,14 +875,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Centro</p>
         <p class="endereco">Rua Tapir Tabajara Canto Da Rocha, 969</p>
         <p class="extra">150 m² · 3 dormitórios, 1 suíte · 3 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/30030696/rs-viamao-centro-rua-tapir-tabajara-canto-da-rocha-chacara-a-venda-3-s-67fe22ab-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/30030696/rs-viamao-centro-rua-tapir-tabajara-canto-da-rocha-chacara-a-venda-3-s-67fe22ab-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 22/10/2026. LIBERTAS IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-rs-viamao-centro-551m2-RS495000/id-30030696/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="sim" data-troca="sim">
+    <article hidden data-tipo="sitio" data-fin="sim" data-troca="sim">
         <p class="valor">R$ 849.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,3 km</strong><small>em linha reta</small></div>
@@ -865,14 +891,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Jardim Krahe</p>
         <p class="endereco">Estrada Felipe De Freitas Cabral, 774</p>
         <p class="extra">830 m² · 2 dormitórios · 2 banheiros · 3 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/629608/25593826/rs-viamao-estrada-felipe-de-freitas-cabral-chacara-a-venda-2-s-6708084d-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/629608/25593826/rs-viamao-estrada-felipe-de-freitas-cabral-chacara-a-venda-2-s-6708084d-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo sim">Aceita financiamento</span>
         <span class="selo sim">Aceita troca</span></p>
         <p class="citacao">“aceita financiamento, fgts e analisa proposta de imóvel em porto alegre como parte do pagamento”</p>
         <p class="fonte">Atualizado em 12/08/2026. CRÉDITO REAL NEXUS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-com-garagem-rs-viamao-jardim-krahe-12096m2-RS849000/id-25593826/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="sim">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="sim">
         <p class="valor">R$ 1.520.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,3 km</strong><small>em linha reta</small></div>
@@ -881,14 +907,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Querência</p>
         <p class="endereco">Avenida Jardim Lisboa, 1200</p>
         <p class="extra">553 m² · 4 dormitórios, 1 suíte · 5 banheiros · 4 vagas</p>
-        <img src="https://blob.foxter.com.br/rest/image/outer/1024/768/foxter/wm/Product/982190/pictures/photo_2026-02-21_10-15-25.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://blob.foxter.com.br/rest/image/outer/1024/768/foxter/wm/Product/982190/pictures/photo_2026-02-21_10-15-25.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo sim">Aceita troca</span></p>
         <p class="citacao">“Proprietário estuda imóvel na praia como parte do pagamento.”</p>
         <p class="fonte">Guarida</p>
         <a class="ver" href="https://guarida.com.br/imovel/comprar/querencia-viamao-rs/sitio-chachara-fazenda/982190" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 532.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,3 km</strong><small>em linha reta</small></div>
@@ -897,14 +923,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Jardim Krahe</p>
         <p class="endereco">Estrada Felipe De Freitas Cabral, 774</p>
         <p class="extra">2 dormitórios, 1 suíte · 2 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/198132/28256395/rs-viamao-estrada-felipe-de-freitas-cabral-chacara-a-venda-2-s-67a3c1c8-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/198132/28256395/rs-viamao-estrada-felipe-de-freitas-cabral-chacara-a-venda-2-s-67a3c1c8-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 06/10/2026. GRALHA IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-com-garagem-rs-viamao-jardim-krahe-12096m2-RS532000/id-28256395/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 2.600.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,4 km</strong><small>em linha reta</small></div>
@@ -913,14 +939,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Jardim Krahe</p>
         <p class="endereco">Rua Vitorino José Goulart, 813</p>
         <p class="extra">735 m² · 2 dormitórios, 2 suítes · 4 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/8850987/rs-viamao-jardim-krahe-rua-vitorino-jose-goulart-chacara-sitio-a-venda-1-62db66fd-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/130652/8850987/rs-viamao-jardim-krahe-rua-vitorino-jose-goulart-chacara-sitio-a-venda-1-62db66fd-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 30/10/2026. LEANDRO CIDADE IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-com-garagem-rs-viamao-jardim-krahe-13659m2-RS2600000/id-8850987/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 636.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,4 km</strong><small>em linha reta</small></div>
@@ -929,14 +955,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Centro</p>
         <p class="endereco">Avenida Mendanha, 1267</p>
         <p class="extra">2 dormitórios · 1 banheiro · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/205849/8616907/rs-viamao-centro-avenida-mendanha-chacara-a-venda-2-s-68e924ef-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/205849/8616907/rs-viamao-centro-avenida-mendanha-chacara-a-venda-2-s-68e924ef-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 06/10/2026. IMOBILIÁRIA CASTEL</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-com-garagem-rs-viamao-centro-5000m2-RS636000/id-8616907/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 402.800</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,6 km</strong><small>em linha reta</small></div>
@@ -945,14 +971,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Jardim Krahe</p>
         <p class="endereco">Rua Virgílio Pereira Gomes, 454</p>
         <p class="extra">500 m² · 2 dormitórios · 2 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/49938/32786560/rs-viamao-rua-virgilio-pereira-gomes-fazenda-a-venda-2-s-6ab6e8fd-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/49938/32786560/rs-viamao-rua-virgilio-pereira-gomes-fazenda-a-venda-2-s-6ab6e8fd-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 08/06/2026. ORIENTTA NEGÓCIOS IMOBILIÁRIOS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-rs-viamao-jardim-krahe-3360m2-RS402800/id-32786560/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 3.200.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,6 km</strong><small>em linha reta</small></div>
@@ -961,14 +987,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Jardim Krahe</p>
         <p class="endereco">Rua Victorino José Goulart (sem número no anúncio)</p>
         <p class="extra">735 m² · 5 dormitórios, 2 suítes · 4 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/38979271/rs-viamao-rua-victorino-jose-goulart-chacara-a-venda-5-s-697a07f1-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/38979271/rs-viamao-rua-victorino-jose-goulart-chacara-a-venda-5-s-697a07f1-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 19/10/2026. J JANES IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-5-quartos-rs-viamao-jardim-krahe-13659m2-RS3200000/id-38979271/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 960.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,7 km</strong><small>em linha reta</small></div>
@@ -977,14 +1003,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Fiuza</p>
         <p class="endereco">Rua Alcebíades Azeredo Dos Santos, 1200</p>
         <p class="extra">300 m² · 4 dormitórios, 1 suíte · 3 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/47462186/rs-viamao-fiuza-rua-alcebiades-azeredo-dos-santos-chacara-a-venda-4-s-6ac56945-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/47462186/rs-viamao-fiuza-rua-alcebiades-azeredo-dos-santos-chacara-a-venda-4-s-6ac56945-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 06/10/2026. BERTÉ IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-4-quartos-com-garagem-rs-viamao-fiuza-300m2-RS960000/id-47462186/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 840.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>1,9 km</strong><small>aproximada</small></div>
@@ -993,14 +1019,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Cocão</p>
         <p class="endereco">Rodovia Assis Brasil (sem número no anúncio)</p>
         <p class="extra">3 dormitórios</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/47757347/rs-viamao-cocao-rodovia-assis-brasil-chacara-a-venda-3-s-6ad0d3a7-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/47757347/rs-viamao-cocao-rodovia-assis-brasil-chacara-a-venda-3-s-6ad0d3a7-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 15/10/2026. J JANES IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-rs-viamao-cocao-20000m2-RS840000/id-47757347/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="sim" data-troca="sim">
+    <article hidden data-tipo="sitio" data-fin="sim" data-troca="sim">
         <p class="valor">R$ 650.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>2,4 km</strong><small>em linha reta</small></div>
@@ -1009,14 +1035,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Fiuza</p>
         <p class="endereco">Rua Mariazinha Paz, 40</p>
         <p class="extra">25.000 m² · 3 dormitórios, 1 suíte · 2 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/46215000/rs-viamao-fiuza-rua-mariazinha-paz-fazenda-a-venda-3-s-6a932fa1-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/46215000/rs-viamao-fiuza-rua-mariazinha-paz-fazenda-a-venda-3-s-6a932fa1-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo sim">Aceita financiamento</span>
         <span class="selo sim">Aceita troca</span></p>
         <p class="citacao">“trabalhamos com financiamento pelos principais bancos e também analisamos seu veículo como parte do pagamento, facilitando ainda mais a realização do seu negócio”</p>
         <p class="fonte">Atualizado em 01/11/2026. BERTÉ IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-fiuza-25000m2-RS650000/id-46215000/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 319.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>2,5 km</strong><small>em linha reta</small></div>
@@ -1025,14 +1051,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Passo do Vigário</p>
         <p class="endereco">Avenida José Garibaldi, 1095</p>
         <p class="extra">250 m² · 2 dormitórios · 2 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968577/rs-viamao-passo-do-vigario-avenida-jose-garibaldi-chacara-a-venda-2-s-6660dea7-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968577/rs-viamao-passo-do-vigario-avenida-jose-garibaldi-chacara-a-venda-2-s-6660dea7-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-com-garagem-rs-viamao-passo-do-vigario-3160m2-RS319000/id-21968577/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 350.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>2,7 km</strong><small>em linha reta</small></div>
@@ -1041,14 +1067,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Tarumã</p>
         <p class="endereco">Rua Dos Jacarandás, 3406</p>
         <p class="extra">300 m² · 3 dormitórios · 3 banheiros · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562750/21955414/rs-viamao-taruma-rua-dos-jacarandas-chacara-a-venda-3-s-6660dd1f-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562750/21955414/rs-viamao-taruma-rua-dos-jacarandas-chacara-a-venda-3-s-6660dd1f-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 31/07/2026. CRÉDITO REAL CARLOS GOMES</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-taruma-1500m2-RS350000/id-21955414/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 340.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>2,9 km</strong><small>em linha reta</small></div>
@@ -1057,14 +1083,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Morro Grande</p>
         <p class="endereco">Rs 040, 21315</p>
         <p class="extra">1.156 m² · 3 dormitórios, 1 suíte · 2 banheiros · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/38642164/rs-viamao-morro-grande-nao-encontrado-chacara-a-venda-3-s-696ea778-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/38642164/rs-viamao-morro-grande-nao-encontrado-chacara-a-venda-3-s-696ea778-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-morro-grande-1170m2-RS340000/id-38642164/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 1.810.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>3,3 km</strong><small>em linha reta</small></div>
@@ -1073,14 +1099,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Morro Grande</p>
         <p class="endereco">Rodovia Ers-040, 19106</p>
         <p class="extra">90 m² · 2 dormitórios · 1 banheiro · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48005072/rs-viamao-nao-encontrado-chacara-a-venda-2-s-6ada10ba-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48005072/rs-viamao-nao-encontrado-chacara-a-venda-2-s-6ada10ba-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 23/10/2026. LIBERTAS IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-com-garagem-rs-viamao-morro-grande-11184m2-RS1810000/id-48005072/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 3.500.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>3,4 km</strong><small>em linha reta</small></div>
@@ -1089,14 +1115,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · São Lucas</p>
         <p class="endereco">Beco Do Soares, 2177</p>
         <p class="extra">30.000 m² · 3 dormitórios, 1 suíte · 3 banheiros · 6 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40486080/rs-viamao-sao-lucas-beco-do-soares-chacara-a-venda-3-s-69b4d5d0-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40486080/rs-viamao-sao-lucas-beco-do-soares-chacara-a-venda-3-s-69b4d5d0-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 20/03/2026. A A SALOMONE LTDA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-sao-lucas-30000m2-RS3500000/id-40486080/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="sim" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="sim" data-troca="não informado">
         <p class="valor">R$ 776.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>3,5 km</strong><small>em linha reta</small></div>
@@ -1105,14 +1131,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · São Lucas</p>
         <p class="endereco">Beco Do Soares, 1152</p>
         <p class="extra">77 m² · 2 dormitórios · 1 banheiro</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562797/28715379/rs-viamao-sao-lucas-beco-do-soares-chacara-a-venda-2-s-67bef83c-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562797/28715379/rs-viamao-sao-lucas-beco-do-soares-chacara-a-venda-2-s-67bef83c-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo sim">Aceita financiamento</span>
         <span class="selo ">Troca não informada</span></p>
         <p class="citacao">“pode ser financiada”</p>
         <p class="fonte">Atualizado em 06/08/2026. CRÉDITO REAL HIGIENÓPOLIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-rs-viamao-sao-lucas-5110m2-RS776000/id-28715379/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 950.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>3,5 km</strong><small>em linha reta</small></div>
@@ -1121,14 +1147,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Zona Rural</p>
         <p class="endereco">Rs 040, Km 30, Parada 91, 475</p>
         <p class="extra">250 m² · 4 dormitórios, 1 suíte · 3 banheiros · 20 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562850/45666853/rs-viamao-nao-encontrado-chacara-a-venda-4-s-6a7e3eda-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562850/45666853/rs-viamao-nao-encontrado-chacara-a-venda-4-s-6a7e3eda-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 20/10/2026. CRÉDITO REAL SÃO PEDRO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-4-quartos-com-garagem-rs-viamao-zona-rural-1718m2-RS950000/id-45666853/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 420.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>3,5 km</strong><small>em linha reta</small></div>
@@ -1137,14 +1163,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Sitio São José</p>
         <p class="endereco">Rua Mariazinha Paz, 330</p>
         <p class="extra">6.000 m² · 3 dormitórios, 1 suíte · 2 banheiros · 7 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155861/rs-viamao-sitio-sao-jose-rua-mariazinha-paz-chacara-a-venda-3-s-69a97994-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155861/rs-viamao-sitio-sao-jose-rua-mariazinha-paz-chacara-a-venda-3-s-69a97994-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 24/09/2026. A A SALOMONE LTDA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-sitio-sao-jose-6000m2-RS420000/id-40155861/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="sim" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="sim" data-troca="não informado">
         <p class="valor">R$ 450.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>3,6 km</strong><small>em linha reta</small></div>
@@ -1153,14 +1179,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Fiuza</p>
         <p class="endereco">Rua Mariazinha Paz, 330</p>
         <p class="extra">100 m² · 3 dormitórios, 1 suíte · 3 banheiros · 2 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/31265046/rs-viamao-fiuza-rua-mariazinha-paz-chacara-a-venda-3-s-683eddf4-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/31265046/rs-viamao-fiuza-rua-mariazinha-paz-chacara-a-venda-3-s-683eddf4-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo sim">Aceita financiamento</span>
         <span class="selo ">Troca não informada</span></p>
         <p class="citacao">“**aceita financiamento** agende sua vista conosco e venha conhecer seu novo lar”</p>
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-fiuza-6000m2-RS450000/id-31265046/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 6.000.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>3,7 km</strong><small>aproximada</small></div>
@@ -1169,14 +1195,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Estalagem</p>
         <p class="endereco">Estrada Do Malacara (sem número no anúncio)</p>
         <p class="extra">1.340 m² · 11 dormitórios, 2 suítes · 10 banheiros · 22 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/325891/14692592/rs-viamao-estalagem-estrada-do-malacara-chacara-a-venda-11-s-6ad25b1f-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/325891/14692592/rs-viamao-estalagem-estrada-do-malacara-chacara-a-venda-11-s-6ad25b1f-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 14/11/2026. CAMINHO IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-11-quartos-com-garagem-rs-viamao-estalagem-207605m2-RS6000000/id-14692592/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 600.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>3,8 km</strong><small>em linha reta</small></div>
@@ -1185,14 +1211,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Sitio São José</p>
         <p class="endereco">Rodovia Coronel Acrísio Martins Prates, 2505</p>
         <p class="extra">7.473 m² · 2 dormitórios · 2 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155858/rs-viamao-sitio-sao-jose-rodovia-coronel-acrisio-martins-prates-chacara-a-venda-2-s-69a97993-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/1211358/40155858/rs-viamao-sitio-sao-jose-rodovia-coronel-acrisio-martins-prates-chacara-a-venda-2-s-69a97993-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 20/03/2026. A A SALOMONE LTDA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-rs-viamao-sitio-sao-jose-7473m2-RS600000/id-40155858/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 2.291.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,0 km</strong><small>em linha reta</small></div>
@@ -1201,14 +1227,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Branquinha</p>
         <p class="endereco">Estrada Luís Pinto De Barcelos, 1511</p>
         <p class="extra">500 m² · 3 dormitórios · 5 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562819/21963438/rs-viamao-branquinha-nao-encontrado-chacara-a-venda-3-s-6660ddf1-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562819/21963438/rs-viamao-branquinha-nao-encontrado-chacara-a-venda-3-s-6660ddf1-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 29/10/2026. CRÉDITO REAL MOINHOS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-rs-viamao-branquinha-42000m2-RS2291000/id-21963438/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 6.400.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,1 km</strong><small>em linha reta</small></div>
@@ -1217,14 +1243,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Martinica</p>
         <p class="endereco">Estrada Da Branquinha, 1665</p>
         <p class="extra">450 m² · 3 dormitórios, 1 suíte · 3 banheiros · 9 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562861/24502772/rs-viamao-martinica-estrada-da-branquinha-chacara-a-venda-3-s-66d2467e-6.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562861/24502772/rs-viamao-martinica-estrada-da-branquinha-chacara-a-venda-3-s-66d2467e-6.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 19/11/2026. CRÉDITO REAL VIVACE</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-martinica-6700m2-RS6400000/id-24502772/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 6.903.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,2 km</strong><small>em linha reta</small></div>
@@ -1233,14 +1259,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Lomba do Pinheiro</p>
         <p class="endereco">Rua Hartur José Gatino, 145</p>
         <p class="extra">1.700 m² · 3 dormitórios · 2 banheiros · 6 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562830/48298869/rs-viamao-lomba-do-pinheiro-rua-hartur-jose-gatino-chacara-a-venda-3-s-6ae48731-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562830/48298869/rs-viamao-lomba-do-pinheiro-rua-hartur-jose-gatino-chacara-a-venda-3-s-6ae48731-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 30/10/2026. CRÉDITO REAL PETRÓPOLIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-lomba-do-pinheiro-10000m2-RS6903000/id-48298869/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 1.990.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,2 km</strong><small>aproximada</small></div>
@@ -1249,14 +1275,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Vila Augusta</p>
         <p class="endereco">Rodovia Assis Brasil (sem número no anúncio)</p>
         <p class="extra">610 m² · 4 dormitórios, 2 suítes · 4 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/38979121/rs-viamao-vila-augusta-rodovia-assis-brasil-chacara-a-venda-4-s-697a07d4-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/902403/38979121/rs-viamao-vila-augusta-rodovia-assis-brasil-chacara-a-venda-4-s-697a07d4-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 24/09/2026. J JANES IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-4-quartos-com-garagem-rs-viamao-vila-augusta-14000m2-RS1990000/id-38979121/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 500.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,3 km</strong><small>em linha reta</small></div>
@@ -1265,14 +1291,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Sitio São José</p>
         <p class="endereco">Dos Gutteres, 1310</p>
         <p class="extra">220 m² · 3 dormitórios, 1 suíte · 2 banheiros · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197159/rs-viamao-sitio-sao-jose-dos-gutteres-chacara-a-venda-3-s-6b070e40-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/49197159/rs-viamao-sitio-sao-jose-dos-gutteres-chacara-a-venda-3-s-6b070e40-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-sitio-sao-jose-5000m2-RS500000/id-49197159/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 350.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,3 km</strong><small>em linha reta</small></div>
@@ -1281,14 +1307,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Espigão</p>
         <p class="endereco">Estrada Manoel Santana, 1108</p>
         <p class="extra">80 m² · 2 dormitórios · 2 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/49200416/rs-viamao-espigao-nao-encontrado-chacara-a-venda-2-s-6b073859-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/37468/49200416/rs-viamao-espigao-nao-encontrado-chacara-a-venda-2-s-6b073859-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. BERTÉ IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-2-quartos-rs-viamao-espigao-5000m2-RS350000/id-49200416/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 600.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,3 km</strong><small>em linha reta</small></div>
@@ -1297,14 +1323,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Espigão</p>
         <p class="endereco">Estrada Manoel Santana, 1108</p>
         <p class="extra">20.000 m² · 3 dormitórios · 2 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48005503/rs-viamao-espigao-nao-encontrado-fazenda-a-venda-3-s-6ada1167-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48005503/rs-viamao-espigao-nao-encontrado-fazenda-a-venda-3-s-6ada1167-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 23/10/2026. LIBERTAS IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-rs-viamao-espigao-2000m2-RS600000/id-48005503/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 1.600.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,3 km</strong><small>em linha reta</small></div>
@@ -1313,14 +1339,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Santo Onofre</p>
         <p class="endereco">Rua Manoel Santana (sem número no anúncio)</p>
         <p class="extra">4 dormitórios · 2 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/647572/29546522/rs-viamao-santo-onofre-rua-manoel-santana-chacara-a-venda-4-s-6ae124f4-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/647572/29546522/rs-viamao-santo-onofre-rua-manoel-santana-chacara-a-venda-4-s-6ae124f4-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 24/11/2026. AURIZA IMÓVEIS</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-4-quartos-rs-viamao-santo-onofre-270m2-RS1600000/id-29546522/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 1.390.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,4 km</strong><small>em linha reta</small></div>
@@ -1329,14 +1355,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Cecília</p>
         <p class="endereco">Do Lago, 155</p>
         <p class="extra">0 m² · 4 dormitórios · 3 banheiros · 5 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968542/rs-viamao-cecilia-nao-encontrado-chacara-a-venda-4-s-6660dea5-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968542/rs-viamao-cecilia-nao-encontrado-chacara-a-venda-4-s-6660dea5-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-4-quartos-com-garagem-rs-viamao-cecilia-2555m2-RS1390000/id-21968542/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 2.000.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,4 km</strong><small>em linha reta</small></div>
@@ -1345,14 +1371,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Martinica</p>
         <p class="endereco">Estrada Da Branquinha, 9</p>
         <p class="extra">500 m² · 9 dormitórios, 1 suíte · 6 banheiros · 8 vagas</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48014048/rs-viamao-martinica-estrada-da-branquinha-fazenda-a-venda-9-s-6ada2bb0-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/45280/48014048/rs-viamao-martinica-estrada-da-branquinha-fazenda-a-venda-9-s-6ada2bb0-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 23/10/2026. LIBERTAS IMOBILIÁRIA</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-9-quartos-com-garagem-rs-viamao-martinica-42000m2-RS2000000/id-48014048/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 750.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,5 km</strong><small>em linha reta</small></div>
@@ -1361,14 +1387,14 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Martinica</p>
         <p class="endereco">Rua Sol Nascente, 127</p>
         <p class="extra">150 m² · 3 dormitórios, 1 suíte · 2 banheiros · 1 vaga</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968416/rs-viamao-martinica-rua-sol-nascente-chacara-a-venda-3-s-6660dea2-16.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/562856/21968416/rs-viamao-martinica-rua-sol-nascente-chacara-a-venda-3-s-6660dea2-16.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 25/11/2026. CRÉDITO REAL VIAMÃO</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-com-garagem-rs-viamao-martinica-7500m2-RS750000/id-21968416/" target="_blank" rel="noopener">Ver anúncio</a>
       </article>
-    <article data-tipo="sitio" data-fin="não informado" data-troca="não informado">
+    <article hidden data-tipo="sitio" data-fin="não informado" data-troca="não informado">
         <p class="valor">R$ 995.000</p>
         <div class="metricas">
           <div><span>Distância</span><strong>4,7 km</strong><small>em linha reta</small></div>
@@ -1377,13 +1403,19 @@ function fotoFalhou(img) {
         <p class="lugar">Sítio · Lomba do Pinheiro</p>
         <p class="endereco">Rua Hartur José Gatino, 1060</p>
         <p class="extra">265 m² · 3 dormitórios, 1 suíte · 2 banheiros</p>
-        <img src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/477701/41018996/rs-viamao-lomba-do-pinheiro-rua-hartur-jose-gatino-chacara-a-venda-3-s-6b0eaf57-1.jpg" alt="" onerror="fotoFalhou(this)">
+        <img data-src="https://www.chavesnamao.com.br/imn/0600X0400/N/70/imoveis/477701/41018996/rs-viamao-lomba-do-pinheiro-rua-hartur-jose-gatino-chacara-a-venda-3-s-6b0eaf57-1.jpg" alt="" onerror="fotoFalhou(this)">
         <p class="selos"><span class="selo ">Financiamento não informado</span>
         <span class="selo ">Troca não informada</span></p>
         
         <p class="fonte">Atualizado em 01/12/2026. EXP BRASIL</p>
         <a class="ver" href="https://www.chavesnamao.com.br/imovel/chacara-a-venda-3-quartos-rs-viamao-lomba-do-pinheiro-98000m2-RS995000/id-41018996/" target="_blank" rel="noopener">Ver anúncio</a>
       </article></main>
+    <nav class="paginas" aria-label="Páginas da lista" hidden>
+      <button type="button" data-pagina="anterior">Anterior</button>
+      <span data-pagina="info">1 de 1</span>
+      <button type="button" data-pagina="proxima">Próxima</button>
+    </nav>
+    
   <footer>
     <h2>De onde veio esta lista</h2>
     <p>Fonte dos anúncios: Chaves na Mão, páginas de casas e apartamentos à venda em Viamão (Querência, Jardim Krahe, Centro, Santa Isabel, São Lucas, Viamópolis, Cecília, Santa Cecília, Vila Elsa e Tarumã), abertas em 2 de dezembro de 2026. Cada card leva à ficha do anúncio. Os sítios da Avenida Jardim Lisboa e do Jardim Krahe vieram das páginas da Guarida e da Simor Imóveis.</p>
@@ -1399,34 +1431,65 @@ function fotoFalhou(img) {
 </div>
 <script>
 (function () {
+  var POR_PAGINA = 10;
   var botoes = document.querySelectorAll("[data-filtro]");
   var cards = document.querySelectorAll("#lista article");
   var contagem = document.getElementById("contagem");
   var vazio = document.getElementById("vazio");
-  function aplica(filtro) {
-    var n = 0;
-    cards.forEach(function (card) {
-      var ok = filtro === "todos"
-        || (filtro === "casa" && card.dataset.tipo === "casa")
-        || (filtro === "apartamento" && card.dataset.tipo === "apartamento")
-        || (filtro === "sitio" && card.dataset.tipo === "sitio")
-        || (filtro === "fin" && card.dataset.fin === "sim")
-        || (filtro === "troca" && card.dataset.troca === "sim");
-      card.hidden = !ok;
-      if (ok) n += 1;
+  var paginas = document.querySelectorAll(".paginas");
+  var filtro = "todos";
+  var pagina = 1;
+  function combina(card) {
+    return filtro === "todos"
+      || (filtro === "casa" && card.dataset.tipo === "casa")
+      || (filtro === "apartamento" && card.dataset.tipo === "apartamento")
+      || (filtro === "sitio" && card.dataset.tipo === "sitio")
+      || (filtro === "fin" && card.dataset.fin === "sim")
+      || (filtro === "troca" && card.dataset.troca === "sim");
+  }
+  function mostra() {
+    var lista = [];
+    cards.forEach(function (card) { if (combina(card)) lista.push(card); });
+    var total = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+    if (pagina > total) pagina = total;
+    if (pagina < 1) pagina = 1;
+    var inicio = (pagina - 1) * POR_PAGINA;
+    cards.forEach(function (card) { card.hidden = true; });
+    lista.forEach(function (card, i) {
+      var naPagina = i >= inicio && i < inicio + POR_PAGINA;
+      card.hidden = !naPagina;
+      if (!naPagina) return;
+      var img = card.querySelector("img");
+      if (img && img.dataset.src && !img.getAttribute("src")) img.src = img.dataset.src;
     });
-    contagem.textContent = n + (n === 1 ? " imóvel" : " imóveis");
-    vazio.style.display = n ? "none" : "block";
+    contagem.textContent = lista.length + (lista.length === 1 ? " imóvel" : " imóveis");
+    vazio.style.display = lista.length ? "none" : "block";
+    paginas.forEach(function (nav) {
+      nav.hidden = lista.length <= POR_PAGINA;
+      nav.querySelector("[data-pagina=info]").textContent = pagina + " de " + total;
+      nav.querySelector("[data-pagina=anterior]").disabled = pagina <= 1;
+      nav.querySelector("[data-pagina=proxima]").disabled = pagina >= total;
+    });
   }
   botoes.forEach(function (botao) {
     botao.addEventListener("click", function () {
       botoes.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
       botao.setAttribute("aria-pressed", "true");
-      aplica(botao.dataset.filtro);
+      filtro = botao.dataset.filtro;
+      pagina = 1;
+      mostra();
       var rolagem = document.querySelector(".rolagem");
       if (rolagem) rolagem.scrollTop = 0;
     });
   });
+  document.querySelector(".rolagem").addEventListener("click", function (evento) {
+    var botao = evento.target.closest("[data-pagina]");
+    if (!botao || botao.disabled || (botao.dataset.pagina !== "proxima" && botao.dataset.pagina !== "anterior")) return;
+    pagina += botao.dataset.pagina === "proxima" ? 1 : -1;
+    mostra();
+    document.querySelector(".rolagem").scrollTop = 0;
+  });
+  mostra();
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   }
